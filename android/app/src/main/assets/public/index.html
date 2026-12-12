@@ -311,7 +311,7 @@
 
     <div class="signature">
       <div id="signatureText"><strong>Mustafa Şahbaz</strong> tarafından 🧡 üretilmiştir</div>
-      <span class="ver-tag" id="verText">Sürüm 1.2.0</span>
+      <span class="ver-tag" id="verText">Sürüm 1.2.1</span>
     </div>
   </div>
 </div>
@@ -412,6 +412,14 @@
   .onb-chips span:nth-child(2){animation-delay:.15s}
   .onb-chips span:nth-child(3){animation-delay:.3s}
   .onb-chips span:nth-child(4){animation-delay:.45s}
+  .onb-chips span:nth-child(5){animation-delay:.6s}
+  .onb-chips span:nth-child(6){animation-delay:.75s}
+  .a-snake{animation:aCrawl 1.8s ease-in-out infinite}
+  .a-snake:nth-of-type(2){animation-delay:.12s}
+  .a-snake:nth-of-type(3){animation-delay:.24s}
+  .a-snake:nth-of-type(4){animation-delay:.36s}
+  .a-snake:nth-of-type(5){animation-delay:.48s}
+  @keyframes aCrawl{50%{transform:translateY(-12px)}}
   @keyframes onbFloat{50%{transform:translateY(-7px)}}
   @keyframes aSlide{0%{transform:translate(-46px,-10px);opacity:0}15%{opacity:1}50%{transform:translate(0,-10px)}70%,88%{transform:none;opacity:1}100%{opacity:0}}
   @keyframes aBounce{50%{transform:translateY(8px)}}
@@ -460,7 +468,14 @@
           <circle cx="70" cy="70" r="12" fill="#fff3d6"/><path d="M61 4h18l-9 17z" fill="#fff"/>
         </svg>
         <p data-t="onb5">Her gün çarkı çevir, görevi tamamla, ödülleri topla. 5 tam isabetle Ateş Modu’nu aç!</p>
-        <div class="onb-chips"><span>🎡 <i data-t="wheel" style="font-style:normal">Şans Çarkı</i></span><span>🎯 <i data-t="quest" style="font-style:normal">Günlük Görev</i></span><span>🔥 <i data-t="chipFire" style="font-style:normal">Ateş Modu</i></span><span>⏱️ <i data-t="timeMode" style="font-style:normal">60 Saniye Modu</i></span></div>
+        <div class="onb-chips"><span>🎡 <i data-t="wheel" style="font-style:normal">Şans Çarkı</i></span><span>🎯 <i data-t="quest" style="font-style:normal">Günlük Görev</i></span><span>🔥 <i data-t="chipFire" style="font-style:normal">Ateş Modu</i></span><span>⏱️ <i data-t="timeMode" style="font-style:normal">60 Saniye Modu</i></span><span>📅 <i data-t="daily" style="font-style:normal">Giriş Serisi</i></span><span>🏆 <i data-t="achs" style="font-style:normal">Başarımlar</i></span></div>
+      </section>
+      <section class="onb-page" hidden>
+        <svg class="onb-art" viewBox="0 0 170 110" aria-hidden="true">
+          <g class="a-snake"><rect x="4" y="50" width="26" height="26" rx="8" fill="#e06a70"/></g><g class="a-snake"><rect x="32" y="50" width="26" height="26" rx="8" fill="#f4877a"/></g><g class="a-snake"><rect x="60" y="50" width="26" height="26" rx="8" fill="#ff9d80"/></g><g class="a-snake"><rect x="88" y="50" width="26" height="26" rx="8" fill="#ffbd8f"/></g><g class="a-snake"><rect x="116" y="50" width="26" height="26" rx="8" fill="#ffe0a8"/><circle cx="124" cy="59" r="2.6" fill="#4a2342"/><circle cx="134" cy="59" r="2.6" fill="#4a2342"/></g>
+          <g class="a-pop"><circle cx="158" cy="63" r="8" fill="#ffd23f"/></g>
+        </svg>
+        <p data-t="onb6">Mola mı? Yılan oyunu da içeride: Kolay, Zor ve Çok Zor. Altın yem +3 puan verir!</p>
       </section>
       <section class="onb-page" hidden>
         <svg class="onb-art" viewBox="0 0 160 110" aria-hidden="true">
@@ -477,7 +492,7 @@
         <p data-t="onb4">5 temayı keşfet, kilitli olanları aç ve en yüksek skoru kır!</p>
       </section>
     </div>
-    <div class="onb-dots" id="onbDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="onb-dots" id="onbDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="onb-actions">
       <button class="ghost" id="onbSkip" data-t="skip">Geç</button>
       <button class="cta" id="onbNext">İleri</button>
@@ -511,12 +526,13 @@ const T = {
     timeMode:'60 Saniye Modu',timeOver:'Süre doldu',timeMiss:'-3 SANİYE',fire:'ATEŞ MODU ×2',daily:'Giriş Serisi',day:'Gün',dailyGot:'Bugünün ödülü: ',dailyNote:'Her gün gir, ödül büyüsün. Bir gün kaçırırsan seri baştan başlar.',ok:'Harika!',spinWord:'Çevirme',
     onb5:'Her gün çarkı çevir, görevi tamamla, ödülleri topla. 5 tam isabetle Ateş Modu’nu aç!',chipFire:'Ateş Modu',
     timeShort:'60 Saniye',snake:'Yılan Oyunu',easy:'Kolay',hard:'Zor',extreme:'Çok Zor',snakeHelp:'Kaydır veya ok tuşlarına dokun. Altın yem +3 puan verir.',noteEasy:'Kolay: yavaş, duvarlardan geçersin.',noteHard:'Zor: hızlı, duvar öldürür.',noteExtreme:'Çok Zor: çok hızlı, ortada engeller var.',paused:'Duraklatıldı',resume:'Devam Et',snakeOver:'Oyun bitti',levels:'Zorluk seç',newGame:'Zorluk değiştir',
+    onb6:'Mola mı? Yılan oyunu da içeride: Kolay, Zor ve Çok Zor. Altın yem +3 puan verir!',
     writeTitle:'Geliştiriciye Yaz',writeAsk:'Ne yazmak istiyorsun?',writeHint:'Öneri, hata veya görüşünü yaz...',replyHint:'Cevap istersen e-posta veya telefon (isteğe bağlı)',send:'Gönder',sending:'Gönderiliyor...',
     sent:'Mesajın geliştiriciye ulaştı. Teşekkürler! 🧡',sendFail:'Gönderilemedi. İnternetini kontrol edip tekrar dene.',notActive:'Mesaj servisi henüz etkinleştirilmedi. Lütfen daha sonra tekrar dene.',tooShort:'Lütfen bir mesaj yaz.',
     replayIntro:'Tanıtımı Tekrar İzle',skip:'Geç',next:'İleri',startGame:'Oyuna Başla',shieldLocked:'🔒 Son Şans · 10. kat',
     onb1:'Işığa doğru kendi kuleni inşa et',onb2:'Kayan blokları tam hizada bırak. Üst üste 3 tam isabet bloğunu yeniden genişletir!',
     onb3:'Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans kalkanı seni 1 kez kurtarır!',
-    onb4:'5 temayı keşfet, kilitli olanları aç ve en yüksek skoru kır!',resumeGame:'Devam Et',version:'Sürüm 1.2.0'
+    onb4:'5 temayı keşfet, kilitli olanları aç ve en yüksek skoru kır!',resumeGame:'Devam Et',version:'Sürüm 1.2.1'
   },
   en:{
     best:'Best',hint:'Tap, click or press Space to drop the block',tag:'Rise toward the light. 3 perfect drops widen your block; Gold Blocks give +3 bonus.',
@@ -534,12 +550,13 @@ const T = {
     timeMode:'60 Second Mode',timeOver:'Time is up',timeMiss:'-3 SECONDS',fire:'FIRE MODE ×2',daily:'Login Streak',day:'Day',dailyGot:'Today\'s reward: ',dailyNote:'Come back every day for bigger rewards. Miss a day and the streak restarts.',ok:'Great!',spinWord:'Spin',
     onb5:'Spin the wheel daily, finish the quest and collect rewards. 5 perfects start Fire Mode!',chipFire:'Fire Mode',
     timeShort:'60 Seconds',snake:'Snake',easy:'Easy',hard:'Hard',extreme:'Very Hard',snakeHelp:'Swipe or tap the arrows. Golden food gives +3.',noteEasy:'Easy: slow, walls wrap around.',noteHard:'Hard: fast, walls are deadly.',noteExtreme:'Very Hard: very fast, with obstacles.',paused:'Paused',resume:'Resume',snakeOver:'Game over',levels:'Choose difficulty',newGame:'Change difficulty',
+    onb6:'Need a break? Snake is inside too: Easy, Hard and Very Hard. Golden food gives +3!',
     writeTitle:'Contact Developer',writeAsk:'What would you like to say?',writeHint:'Your idea, bug or feedback...',replyHint:'Email or phone if you want a reply (optional)',send:'Send',sending:'Sending...',
     sent:'Your message reached the developer. Thank you! 🧡',sendFail:'Could not send. Check your connection and try again.',notActive:'The message service is not active yet. Please try again later.',tooShort:'Please write a message.',
     replayIntro:'Watch Intro Again',skip:'Skip',next:'Next',startGame:'Start Game',shieldLocked:'🔒 Last Chance · floor 10',
     onb1:'Build your own tower toward the light',onb2:'Drop the sliding blocks in perfect alignment. 3 perfect drops in a row widen your block again!',
     onb3:'The Gold Block on every 7th floor gives +3 points. After floor 10, the Last Chance shield saves you once!',
-    onb4:'Discover 5 themes, unlock them all and beat the high score!',resumeGame:'Continue',version:'Version 1.2.0'
+    onb4:'Discover 5 themes, unlock them all and beat the high score!',resumeGame:'Continue',version:'Version 1.2.1'
   }
 };
 
@@ -1251,7 +1268,7 @@ async function sendMessage() {
     const res = await fetch(FEEDBACK_URL, { method:'POST', signal:ctl.signal,
       headers:{'Content-Type':'application/json', 'Accept':'application/json'},
       body:JSON.stringify({ _subject:'Solis Stack oyuncu mesajı', _captcha:'false', _template:'table',
-        Mesaj:text, Iletisim:$('reply').value.trim() || '-', Surum:'1.2.0', Dil:lang }) });
+        Mesaj:text, Iletisim:$('reply').value.trim() || '-', Surum:'1.2.1', Dil:lang }) });
     const data = await res.json();
     if (String(data.success) !== 'true') { out.textContent = /activ/i.test(data.message || '') ? t.notActive : t.sendFail; btn.disabled = false; return; }
     store.set('draft', ''); msg.value = ''; $('reply').value = ''; out.textContent = t.sent; btn.disabled = false;
@@ -1526,7 +1543,7 @@ window.addEventListener('resize', resize);
 /* ---------- Otomatik güncelleme (yalnızca telefonda) ----------
    GitHub'daki guncelleme/version.json daha yeni bir sürüm gösterirse arka planda indirir;
    oyun bir sonraki açılışta (veya arka plana alınıp dönüldüğünde) yeni sürümle gelir. */
-const WEB_VERSION = 4;
+const WEB_VERSION = 5;
 const UPDATE_URL = 'https://raw.githubusercontent.com/mustafasahbaz/solis-stack/main/guncelleme/version.json';
 async function checkUpdate() {
   const updater = window.Capacitor?.Plugins?.CapacitorUpdater;
