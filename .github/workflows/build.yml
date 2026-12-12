@@ -28,6 +28,8 @@ jobs:
         run: |
           npm install
           npm install -D @capacitor/assets
+          mkdir -p assets
+          find . -maxdepth 3 \( -iname "*icon*.png" -o -iname "*ADMPx9*.png" -o -iname "*.png" \) ! -path "./android/*" ! -path "./ios/*" ! -path "./node_modules/*" -exec cp {} assets/icon.png \; -quit
           npx capacitor-assets generate --android
           npx cap sync android
 
