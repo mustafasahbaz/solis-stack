@@ -11,8 +11,8 @@
   html,body{width:100%;height:100%;overflow:hidden;background:#3b2458}
   body{font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);touch-action:none;user-select:none;-webkit-user-select:none}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:pointer}
-  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-  button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  button,a.btn-link{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-decoration:none}
+  button:focus-visible,a.btn-link:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
   [hidden]{display:none!important}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -22,13 +22,14 @@
 
 <style>
   .bar{position:fixed;z-index:3;top:calc(12px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
-  .tools{display:flex;gap:8px;pointer-events:auto}
+  .tools{display:flex;gap:8px;pointer-events:auto;align-items:center}
+  .right-tools{display:flex;gap:10px;align-items:center;pointer-events:auto}
   .pill{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
   .pill button{min-width:36px;height:30px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;display:grid;place-items:center}
   .pill button[aria-pressed="true"]{background:var(--ink);color:var(--accent-ink)}
   .best{text-align:right;text-shadow:0 1px 8px rgba(0,0,0,.2)}
   .best small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);font-weight:700}
-  .best b{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+  .best b{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
 </style>
 <div class="bar">
   <div class="tools">
@@ -46,7 +47,16 @@
       </button>
     </div>
   </div>
-  <div class="best"><small data-t="best">En İyi</small><b id="best">0</b></div>
+  <div class="right-tools">
+    <div class="best"><small data-t="best">En İyi</small><b id="best">0</b></div>
+    <div class="pill">
+      <button id="btnOpenDrawer" aria-label="Menü">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
 </div>
 
 <style>
@@ -89,6 +99,26 @@
   .card .final{font-size:76px;font-weight:200;line-height:1.15;font-variant-numeric:tabular-nums}
   .card p{font-size:13px;color:var(--soft)}
   .card p.record{color:var(--accent);font-weight:800}
+
+  .modal-bg{position:fixed;inset:0;z-index:10;background:rgba(15,6,26,.68);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;padding:20px;touch-action:pan-y}
+  .modal{background:rgba(42,18,54,.92);border:1px solid var(--line);border-radius:26px;width:min(370px,100%);max-height:88vh;overflow-y:auto;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.45);text-align:left}
+  .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .modal-head h3{font-size:16px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+  .close-btn{width:32px;height:32px;border-radius:999px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-weight:700}
+  .stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+  .stat-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px;text-align:center}
+  .stat-box small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+  .stat-box b{font-size:24px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  .menu-row{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 14px;margin-bottom:10px;font-size:13.5px;font-weight:700}
+  .toggle-btn{background:var(--ink);color:var(--accent-ink);padding:5px 14px;border-radius:999px;font-size:12px;font-weight:800;min-width:64px;text-align:center}
+  .toggle-btn.off{background:rgba(255,255,255,.15);color:var(--ink)}
+  .how-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:13px 14px;margin-bottom:14px}
+  .how-box h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  .how-box p{font-size:12.5px;line-height:1.5;color:var(--soft)}
+  .contact-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--ink);color:var(--accent-ink);font-size:14px;font-weight:800;padding:13px;border-radius:16px;margin-bottom:10px;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+  .resume-btn{display:block;width:100%;text-align:center;background:rgba(255,255,255,.12);border:1px solid var(--line);font-size:13.5px;font-weight:700;padding:11px;border-radius:16px;margin-bottom:14px}
+  .signature{text-align:center;font-size:12.5px;color:var(--soft);padding-top:12px;border-top:1px solid rgba(255,255,255,.12);line-height:1.5}
+  .signature strong{color:var(--ink);font-weight:800}
 </style>
 
 <div class="screen" id="menu">
@@ -131,6 +161,55 @@
   <button class="ghost" id="btnMenu" data-t="menu">Ana menü ve temalar</button>
 </div>
 
+<div class="modal-bg" id="drawer" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="modal-head">
+      <h3 id="drawerTitle" data-t="drawerTitle">Menü</h3>
+      <button class="close-btn" id="btnCloseDrawer" aria-label="Kapat">✕</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <small data-t="best">En İyi</small>
+        <b id="drawerBest">0</b>
+      </div>
+      <div class="stat-box">
+        <small data-t="gamesPlayed">Oynanan Oyun</small>
+        <b id="drawerGames">0</b>
+      </div>
+    </div>
+
+    <div class="menu-row">
+      <span data-t="soundLabel">Ses Efektleri</span>
+      <button class="toggle-btn" id="drawerSoundBtn">Açık</button>
+    </div>
+
+    <div class="menu-row">
+      <span data-t="vibLabel">Titreşim</span>
+      <button class="toggle-btn" id="drawerVibBtn">Açık</button>
+    </div>
+
+    <div class="how-box">
+      <h4 data-t="howTitle">Nasıl Oynanır?</h4>
+      <p data-t="howText">Kayan blokları tam hizada üst üste bırakarak kuleyi yükselt. Üst üste 3 tam isabet yaptığında bloğun yeniden genişler!</p>
+    </div>
+
+    <a class="btn-link contact-btn" href="mailto:mustafa@mustafasahbaz.com?subject=Solis%20Stack%20Geri%20Bildirim">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+      </svg>
+      <span data-t="contactDev">Geliştiriciye Yaz</span>
+    </a>
+
+    <button class="resume-btn" id="btnResume" data-t="resumeGame">Devam Et</button>
+
+    <div class="signature" id="signatureText">
+      <strong>Mustafa Şahbaz</strong> tarafından sevgiyle 🧡 üretilmiştir
+    </div>
+  </div>
+</div>
+
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -141,16 +220,25 @@ const BASE = 100, MAXSIZE = 130, BH = 26, TOL = 5, GROW = 14, RANGE = 155;
 const COS = Math.cos(Math.PI / 6), SIN = 0.5;
 
 const T = {
-  tr:{best:'En İyi',hint:"Bloğu bırakmak için dokun, tıkla veya Boşluk'a bas",tag:'Işığa doğru yüksel. Üst üste 3 tam isabet bloğu genişletir.',
-      solis:'Solis Gün Batımı',pastel:'Pastel',neon:'Neon Gece',start:'Başla',over:'Kule devrildi',again:'Tekrar oyna',menu:'Ana menü ve temalar',
-      perfect:'Tam isabet',wider:'Blok genişledi!',record:'Yeni rekor!',bestIs:'En yüksek skor: ',sound:'Ses'},
-  en:{best:'Best',hint:'Tap, click or press Space to drop the block',tag:'Rise toward the light. 3 perfect drops in a row widen your block.',
-      solis:'Solis Sunset',pastel:'Pastel',neon:'Neon Night',start:'Play',over:'Tower fell',again:'Play again',menu:'Menu and themes',
-      perfect:'Perfect',wider:'Block widened!',record:'New record!',bestIs:'High score: ',sound:'Sound'}
+  tr:{
+    best:'En İyi',hint:"Bloğu bırakmak için dokun, tıkla veya Boşluk'a bas",tag:'Işığa doğru yüksel. Üst üste 3 tam isabet bloğu genişletir.',
+    solis:'Solis Gün Batımı',pastel:'Pastel',neon:'Neon Gece',start:'Başla',over:'Kule devrildi',again:'Tekrar oyna',menu:'Ana menü ve temalar',
+    perfect:'Tam isabet',wider:'Blok genişledi!',record:'Yeni rekor!',bestIs:'En yüksek skor: ',sound:'Ses',
+    drawerTitle:'Menü',gamesPlayed:'Oynanan Oyun',soundLabel:'Ses Efektleri',vibLabel:'Titreşim',on:'Açık',off:'Kapalı',
+    howTitle:'Nasıl Oynanır?',howText:'Kayan blokları tam hizada üst üste bırakarak kuleyi yükselt. Üst üste 3 tam isabet yaptığında bloğun yeniden genişler!',
+    contactDev:'Geliştiriciye Yaz',resumeGame:'Devam Et'
+  },
+  en:{
+    best:'Best',hint:'Tap, click or press Space to drop the block',tag:'Rise toward the light. 3 perfect drops in a row widen your block.',
+    solis:'Solis Sunset',pastel:'Pastel',neon:'Neon Night',start:'Play',over:'Tower fell',again:'Play again',menu:'Menu and themes',
+    perfect:'Perfect',wider:'Block widened!',record:'New record!',bestIs:'High score: ',sound:'Sound',
+    drawerTitle:'Menu',gamesPlayed:'Games Played',soundLabel:'Sound Effects',vibLabel:'Vibration',on:'On',off:'Off',
+    howTitle:'How to Play?',howText:'Drop sliding blocks squarely on top of each other to build the highest tower. 3 perfect drops in a row widen your block!',
+    contactDev:'Contact Developer',resumeGame:'Continue'
+  }
 };
 
 const lerp = (a, b, t) => a + (b - a) * t;
-// Duraklı renk paletinde döngüsel geçiş
 function ramp(stops, i, step) {
   const p = (i * step) % stops.length, a = Math.floor(p), f = p - a;
   const A = stops[a], B = stops[(a + 1) % stops.length];
@@ -175,7 +263,9 @@ const store = {
 let lang = store.get('lang', 'tr') === 'en' ? 'en' : 'tr';
 let themeName = store.get('theme', 'solis'); if (!THEMES[themeName]) themeName = 'solis';
 let best = parseInt(store.get('best', '0'), 10) || 0;
+let gamesPlayed = parseInt(store.get('games', '0'), 10) || 0;
 let muted = store.get('muted', '0') === '1';
+let vibOn = store.get('vib', '1') === '1';
 const theme = () => THEMES[themeName];
 
 /* ---------- Ses (Web Audio API) ---------- */
@@ -212,6 +302,7 @@ const sfx = {
 
 /* ---------- Oyun durumu ---------- */
 let state = 'menu';            // menu | play | over
+let paused = false;
 let blocks = [], moving = null, debris = [], parts = [], rings = [];
 let streak = 0, score = 0, camY = 0, clock = 0, overAt = 0;
 
@@ -233,7 +324,8 @@ function spawn() {
 }
 function start() {
   initAudio(); sfx.start();
-  baseTower(false); score = 0; streak = 0; state = 'play'; spawn();
+  gamesPlayed++; store.set('games', gamesPlayed);
+  baseTower(false); score = 0; streak = 0; state = 'play'; paused = false; spawn();
   $('menu').hidden = true; $('over').hidden = true;
   $('hud').hidden = false; $('hint').hidden = false;
   $('toast').className = 'toast'; $('toast').textContent = '';
@@ -241,18 +333,18 @@ function start() {
   updateHud();
 }
 function toMenu() {
-  state = 'menu'; baseTower(true);
+  state = 'menu'; paused = false; baseTower(true);
   $('menu').hidden = false; $('over').hidden = true;
   $('hud').hidden = true; $('hint').hidden = true;
 }
 
 function drop() {
-  if (state !== 'play' || !moving) return;
+  if (state !== 'play' || paused || !moving) return;
   initAudio();
   const top = blocks[blocks.length - 1], m = moving, axis = m.axis, size = axis === 'x' ? 'w' : 'd';
   const delta = m[axis] - top[axis];
 
-  if (Math.abs(delta) <= TOL) {                       // Tam isabet
+  if (Math.abs(delta) <= TOL) {
     m[axis] = top[axis]; streak++; score++;
     sfx.perfect(streak);
     let msg = T[lang].perfect + (streak > 1 ? ' ×' + streak : '');
@@ -265,10 +357,10 @@ function drop() {
     } else burst(placed, 12);
     blocks.push(placed);
     rings.push({x:placed.x, z:placed.z, w:placed.w, d:placed.d, y:(m.i + 1) * BH, t:0});
-    toast(msg); vibrate(12);
+    toast(msg); vibrate(14);
   } else {
     const overlap = m[size] - Math.abs(delta);
-    if (overlap <= 0) {                               // Iska
+    if (overlap <= 0) {
       debris.push({x:m.x, z:m.z, w:m.w, d:m.d, i:m.i, y:m.i * BH, vy:0, axis, side:Math.sign(delta), drift:0});
       moving = null; gameOver(); return;
     }
@@ -300,7 +392,7 @@ function renderOver() {
   $('record').textContent = newRecord ? T[lang].record : T[lang].bestIs + best;
   $('record').className = newRecord ? 'record' : '';
 }
-function vibrate(ms) { try { if (!muted && navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+function vibrate(ms) { try { if (vibOn && navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
 function toast(msg) { const el = $('toast'); el.textContent = msg; el.className = 'toast'; void el.offsetWidth; el.className = 'toast show'; }
 function updateHud() {
   $('score').textContent = score; $('best').textContent = best;
@@ -317,6 +409,7 @@ function burst(b, n) {
 
 /* ---------- Güncelleme ---------- */
 function update(dt) {
+  if (paused) return;
   clock += dt;
   if (state === 'play' && moving) {
     const top = blocks[blocks.length - 1], a = moving.axis;
@@ -358,7 +451,7 @@ const hsl = ([h, s, l], dl = 0, a = 1) => `hsla(${h},${s}%,${Math.max(0, Math.mi
 
 function drawBlock(b, y, h = BH) {
   let w = b.w, d = b.d;
-  if (b.from && b.t < 1) {                          // yaylanarak genişleme
+  if (b.from && b.t < 1) {
     const t = b.t - 1, e = 1 + 2.7 * t * t * t + 1.7 * t * t;
     w = lerp(b.from.w, b.w, e); d = lerp(b.from.d, b.d, e);
   }
@@ -401,7 +494,6 @@ function drawSky() {
       ctx.fillRect(x * W, y * H, r, r);
     }
   }
-  // güneş ve ışık halesi: yükseldikçe yavaşça batar
   const sx = W / 2, sy = H * .57 + Math.min(camY * .12, H * .2), R = Math.min(W, H) * .2;
   const halo = ctx.createRadialGradient(sx, sy, R * .5, sx, sy, R * 3.2);
   halo.addColorStop(0, `rgba(${th.sun},.55)`); halo.addColorStop(1, `rgba(${th.sun},0)`);
@@ -414,10 +506,10 @@ function drawSky() {
 function render() {
   drawSky();
   const drawDebris = p => drawBlock(p, p.y);
-  debris.filter(p => p.side < 0).forEach(drawDebris);      // arkaya düşenler
+  debris.filter(p => p.side < 0).forEach(drawDebris);
   drawBlock(blocks[0], -700, 700 + BH);
   for (let k = 1; k < blocks.length; k++) drawBlock(blocks[k], k * BH);
-  debris.filter(p => p.side > 0).forEach(drawDebris);      // öne düşenler
+  debris.filter(p => p.side > 0).forEach(drawDebris);
   if (moving && state === 'play') drawBlock(moving, moving.i * BH);
 
   for (const r of rings) {
@@ -440,13 +532,17 @@ function loop(now) {
   update(dt); render(); requestAnimationFrame(loop);
 }
 
-/* ---------- Arayüz ---------- */
+/* ---------- Arayüz & Menü Kontrolü ---------- */
 function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-t]').forEach(el => el.textContent = T[lang][el.dataset.t]);
   $('btnTR').setAttribute('aria-pressed', lang === 'tr');
   $('btnEN').setAttribute('aria-pressed', lang === 'en');
   $('btnSound').setAttribute('aria-label', T[lang].sound);
+  $('signatureText').innerHTML = lang === 'tr'
+    ? '<strong>Mustafa Şahbaz</strong> tarafından sevgiyle 🧡 üretilmiştir'
+    : 'Crafted with love 🧡 by <strong>Mustafa Şahbaz</strong>';
+  updateDrawerUI();
   if (!$('over').hidden) renderOver();
 }
 function applyTheme() {
@@ -460,12 +556,41 @@ function applySound() {
   $('cross').removeAttribute('hidden');
   $('cross').style.display = muted ? '' : 'none';
   $('btnSound').setAttribute('aria-pressed', 'false');
+  updateDrawerUI();
+}
+function updateDrawerUI() {
+  $('drawerBest').textContent = best;
+  $('drawerGames').textContent = gamesPlayed;
+  const sBtn = $('drawerSoundBtn');
+  sBtn.textContent = muted ? T[lang].off : T[lang].on;
+  sBtn.className = muted ? 'toggle-btn off' : 'toggle-btn';
+  const vBtn = $('drawerVibBtn');
+  vBtn.textContent = vibOn ? T[lang].on : T[lang].off;
+  vBtn.className = vibOn ? 'toggle-btn' : 'toggle-btn off';
+}
+
+function openDrawer() {
+  if (state === 'play') paused = true;
+  updateDrawerUI();
+  $('drawer').hidden = false;
+}
+function closeDrawer() {
+  $('drawer').hidden = true;
+  paused = false;
+  last = performance.now();
 }
 
 function setLang(l) { lang = l; store.set('lang', l); applyLang(); }
 $('btnTR').onclick = () => setLang('tr');
 $('btnEN').onclick = () => setLang('en');
 $('btnSound').onclick = () => { muted = !muted; store.set('muted', muted ? '1' : '0'); applySound(); initAudio(); if (!muted) sfx.start(); $('btnSound').blur(); };
+$('drawerSoundBtn').onclick = () => { muted = !muted; store.set('muted', muted ? '1' : '0'); applySound(); initAudio(); if (!muted) sfx.start(); };
+$('drawerVibBtn').onclick = () => { vibOn = !vibOn; store.set('vib', vibOn ? '1' : '0'); updateDrawerUI(); if (vibOn) vibrate(25); };
+$('btnOpenDrawer').onclick = openDrawer;
+$('btnCloseDrawer').onclick = closeDrawer;
+$('btnResume').onclick = closeDrawer;
+$('drawer').onclick = e => { if (e.target === $('drawer')) closeDrawer(); };
+
 document.querySelectorAll('.theme').forEach(b => b.onclick = () => {
   themeName = b.dataset.theme; store.set('theme', themeName); applyTheme(); initAudio(); tone(660, {dur:.15, vol:.15});
 });
@@ -474,14 +599,16 @@ $('btnAgain').onclick = () => { newRecord = false; start(); };
 $('btnMenu').onclick = toMenu;
 
 canvas.addEventListener('pointerdown', e => {
+  if (paused || !$('drawer').hidden) return;
   if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
   e.preventDefault(); drop();
 });
-// iOS: ses bağlamı dokunma bitiminde açılır
 window.addEventListener('pointerup', () => { if (audio) initAudio(); });
 window.addEventListener('keydown', e => {
+  if (e.code === 'Escape' && !$('drawer').hidden) { closeDrawer(); return; }
+  if (paused || !$('drawer').hidden) return;
   if (e.code !== 'Space' && e.code !== 'Enter') return;
-  if (e.target.closest && e.target.closest('button')) return;   // butonlar kendi tıklamasını yapar
+  if (e.target.closest && e.target.closest('button, a')) return;
   e.preventDefault();
   if (e.repeat) return;
   if (state === 'play') drop();
