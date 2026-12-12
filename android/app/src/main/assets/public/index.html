@@ -283,6 +283,33 @@
   @media (max-height:600px){#menu{gap:5px}#menu .logo{display:none}#menu .hubs .feature{padding:8px 4px}#menu .hubs .feature span{font-size:24px}#menu .hubs .feature small{display:none}#btnStart{padding-top:11px;padding-bottom:11px}}
   @media (max-height:660px){#snake.pad-big .dpad{grid-template-rows:repeat(2,54px)}#snake.pad-big .snake-panel{inset:0 0 -125px 0}}
 </style>
+<style>
+  .wheel-wrap{width:min(300px,100%,46vh);margin:6px auto 12px}
+  .wheel-wrap svg.rim{position:absolute;inset:0;transition:none;pointer-events:none}
+  .wheel-wrap #wheelSvg{filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
+  .wheel-wrap .pointer{top:-4px;border-left-width:15px;border-right-width:15px;border-top:30px solid #ffd97d;z-index:2}
+  .bulb{fill:#fff}
+  .bulb.odd{fill:#ffd97d}
+  .wheel-wrap.spinning .bulb{animation:blink .4s steps(2) infinite}
+  .wheel-wrap.spinning .bulb.odd{animation-delay:.2s}
+  @keyframes blink{50%{opacity:.25}}
+  .hub-spin{position:absolute;left:50%;top:50%;width:25%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd97d 70%,#f2a93d);color:#4a1f45;font-weight:900;font-size:13px;letter-spacing:.04em;border:3px solid #7a3b78;box-shadow:0 4px 12px rgba(0,0,0,.45);z-index:1}
+  .hub-spin:disabled{filter:grayscale(.6)}
+  .spins-left{text-align:center;font-size:12.5px;font-weight:800;color:var(--accent);margin-bottom:4px}
+  .prize.win{min-height:30px}
+  .prize.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1);font-size:17px}
+  @keyframes pop{from{transform:scale(.4);opacity:0}}
+  .legend{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+  .legend span{font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.1)}
+  .onb .onb-card{background:linear-gradient(170deg,#57337a,#321d4d)}
+  div.onb{background:rgba(20,8,34,.93)}
+  .onb .onb-page{gap:14px}
+  .onb .onb-page h2:not(.brand){font-size:21px;color:var(--accent);letter-spacing:.02em}
+  .onb .onb-page .onb-art{width:min(210px,62%)}
+  .onb .onb-page:has(.onb-chips) .onb-art{width:min(132px,40%)}
+  .onb .onb-page:has(.onb-chips){gap:9px}
+  @media (max-height:600px){.onb-page{gap:8px}.onb-page .onb-art{width:min(150px,44%)}.onb-page h2:not(.brand){font-size:18px}.onb-page p{font-size:13.5px;line-height:1.45}}
+</style>
 <div class="screen" id="menu">
   <svg class="logo" viewBox="0 0 120 120" aria-hidden="true">
     <defs>
@@ -431,7 +458,7 @@
 
     <div class="signature">
       <div id="signatureText"><strong>Mustafa Şahbaz</strong> tarafından 🧡 üretilmiştir</div>
-      <span class="ver-tag" id="verText">Sürüm 1.5.0</span>
+      <span class="ver-tag" id="verText">Sürüm 1.5.1</span>
     </div>
   </div>
 </div>
@@ -592,6 +619,7 @@
           <path d="M40 62L80 42L120 62L80 82Z" fill="none" stroke="#fff8f2" stroke-width="1.5" stroke-dasharray="5 4"/>
           <path class="a-arrow" d="M140 30v28m-6-7l6 7 6-7" fill="none" stroke="#ffe0a8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
+        <h2 data-t="onbT2"></h2>
         <p data-t="onb2">Kayan blokları tam hizada bırak. Üst üste 3 tam isabet bloğunu yeniden genişletir!</p>
         <p data-t="onbHome" style="font-size:12.5px;opacity:.75">Çıkmak istersen 🏠 düğmesine ya da geri tuşuna dokun.</p>
       </section>
@@ -603,13 +631,15 @@
           <g class="a-shield"><path d="M130 24l32 11v26c0 22-14 34-32 43-18-9-32-21-32-43V35z" fill="rgba(255,224,168,.18)" stroke="#ffe0a8" stroke-width="3" stroke-linejoin="round"/>
           <path d="M116 63l10 10 19-21" fill="none" stroke="#fff8f2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
         </svg>
+        <h2 data-t="onbT3"></h2>
         <p data-t="onb3">Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans kalkanı seni 1 kez kurtarır!</p>
       </section>
       <section class="onb-page" hidden>
         <svg class="onb-art" viewBox="0 0 140 140" aria-hidden="true">
           <g class="a-wheel"><path d="M70 70L70.0 12.0A58 58 0 0 1 111.0 29.0Z" fill="#ff7f8f"/><path d="M70 70L111.0 29.0A58 58 0 0 1 128.0 70.0Z" fill="#ffb36b"/><path d="M70 70L128.0 70.0A58 58 0 0 1 111.0 111.0Z" fill="#ffd86b"/><path d="M70 70L111.0 111.0A58 58 0 0 1 70.0 128.0Z" fill="#a36bd9"/><path d="M70 70L70.0 128.0A58 58 0 0 1 29.0 111.0Z" fill="#ff8fb0"/><path d="M70 70L29.0 111.0A58 58 0 0 1 12.0 70.0Z" fill="#5fb8e8"/><path d="M70 70L12.0 70.0A58 58 0 0 1 29.0 29.0Z" fill="#6fd6a8"/><path d="M70 70L29.0 29.0A58 58 0 0 1 70.0 12.0Z" fill="#d9577a"/><circle cx="70" cy="70" r="59" fill="none" stroke="#fff3d6" stroke-width="3"/></g>
-          <circle cx="70" cy="70" r="12" fill="#fff3d6"/><path d="M61 4h18l-9 17z" fill="#fff"/>
+          <circle cx="70" cy="70" r="59" fill="none" stroke="#ffd97d" stroke-width="7"/><circle cx="92.4" cy="15.4" r="3" fill="#fff"/><circle cx="124.4" cy="47.3" r="3" fill="#fff"/><circle cx="124.6" cy="92.4" r="3" fill="#fff"/><circle cx="92.8" cy="124.4" r="3" fill="#fff"/><circle cx="47.7" cy="124.6" r="3" fill="#fff"/><circle cx="15.6" cy="92.8" r="3" fill="#fff"/><circle cx="15.4" cy="47.7" r="3" fill="#fff"/><circle cx="47.1" cy="15.6" r="3" fill="#fff"/><circle cx="70" cy="70" r="12" fill="#fff3d6"/><path d="M61 4h18l-9 17z" fill="#fff"/>
         </svg>
+        <h2 data-t="onbT4"></h2>
         <p data-t="onb5">Her gün çarkı çevir, görevi tamamla, ödülleri topla. 5 tam isabetle Ateş Modu’nu aç!</p>
         <div class="onb-chips"><span>🎡 <i data-t="wheel" style="font-style:normal">Şans Çarkı</i></span><span>🎯 <i data-t="quest" style="font-style:normal">Günlük Görev</i></span><span>🔥 <i data-t="chipFire" style="font-style:normal">Ateş Modu</i></span><span>⏱️ <i data-t="timeMode" style="font-style:normal">60 Saniye Modu</i></span><span>📅 <i data-t="daily" style="font-style:normal">Giriş Serisi</i></span><span>🏆 <i data-t="achs" style="font-style:normal">Başarımlar</i></span><span>⭐ <i data-t="rank" style="font-style:normal">Rütbe</i></span></div>
       </section>
@@ -618,7 +648,8 @@
           <g class="a-snake"><rect x="4" y="50" width="26" height="26" rx="8" fill="#e06a70"/></g><g class="a-snake"><rect x="32" y="50" width="26" height="26" rx="8" fill="#f4877a"/></g><g class="a-snake"><rect x="60" y="50" width="26" height="26" rx="8" fill="#ff9d80"/></g><g class="a-snake"><rect x="88" y="50" width="26" height="26" rx="8" fill="#ffbd8f"/></g><g class="a-snake"><rect x="116" y="50" width="26" height="26" rx="8" fill="#ffe0a8"/><circle cx="124" cy="59" r="2.6" fill="#4a2342"/><circle cx="134" cy="59" r="2.6" fill="#4a2342"/></g>
           <g class="a-pop"><circle cx="158" cy="63" r="8" fill="#ffd23f"/></g>
         </svg>
-        <p data-t="onb6">Yılan oyunu: 3 zorluk, 5 arena teması ve sürprizler: can, yavaşlatma, kısaltma, çift puan!</p>
+        <h2 data-t="onbT5"></h2>
+        <p data-t="onb6">3 zorluk, farklı arenalar ve sürprizler: can, yavaşlatma, kısaltma, çift puan!</p>
       </section>
       <section class="onb-page" hidden>
         <svg class="onb-art" viewBox="0 0 160 130" aria-hidden="true">
@@ -628,7 +659,8 @@
           <g class="a-gold"><rect x="106" y="80" width="44" height="38" rx="5" fill="#e0404f"/><rect x="102" y="70" width="52" height="14" rx="4" fill="#f4667a"/><path d="M123 70h10v48h-10z" fill="#ffe0a8"/><path d="M128 70c-4-14-22-14-16-4 3 4 11 4 16 4zm0 0c4-14 22-14 16-4-3 4-11 4-16 4z" fill="#ffe0a8"/></g>
           <g class="a-twinkle"><circle cx="126" cy="22" r="3" fill="#fff"/></g><g class="a-twinkle"><circle cx="146" cy="44" r="2.5" fill="#fff"/></g><g class="a-twinkle"><circle cx="12" cy="36" r="2.5" fill="#fff"/></g>
         </svg>
-        <p data-t="onb7">Kış geldi! Yılbaşı temasında kuleye kar yağar, sakin müzik eşlik eder, her gün sürpriz hediye var. Skorunu ve oyunu arkadaşlarınla paylaş!</p>
+        <h2 data-t="onbT6"></h2>
+        <p data-t="onb7">Yılbaşı temasında kuleye kar yağar, sakin müzik eşlik eder, her gün sürpriz hediye var. Skorunu ve oyunu arkadaşlarınla paylaş!</p>
       </section>
       <section class="onb-page" hidden>
         <svg class="onb-art" viewBox="0 0 160 110" aria-hidden="true">
@@ -642,7 +674,8 @@
           <span style="background:linear-gradient(135deg,#071a2e,#146b6a 55%,#8dffb0)"></span>
           <span style="background:linear-gradient(135deg,#bdf3ff,#2f9fd0 50%,#123a6b)"></span>
         </div>
-        <p data-t="onb4">5 temayı keşfet, kilitli olanları aç ve en yüksek skoru kır!</p>
+        <h2 data-t="onbT7"></h2>
+        <p data-t="onb4">Temaları keşfet, kilitli olanları aç ve en yüksek skoru kır!</p>
       </section>
     </div>
     <div class="onb-dots" id="onbDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -679,7 +712,7 @@ const T = {
     timeMode:'60 Saniye Modu',timeOver:'Süre doldu',timeMiss:'-3 SANİYE',fire:'ATEŞ MODU ×2',daily:'Giriş Serisi',day:'Gün',dailyGot:'Bugünün ödülü: ',dailyNote:'Her gün gir, ödül büyüsün. Bir gün kaçırırsan seri baştan başlar.',ok:'Harika!',spinWord:'Çevirme',
     onb5:'Her gün çarkı çevir, görevi tamamla, ödülleri topla. 5 tam isabetle Ateş Modu’nu aç!',chipFire:'Ateş Modu',
     timeShort:'60 Saniye',snake:'Yılan Oyunu',easy:'Kolay',hard:'Zor',extreme:'Çok Zor',snakeHelp:'Kaydır veya oklara dokun. Yemden sonra çıkan sürprizleri kaçırma!',noteEasy:'Kolay: yavaş, duvarlardan geçersin.',noteHard:'Zor: hızlı, duvar öldürür.',noteExtreme:'Çok Zor: çok hızlı, ortada engeller var.',paused:'Duraklatıldı',resume:'Devam Et',snakeOver:'Oyun bitti',levels:'Zorluk seç',newGame:'Zorluk değiştir',
-    onb6:'Yılan oyunu: 3 zorluk, 5 arena teması ve sürprizler: can, yavaşlatma, kısaltma, çift puan!',
+    onb6:'3 zorluk, farklı arenalar ve sürprizler: can, yavaşlatma, kısaltma, çift puan!',
     games:'Oyunlar',rewards:'Ödüller',news:'Yenilikler',newsDone:'Bu sürümde yeni',newsNext:'Sırada ne var',rank:'Rütbe',rankUp:'Yeni rütbe: ',
     boardSize:'Alan boyutu',size_small:'Küçük',size_mid:'Orta',size_big:'Büyük',wallLabel:'Duvar',wallHit:'Çarpar',wallPass:'İçinden geçer',arenaLabel:'Arena teması',
     arena_grass:'Çimen',arena_desert:'Çöl',arena_ice:'Buz',arena_space:'Uzay',arena_neon:'Neon',item_life:'+1 Can',item_slow:'Yavaşladı',item_cut:'Kısaldı',item_double:'Çift puan',combo:'Seri',snakeSpin:'+1 çark hakkı',
@@ -687,18 +720,19 @@ const T = {
     xmas:'Yılbaşı',arena_xmas:'Yılbaşı',playSnake:'BAŞLAT',snow:'Kar Yağışı',gamesSub:'Yılan · 60 Saniye',spinReady:'çark hakkın var',rewardSubIdle:'Görev · Başarım',
     openGift:'Hediyeni aç',daysLeft:'gün kaldı',newYear:'Mutlu yıllar!',giftTitle:'Yılbaşı Hediyesi',
     backup:'İlerlemeyi Yedekle',backupHelp:'Kodu kopyalayıp sakla. Uygulamayı yeniden yüklersen kodu aşağıya yapıştırıp rekorlarını ve ödüllerini geri al.',copyCode:'Yedek Kodunu Kopyala',sendCode:'Kodu Gönder',pasteHere:'Geri yüklemek için kodu buraya yapıştır',restore:'Geri Yükle',copied:'Kopyalandı ✔',copyByHand:'Kodu seçip elle kopyala.',badCode:'Kod geçersiz.',restoreConfirm:'Şu anki kayıtların silinip koddakiler gelecek. Onaylamak için tekrar dokun.',
-    onb7:'Kış geldi! Yılbaşı temasında kuleye kar yağar, sakin müzik eşlik eder, her gün sürpriz hediye var. Skorunu ve oyunu arkadaşlarınla paylaş!',
+    onb7:'Yılbaşı temasında kuleye kar yağar, sakin müzik eşlik eder, her gün sürpriz hediye var. Skorunu ve oyunu arkadaşlarınla paylaş!',
     posterTitle:'Skor Posterin',posterScore:'SKORUM',posterFloors:'kat',posterDare:'Sen kaç kat çıkabilirsin?',sharePick:'Paylaş',shareWhere:'Nerede paylaşmak istersin?',needNewApp:'Resim paylaşmak için uygulamanın yeni sürümünü yüklemen gerekiyor.',shareFail:'Paylaşılamadı, tekrar dene.',
     gShare:'Paylaş',shareApp:'Uygulamayı Paylaş',soon:'Yakında',inviteTop:'Gel, sen de oyna!',inviteBig1:'KAÇ KAT',inviteBig2:'ÇIKARSIN?',inviteSub:'Kule dizme · Yılan · Günlük ödüller',inviteText:'Solis Stack’i dene! Bakalım kaç kat çıkacaksın? Yakında Google Play ve App Store’da.',
     music:'Sakin Müzik',privacy:'Gizlilik ve KVKK',faqTitle:'Sık Sorulan Sorular',padLabel:'Tuşlar',pad_mid:'Normal',pad_big:'Büyük',pad_off:'Kaydırma',
     privacyText:'Veri sorumlusu: Mustafa ŞAHBAZ (YigAs Teknoloji), mustafa@mustafasahbaz.com\n\nSkorların ve ayarların yalnızca telefonunda tutulur. Üyelik, reklam ve takip yoktur.\n\n“Geliştiriciye Yaz” ile gönderirsen: mesajın, istersen yazdığın iletişim bilgisi, uygulama sürümü ve dil; geri bildirimini değerlendirmek ve yanıt vermek amacıyla, senin isteğinle, FormSubmit (yurt dışı) hizmeti üzerinden e-posta olarak iletilir.\n\nGüncelleme kontrolü sırasında GitHub IP adresini görebilir.\n\nKVKK 11. madde haklarını (bilgi alma, düzeltme, silme, itiraz) yukarıdaki adrese yazarak kullanabilirsin.',
     faqText:'• İnternet gerekir mi?\nHayır. Yalnızca güncelleme ve mesaj göndermek için gerekir.\n\n• Ücretli mi?\nHayır. Reklam ve satın alma yok; çark da ücretsiz.\n\n• Rekorlarım silinir mi?\nUygulamayı silersen evet. Önce “İlerlemeyi Yedekle” ile kod al.\n\n• Derin Okyanus nasıl açılır?\nTüm oyunlarda toplam 100 tam isabet yap. Üst üste olması gerekmez.',
+    spinning:'Dönüyor…',onbT2:'Tam zamanında bırak',onbT3:'Altın blok ve Son Şans',onbT4:'Her gün yeni ödül',onbT5:'Yılan oyunu',onbT6:'Kış geldi!',onbT7:'Temanı seç',
     writeTitle:'Geliştiriciye Yaz',writeAsk:'Ne yazmak istiyorsun?',writeHint:'Öneri, hata veya görüşünü yaz...',replyHint:'Cevap istersen e-posta veya telefon (isteğe bağlı)',send:'Gönder',sending:'Gönderiliyor...',
     sent:'Mesajın geliştiriciye ulaştı. Teşekkürler! 🧡',sendFail:'Gönderilemedi. İnternetini kontrol edip tekrar dene.',notActive:'Mesaj servisi henüz etkinleştirilmedi. Lütfen daha sonra tekrar dene.',tooShort:'Lütfen bir mesaj yaz.',
     replayIntro:'Tanıtımı Tekrar İzle',skip:'Geç',next:'İleri',startGame:'Oyuna Başla',shieldLocked:'🔒 Son Şans · 10. kat',
     onb1:'Işığa doğru kendi kuleni inşa et',onb2:'Kayan blokları tam hizada bırak. Üst üste 3 tam isabet bloğunu yeniden genişletir!',
     onb3:'Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans kalkanı seni 1 kez kurtarır!',
-    onb4:'5 temayı keşfet, kilitli olanları aç ve en yüksek skoru kır!',resumeGame:'Devam Et',version:'Sürüm 1.5.0'
+    onb4:'Temaları keşfet, kilitli olanları aç ve en yüksek skoru kır!',resumeGame:'Devam Et',version:'Sürüm 1.5.1'
   },
   en:{
     best:'Best',hint:'Tap the screen to drop the block',tag:'Rise toward the light. 3 perfect drops widen your block; Gold Blocks give +3 bonus.',
@@ -716,7 +750,7 @@ const T = {
     timeMode:'60 Second Mode',timeOver:'Time is up',timeMiss:'-3 SECONDS',fire:'FIRE MODE ×2',daily:'Login Streak',day:'Day',dailyGot:'Today\'s reward: ',dailyNote:'Come back every day for bigger rewards. Miss a day and the streak restarts.',ok:'Great!',spinWord:'Spin',
     onb5:'Spin the wheel daily, finish the quest and collect rewards. 5 perfects start Fire Mode!',chipFire:'Fire Mode',
     timeShort:'60 Seconds',snake:'Snake',easy:'Easy',hard:'Hard',extreme:'Very Hard',snakeHelp:'Swipe or tap the arrows. Grab the surprises that pop up!',noteEasy:'Easy: slow, walls wrap around.',noteHard:'Hard: fast, walls are deadly.',noteExtreme:'Very Hard: very fast, with obstacles.',paused:'Paused',resume:'Resume',snakeOver:'Game over',levels:'Choose difficulty',newGame:'Change difficulty',
-    onb6:'Snake: 3 difficulties, 5 arenas and pickups: life, slow, shrink, double points!',
+    onb6:'Snake: 3 difficulties, many arenas and pickups: life, slow, shrink, double points!',
     games:'Games',rewards:'Rewards',news:'What\'s New',newsDone:'New in this version',newsNext:'Coming next',rank:'Rank',rankUp:'New rank: ',
     boardSize:'Board size',size_small:'Small',size_mid:'Medium',size_big:'Large',wallLabel:'Walls',wallHit:'Deadly',wallPass:'Pass through',arenaLabel:'Arena theme',
     arena_grass:'Grass',arena_desert:'Desert',arena_ice:'Ice',arena_space:'Space',arena_neon:'Neon',item_life:'+1 Life',item_slow:'Slowed',item_cut:'Shortened',item_double:'Double points',combo:'Combo',snakeSpin:'+1 wheel spin',
@@ -724,18 +758,19 @@ const T = {
     xmas:'Holiday',arena_xmas:'Holiday',playSnake:'START',snow:'Snowfall',gamesSub:'Snake · 60 Seconds',spinReady:'spins ready',rewardSubIdle:'Quest · Badges',
     openGift:'Open your gift',daysLeft:'days left',newYear:'Happy New Year!',giftTitle:'Holiday Gift',
     backup:'Back Up Progress',backupHelp:'Copy and keep this code. After reinstalling, paste it below to get your records and rewards back.',copyCode:'Copy Backup Code',sendCode:'Send the Code',pasteHere:'Paste a code here to restore',restore:'Restore',copied:'Copied ✔',copyByHand:'Select and copy the code.',badCode:'Invalid code.',restoreConfirm:'Your current records will be replaced. Tap again to confirm.',
-    onb7:'Winter is here! Snow falls on your tower, calm music plays and there is a gift every day. Share your score and the game with friends!',
+    onb7:'Snow falls on your tower, calm music plays and there is a gift every day. Share your score and the game with friends!',
     posterTitle:'Your Score Poster',posterScore:'MY SCORE',posterFloors:'floors',posterDare:'How high can you stack?',sharePick:'Share',shareWhere:'Where do you want to share?',needNewApp:'Install the new app version to share pictures.',shareFail:'Could not share, try again.',
     gShare:'Share',shareApp:'Share the App',soon:'Coming soon',inviteTop:'Come and play!',inviteBig1:'HOW HIGH',inviteBig2:'CAN YOU GO?',inviteSub:'Block stacking · Snake · Daily rewards',inviteText:'Try Solis Stack! How high can you stack? Coming soon to Google Play and the App Store.',
     music:'Calm Music',privacy:'Privacy',faqTitle:'FAQ',padLabel:'Controls',pad_mid:'Normal',pad_big:'Large',pad_off:'Swipe only',
     privacyText:'Controller: Mustafa ŞAHBAZ (YigAs Teknoloji), mustafa@mustafasahbaz.com\n\nYour scores and settings stay on your phone. No accounts, ads or tracking.\n\nIf you use “Contact Developer”, your message, the optional contact detail, app version and language are emailed through FormSubmit (outside Türkiye) so your feedback can be handled and answered.\n\nGitHub can see your IP address when the app checks for updates.\n\nYou may ask for access, correction or deletion by writing to the address above.',
     faqText:'• Do I need internet?\nNo. Only for updates and sending messages.\n\n• Is it paid?\nNo. No ads or purchases; the wheel is free.\n\n• Will I lose my records?\nYes if you uninstall. Get a code with “Back Up Progress” first.\n\n• How do I unlock Deep Ocean?\nMake 100 perfect drops in total. They need not be in a row.',
+    spinning:'Spinning…',onbT2:'Drop it just right',onbT3:'Gold block and Last Chance',onbT4:'A new reward every day',onbT5:'Snake',onbT6:'Winter is here!',onbT7:'Pick your theme',
     writeTitle:'Contact Developer',writeAsk:'What would you like to say?',writeHint:'Your idea, bug or feedback...',replyHint:'Email or phone if you want a reply (optional)',send:'Send',sending:'Sending...',
     sent:'Your message reached the developer. Thank you! 🧡',sendFail:'Could not send. Check your connection and try again.',notActive:'The message service is not active yet. Please try again later.',tooShort:'Please write a message.',
     replayIntro:'Watch Intro Again',skip:'Skip',next:'Next',startGame:'Start Game',shieldLocked:'🔒 Last Chance · floor 10',
     onb1:'Build your own tower toward the light',onb2:'Drop the sliding blocks in perfect alignment. 3 perfect drops in a row widen your block again!',
     onb3:'The Gold Block on every 7th floor gives +3 points. After floor 10, the Last Chance shield saves you once!',
-    onb4:'Discover 5 themes, unlock them all and beat the high score!',resumeGame:'Continue',version:'Version 1.5.0'
+    onb4:'Discover the themes, unlock them all and beat the high score!',resumeGame:'Continue',version:'Version 1.5.1'
   }
 };
 
@@ -1403,7 +1438,7 @@ function refreshMenu() {
   document.querySelector('.theme[data-theme="xmas"]').hidden = !WINTER;
   document.querySelector('#menu .themes').classList.toggle('six', WINTER);
   refreshGift();
-  $('newsDot').hidden = store.get('newsSeen', '') === '1.5.0';
+  $('newsDot').hidden = store.get('newsSeen', '') === '1.5.1';
   document.querySelectorAll('.theme').forEach(b => {
     const id = b.dataset.theme, open = themeOpen(id);
     b.classList.toggle('locked', !open);
@@ -1470,24 +1505,36 @@ const PRIZES = [
 ];
 const spinsLeft = () => meta.spins + (meta.spinDay !== today() ? 1 : 0);
 const prizeName = p => Object.entries(p.give).map(([k, n]) => `${n} × ${T[lang][k === 'lives' ? 'lives' : k]}`).join(', ');
+const PRIZE_ICON = {lives:'❤️', wide:'↔️', rain:'✨'};
 function renderWheel() {
   const t = T[lang];
   $('sheetTitle').textContent = t.wheel;
   const colors = ['#ff7f8f','#ffb36b','#ffd86b','#a36bd9','#ff8fb0','#5fb8e8','#6fd6a8','#d9577a'];
   const pt = (deg, r) => [100 + r * Math.sin(deg * Math.PI / 180), 100 - r * Math.cos(deg * Math.PI / 180)];
   const slices = PRIZES.map((p, i) => {
-    const [x1, y1] = pt(i * 45 - 22.5, 96), [x2, y2] = pt(i * 45 + 22.5, 96);
-    return `<path d="M100 100L${x1} ${y1}A96 96 0 0 1 ${x2} ${y2}Z" fill="${colors[i]}"/><text x="100" y="34" text-anchor="middle" font-size="${p.icon.length > 4 ? 11 : 15}" transform="rotate(${i * 45} 100 100)">${p.icon}</text>`;
+    const [x1, y1] = pt(i * 45 - 22.5, 90), [x2, y2] = pt(i * 45 + 22.5, 90);
+    const [key, count] = Object.entries(p.give)[0];
+    return `<path d="M100 100L${x1} ${y1}A90 90 0 0 1 ${x2} ${y2}Z" fill="${colors[i]}" stroke="#fff3d6" stroke-width="1.2"/>
+      <g transform="rotate(${i * 45} 100 100)"><text x="100" y="36" text-anchor="middle" font-size="21">${PRIZE_ICON[key]}</text><text x="100" y="54" text-anchor="middle" font-size="13" font-weight="900" fill="#3b1540">×${count}</text></g>`;
   }).join('');
-  $('sheetBody').innerHTML = `<div class="wheel-wrap"><div class="pointer"></div><svg id="wheelSvg" viewBox="0 0 200 200">${slices}<circle cx="100" cy="100" r="97" fill="none" stroke="#fff3d6" stroke-width="4"/><circle cx="100" cy="100" r="18" fill="#fff3d6"/></svg></div>
-    <div class="prize" id="prize" aria-live="polite"></div><button class="primary" id="btnSpin"></button><p class="muted" style="margin-top:10px">${t.freeNote}</p>`;
-  $('btnSpin').onclick = spin;
+  const bulbs = Array.from({length:16}, (_, i) => { const [x, y] = pt(i * 22.5, 95); return `<circle class="bulb${i % 2 ? ' odd' : ''}" cx="${x}" cy="${y}" r="2.8"/>`; }).join('');
+  $('sheetBody').innerHTML = `<div class="spins-left" id="spinsLeft"></div>
+    <div class="wheel-wrap"><div class="pointer"></div>
+      <svg id="wheelSvg" viewBox="0 0 200 200">${slices}</svg>
+      <svg class="rim" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="95" fill="none" stroke="#7a3b78" stroke-width="10"/><circle cx="100" cy="100" r="99" fill="none" stroke="#ffd97d" stroke-width="2"/><circle cx="100" cy="100" r="90.5" fill="none" stroke="#ffd97d" stroke-width="1.5"/>${bulbs}</svg>
+      <button class="hub-spin" id="btnHubSpin">${t.spin}</button>
+    </div>
+    <div class="prize win" id="prize" aria-live="polite"></div><button class="primary" id="btnSpin"></button>
+    <div class="legend">${Object.entries(PRIZE_ICON).map(([k, icon]) => `<span>${icon} ${t[k]}</span>`).join('')}</div>
+    <p class="muted" style="margin-top:8px">${t.freeNote}</p>`;
+  $('btnSpin').onclick = spin; $('btnHubSpin').onclick = spin;
   updateSpinButton();
 }
 function updateSpinButton() {
   const t = T[lang], n = spinsLeft(), b = $('btnSpin');
-  b.textContent = n ? `${t.spin} (${t.spinsLeft}${n})` : t.spin;
-  b.disabled = !n || spinning;
+  b.textContent = spinning ? t.spinning : t.spin;
+  b.disabled = !n || spinning; $('btnHubSpin').disabled = b.disabled;
+  $('spinsLeft').textContent = `🎟️ ${t.spinsLeft}${n}`;
   if (!n && !$('prize').textContent) $('prize').textContent = t.noSpin;
 }
 function spin() {
@@ -1504,12 +1551,18 @@ function spin() {
   saveMeta();
   $('prize').textContent = ''; updateSpinButton();
   const svg = $('wheelSvg');
+  svg.parentElement.classList.add('spinning');
   void svg.getBoundingClientRect();
   svg.style.transform = `rotate(${360 * 5 - i * 45}deg)`;
   for (let k = 0; k < 18; k++) setTimeout(() => tone(700 + k * 12, {type:'triangle', dur:.05, vol:.1}), 3600 * (k / 18) ** 2);
   setTimeout(() => {
     spinning = false; sfx.grow(); vibrate(30);
-    if ($('prize')) { $('prize').textContent = T[lang].won + p.icon + ' ' + prizeName(p); updateSpinButton(); }
+    if ($('prize')) {
+      svg.parentElement.classList.remove('spinning');
+      $('prize').textContent = T[lang].won + p.icon + ' ' + prizeName(p);
+      $('prize').classList.remove('pop'); void $('prize').offsetWidth; $('prize').classList.add('pop');
+      updateSpinButton();
+    }
     refreshMenu();
   }, 4100);
 }
@@ -1648,7 +1701,7 @@ async function sendMessage() {
     const res = await fetch(FEEDBACK_URL, { method:'POST', signal:ctl.signal,
       headers:{'Content-Type':'application/json', 'Accept':'application/json'},
       body:JSON.stringify({ _subject:'Solis Stack oyuncu mesajı', _captcha:'false', _template:'table',
-        Mesaj:text, Iletisim:$('reply').value.trim() || '-', Surum:'1.5.0', Dil:lang }) });
+        Mesaj:text, Iletisim:$('reply').value.trim() || '-', Surum:'1.5.1', Dil:lang }) });
     const data = await res.json();
     if (String(data.success) !== 'true') { out.textContent = /activ/i.test(data.message || '') ? t.notActive : t.sendFail; btn.disabled = false; return; }
     store.set('draft', ''); msg.value = ''; $('reply').value = ''; out.textContent = t.sent; btn.disabled = false;
@@ -1798,16 +1851,16 @@ $('hub').onclick = e => { if (e.target === $('hub')) closeHub(); };
 
 /* Yenilikler: her sürümde yalnızca bu listeler yenilenir */
 const NEWS = {
-  tr:{ done:[['🎵','Huzur veren sakin müzik (ayarlardan kapatılır)'],['❄️','Yılbaşı temasında oyunda kar; bloklardan kar dökülür'],['🕹️','Yılan tuşları: normal, büyük ya da sadece kaydırma'],['⚙️','Yeni aç-kapa anahtarları ve derli toplu menü'],['❓','Sık sorulan sorular, Gizlilik ve KVKK'],['⚡','Daha hafif ve akıcı çalışma'],['🚀','Açılışta tek, düzgün ekran']],
+  tr:{ done:[['🎵','Huzur veren sakin müzik (ayarlardan kapatılır)'],['❄️','Yılbaşı temasında oyunda kar; bloklardan kar dökülür'],['🕹️','Yılan tuşları: normal, büyük ya da sadece kaydırma'],['⚙️','Yeni aç-kapa anahtarları ve derli toplu menü'],['❓','Sık sorulan sorular, Gizlilik ve KVKK'],['⚡','Daha hafif ve akıcı çalışma'],['🎡','Şans çarkı ve tanıtım ekranları yenilendi'],['🚀','Açılışta tek, düzgün ekran']],
        next:[['🧘','Zen modu: acelesiz kule dizme'],['🔔','Çarkın hazır olunca hatırlatma'],['🏅','Arkadaşlarla yarışmak için skor tablosu'],['🏬','Google Play’de yayın']] },
-  en:{ done:[['🎵','Calm background music (switch it off in settings)'],['❄️','Snow in the Holiday theme, falling off your blocks'],['🕹️','Snake controls: normal, large or swipe only'],['⚙️','New switches and a tidier menu'],['❓','FAQ and Privacy'],['⚡','Lighter and smoother'],['🚀','One clean opening screen']],
+  en:{ done:[['🎵','Calm background music (switch it off in settings)'],['❄️','Snow in the Holiday theme, falling off your blocks'],['🕹️','Snake controls: normal, large or swipe only'],['⚙️','New switches and a tidier menu'],['❓','FAQ and Privacy'],['⚡','Lighter and smoother'],['🎡','A new lucky wheel and intro screens'],['🚀','One clean opening screen']],
        next:[['🧘','Zen mode: relaxed stacking'],['🔔','A reminder when your wheel is ready'],['🏅','A leaderboard to compete with friends'],['🏬','Release on Google Play']] }
 };
-const APP_NEWS = '1.5.0';
+const APP_NEWS = '1.5.1';
 const newsUnseen = () => store.get('newsSeen', '') !== APP_NEWS;
 function renderNews() {
   const t = T[lang];
-  $('sheetTitle').textContent = t.news + ' · 1.5.0';
+  $('sheetTitle').textContent = t.news + ' · 1.5.1';
   const list = items => '<ul>' + items.map(([icon, text]) => `<li><b>${icon}</b><span>${text}</span></li>`).join('') + '</ul>';
   $('sheetBody').innerHTML = `<div class="news"><h4>${t.newsDone}</h4>${list(NEWS[lang].done)}<h4>${t.newsNext}</h4>${list(NEWS[lang].next)}</div>`;
 }
@@ -2178,7 +2231,7 @@ window.addEventListener('resize', resize);
 /* ---------- Otomatik güncelleme (yalnızca telefonda) ----------
    GitHub'daki guncelleme/version.json daha yeni bir sürüm gösterirse arka planda indirir;
    oyun bir sonraki açılışta (veya arka plana alınıp dönüldüğünde) yeni sürümle gelir. */
-const WEB_VERSION = 11;
+const WEB_VERSION = 12;
 const UPDATE_URL = 'https://raw.githubusercontent.com/mustafasahbaz/solis-stack/main/guncelleme/version.json';
 async function checkUpdate() {
   const updater = window.Capacitor?.Plugins?.CapacitorUpdater;
