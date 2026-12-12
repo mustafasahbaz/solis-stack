@@ -24,13 +24,32 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Ikonu gercek PNG yap ve Android ikonlarini olustur
+      - name: Ferah Ikon ve Acilis Ekrani (Splash) Olustur
         run: |
           npm install
-          npm install -D @capacitor/assets
+          npm install -D @capacitor/assets @capacitor/splash-screen
           pip install pillow
-          python3 -c "from PIL import Image; img = Image.open('icon.png.jpg').convert('RGBA').resize((1024, 1024)); img.save('assets/icon.png'); img.save('assets/icon-only.png'); img.save('assets/icon-foreground.png')"
-          npx capacitor-assets generate --android --iconBackgroundColor '#121826' --iconBackgroundColorDark '#121826'
+          python3 -c "
+          from PIL import Image
+          bg_color = (18, 24, 38, 255)
+          src = Image.open('icon.png.jpg').convert('RGBA')
+          
+          # 1. Ferah Ikon (Safe Zone uyumlu %68 olcek)
+          icon_canvas = Image.new('RGBA', (1024, 1024), bg_color)
+          icon_resized = src.resize((690, 690), Image.LANCZOS)
+          icon_canvas.paste(icon_resized, (167, 167), icon_resized)
+          icon_canvas.save('assets/icon.png')
+          icon_canvas.save('assets/icon-only.png')
+          icon_canvas.save('assets/icon-foreground.png')
+          
+          # 2. Acilis Ekrani (Splash Screen 2732x2732)
+          splash_canvas = Image.new('RGBA', (2732, 2732), bg_color)
+          splash_logo = src.resize((720, 720), Image.LANCZOS)
+          splash_canvas.paste(splash_logo, ((2732-720)//2, (2732-720)//2), splash_logo)
+          splash_canvas.save('assets/splash.png')
+          splash_canvas.save('assets/splash-dark.png')
+          "
+          npx capacitor-assets generate --android --iconBackgroundColor '#121826' --iconBackgroundColorDark '#121826' --splashBackgroundColor '#121826' --splashBackgroundColorDark '#121826'
           npx cap sync android
 
       - name: APK olustur
