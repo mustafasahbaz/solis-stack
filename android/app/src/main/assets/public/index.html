@@ -77,6 +77,9 @@
   <div class="badges">
     <span class="badge" id="lvlBadge">Lv. 1</span>
     <span class="badge shield locked" id="shieldBadge">🛡️ Son Şans</span>
+    <span class="badge lives" id="livesBadge" hidden></span>
+    <span class="badge timer" id="timerBadge" hidden></span>
+    <span class="badge fire" id="fireBadge" hidden></span>
   </div>
   <div class="score" id="score">0</div>
   <div class="dots" id="dots"><i></i><i></i><i></i></div>
@@ -129,6 +132,74 @@
   .ver-tag{display:block;font-size:11px;color:rgba(255,248,242,.48);margin-top:4px;letter-spacing:.12em;font-weight:700}
 </style>
 
+<style>
+  .screen{gap:12px}
+  #menu .logo{width:clamp(96px,17vh,150px);filter:drop-shadow(0 0 22px rgba(255,214,150,.45))}
+  #menu h1{font-size:clamp(34px,10vw,54px)}
+  .stats-card{display:grid;grid-template-columns:repeat(3,1fr);width:min(340px,100%);flex:none;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:9px 4px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .stats-card div+div{border-left:1px solid var(--line)}
+  .stats-card b{display:block;font-size:22px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.2}
+  .stats-card small{display:block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--soft)}
+  .themes{flex:none}
+  .theme{position:relative}
+  .theme span{position:relative;height:46px;overflow:hidden}
+  .theme span svg{position:absolute;left:50%;bottom:-2px;width:46px;height:44px;transform:translateX(-50%)}
+  .theme.locked span{filter:saturate(.45) brightness(.7)}
+  .theme i.lock{position:absolute;top:18px;left:50%;transform:translateX(-50%);font-style:normal;font-size:18px}
+  .theme small{display:block;font-size:9px;font-weight:600;color:var(--soft);margin-top:2px}
+  #btnStart{flex:none;width:min(340px,100%);font-size:19px;padding:18px 20px;background:linear-gradient(100deg,#fff3d6,#ffc98a 55%,#ff9a8a);color:#4a2342;box-shadow:0 10px 34px rgba(255,160,120,.45);animation:ctaPulse 2.4s ease-in-out infinite}
+  @keyframes ctaPulse{50%{transform:scale(1.03)}}
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(340px,100%);flex:none}
+  .feature{position:relative;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:9px 4px;font-size:11.5px;font-weight:700;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .feature:active{transform:scale(.95)}
+  .feature span{display:block;font-size:22px;line-height:1.3}
+  .feature em{position:absolute;top:-7px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#ff5c7a;color:#fff;font-style:normal;font-size:11px;font-weight:800;display:grid;place-items:center}
+  .lives-line{font-size:12.5px;font-weight:700;text-shadow:0 1px 8px rgba(40,10,50,.6);flex:none;min-height:16px}
+  .badge.lives{color:#ff9db0;border-color:rgba(255,157,176,.55)}
+  #sheet{z-index:12}
+  .quest-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px;text-align:center;margin-bottom:12px}
+  .quest-box p{font-size:15px;font-weight:700;line-height:1.5;margin-bottom:12px}
+  .progress{height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin-bottom:8px}
+  .progress i{display:block;height:100%;background:var(--accent)}
+  .muted{font-size:12px;line-height:1.5;color:var(--soft);text-align:center}
+  .ach{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:9px 12px;margin-bottom:7px}
+  .ach span{font-size:22px;width:28px;text-align:center}
+  .ach b{display:block;font-size:13px}
+  .ach small{display:block;font-size:11px;color:var(--soft)}
+  .ach.off{opacity:.5}
+  .ach.off span{filter:grayscale(1)}
+  .wheel-wrap{position:relative;width:min(260px,100%);margin:0 auto 12px}
+  .wheel-wrap svg{display:block;width:100%;height:auto;transition:transform 4s cubic-bezier(.15,.85,.2,1)}
+  .pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid #fff;z-index:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+  .modal .primary{display:block;width:100%;background:var(--ink);color:var(--accent-ink);font-size:14px;font-weight:800;padding:13px;border-radius:16px;text-align:center}
+  .modal .primary:disabled{opacity:.45}
+  .prize{min-height:42px;text-align:center;font-size:14px;font-weight:800;color:var(--accent);margin-bottom:8px;line-height:1.4}
+  .modal textarea,.modal input{display:block;width:100%;font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;user-select:text;-webkit-user-select:text;touch-action:auto}
+  .modal textarea{min-height:130px;resize:vertical}
+  .modal ::placeholder{color:rgba(255,248,242,.5)}
+  .group-title{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--soft);margin:4px 2px 8px}
+  .share-btn{background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:11px 26px;font-size:13.5px;font-weight:800;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  #btnTime{flex:none;width:min(340px,100%);background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:11px;font-size:14px;font-weight:800;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .badge.fire{color:#ffb347;border-color:rgba(255,150,60,.8);box-shadow:0 0 14px rgba(255,120,40,.55)}
+  .badge.timer{font-size:15px;font-variant-numeric:tabular-nums}
+  .badge.timer.low{color:#ff8095;border-color:#ff8095}
+  .days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+  .day{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px 2px;text-align:center;font-size:10.5px;font-weight:700;color:var(--soft)}
+  .day span{display:block;font-size:18px;line-height:1.5}
+  .day.got{opacity:.5}
+  .day.now{border-color:var(--accent);background:rgba(255,217,160,.16);color:var(--ink);opacity:1}
+  #menu .tag{display:none}
+  #menu h1{white-space:nowrap;font-size:clamp(28px,9vw,42px)}
+  #menu .themes{grid-template-columns:repeat(5,1fr);gap:6px}
+  #menu .theme{padding:5px 3px 7px;font-size:10px;border-radius:13px}
+  #menu .theme span{margin-bottom:5px}
+  #menu .theme span svg{width:40px;height:40px}
+  #menu .theme.locked i.lock{top:14px;font-size:15px}
+  #menu .theme small{font-size:8.5px;line-height:1.2}
+  @media (max-height:660px){.screen{gap:7px;padding-top:calc(58px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}#menu .logo{width:56px}#menu h1{font-size:28px}.feature{padding:6px 4px}#btnTime{padding:8px}.lives-line:empty{display:none}}
+  @media (max-height:740px){.screen{gap:9px}#menu .logo{width:72px}#menu .tag{display:none}.theme span{height:36px}.theme span svg{height:34px}#btnStart{padding:14px 20px}}
+</style>
+
 <div class="screen" id="menu">
   <svg class="logo" viewBox="0 0 120 120" aria-hidden="true">
     <defs>
@@ -151,12 +222,26 @@
   </svg>
   <h1>SOLIS <b>STACK</b></h1>
   <p class="tag" data-t="tag">Işığa doğru yüksel. Üst üste 3 tam isabet bloğu genişletir; Altın Bloklar +3 puan verir.</p>
+  <div class="stats-card">
+    <div><b id="stBest">0</b><small data-t="best">En İyi</small></div>
+    <div><b id="stFloor">0</b><small data-t="bestFloor">En Yüksek Kat</small></div>
+    <div><b id="stGames">0</b><small data-t="gamesPlayed">Oyun</small></div>
+  </div>
   <div class="themes" role="group" aria-label="Tema">
     <button class="theme" data-theme="solis" aria-pressed="true"><span style="background:linear-gradient(135deg,#ffd3a0,#f47c7c 55%,#6d4a8e)"></span><em style="font-style:normal" data-t="solis">Solis Gün Batımı</em></button>
     <button class="theme" data-theme="pastel" aria-pressed="false"><span style="background:linear-gradient(135deg,#bfe6d8,#c9d2f5 50%,#f7c8d8)"></span><em style="font-style:normal" data-t="pastel">Pastel</em></button>
     <button class="theme" data-theme="neon" aria-pressed="false"><span style="background:linear-gradient(135deg,#0d0b2b,#7a2cff 55%,#19f0ff)"></span><em style="font-style:normal" data-t="neon">Neon Gece</em></button>
+    <button class="theme" data-theme="aurora" aria-pressed="false"><span style="background:linear-gradient(135deg,#071a2e,#146b6a 55%,#8dffb0)"></span><em style="font-style:normal" data-t="aurora">Kutup Işığı</em><small></small></button>
+    <button class="theme" data-theme="ocean" aria-pressed="false"><span style="background:linear-gradient(135deg,#bdf3ff,#2f9fd0 50%,#123a6b)"></span><em style="font-style:normal" data-t="ocean">Derin Okyanus</em><small></small></button>
   </div>
-  <button class="cta" id="btnStart" data-t="start">Başla</button>
+  <button class="cta" id="btnStart" data-t="startGame">Oyuna Başla</button>
+  <button id="btnTime">⏱️ <i data-t="timeMode" style="font-style:normal">60 Saniye Modu</i><i id="stTime" style="font-style:normal"></i></button>
+  <div class="lives-line" id="livesLine"></div>
+  <div class="features">
+    <button class="feature" id="btnWheel"><span>🎡</span><i data-t="wheel" style="font-style:normal">Şans Çarkı</i><em id="spinBadge" hidden></em></button>
+    <button class="feature" id="btnQuest"><span>🎯</span><i data-t="quest" style="font-style:normal">Günlük Görev</i><em id="questBadge" hidden>✓</em></button>
+    <button class="feature" id="btnAch"><span>🏆</span><i data-t="achs" style="font-style:normal">Başarımlar</i></button>
+  </div>
 </div>
 
 <div class="screen" id="over" hidden>
@@ -166,6 +251,7 @@
     <p id="record"></p>
   </div>
   <button class="cta" id="btnAgain" data-t="again">Tekrar oyna</button>
+  <button class="share-btn" id="btnShare">📤 <i data-t="share" style="font-style:normal">Skorumu Paylaş</i></button>
   <button class="ghost" id="btnMenu" data-t="menu">Ana menü ve temalar</button>
 </div>
 
@@ -176,6 +262,7 @@
       <button class="close-btn" id="btnCloseDrawer" aria-label="Kapat">✕</button>
     </div>
 
+    <div class="group-title" data-t="gStats">İstatistik</div>
     <div class="stats-grid">
       <div class="stat-box">
         <small data-t="best">En İyi</small>
@@ -191,28 +278,30 @@
       </div>
     </div>
 
+    <div class="group-title" data-t="gSettings">Ayarlar</div>
     <div class="menu-row">
-      <span data-t="soundLabel">Ses Efektleri</span>
+      <span>🔊 <i data-t="soundLabel" style="font-style:normal">Ses Efektleri</i></span>
       <button class="toggle-btn" id="drawerSoundBtn">Açık</button>
     </div>
 
     <div class="menu-row">
-      <span data-t="vibLabel">Titreşim</span>
+      <span>📳 <i data-t="vibLabel" style="font-style:normal">Titreşim</i></span>
       <button class="toggle-btn" id="drawerVibBtn">Açık</button>
     </div>
 
+    <div class="group-title" data-t="gHelp">Yardım</div>
     <div class="how-box">
       <h4 data-t="howTitle">Nasıl Oynanır?</h4>
-      <p data-t="howText">Blokları tam hizada üst üste diz. 3 tam isabet bloğu genişletir; her 7. katta gelen Altın Blok tam isabette +3 puan verir. 10. kattan sonra 1 kez Son Şans kalkanı devreye girer!</p>
+      <p data-t="howText">Blokları tam hizada üst üste diz. 3 tam isabet bloğu genişletir, 5 tam isabet Ateş Modu’nu açar (puanlar ×2); her 7. katta gelen Altın Blok tam isabette +3 puan verir. 10. kattan sonra 1 kez Son Şans kalkanı devreye girer!</p>
     </div>
 
-    <a class="btn-link contact-btn" href="mailto:mustafa@mustafasahbaz.com?subject=Solis%20Stack%20Geri%20Bildirim">
+    <button class="contact-btn" id="btnContact">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="2" y="4" width="20" height="16" rx="2"/>
         <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
       </svg>
       <span data-t="contactDev">Geliştiriciye Yaz</span>
-    </a>
+    </button>
 
     <button class="resume-btn" id="btnReplayIntro" data-t="replayIntro" style="margin-bottom:9px">Tanıtımı Tekrar İzle</button>
 
@@ -220,8 +309,18 @@
 
     <div class="signature">
       <div id="signatureText"><strong>Mustafa Şahbaz</strong> tarafından 🧡 üretilmiştir</div>
-      <span class="ver-tag" id="verText">Sürüm 1.0.0</span>
+      <span class="ver-tag" id="verText">Sürüm 1.1.0</span>
     </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="sheet" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="modal-head">
+      <h3 id="sheetTitle"></h3>
+      <button class="close-btn" id="btnCloseSheet" aria-label="Kapat">✕</button>
+    </div>
+    <div id="sheetBody"></div>
   </div>
 </div>
 
@@ -318,11 +417,20 @@ const T = {
     perfect:'Tam isabet',goldBonus:'ALTIN TAM İSABET +3!',wider:'Blok genişledi!',saved:'SON ŞANS KURTARDI!',levelUp:'SEVİYE ATLADIN! Lv.',
     shieldReady:'🛡️ Son Şans',shieldUsed:'🛡️ Kullanıldı',record:'Yeni rekor!',bestIs:'En yüksek skor: ',sound:'Ses',
     drawerTitle:'Menü',maxLevel:'En Yüksek Lv',gamesPlayed:'Oyun',soundLabel:'Ses Efektleri',vibLabel:'Titreşim',on:'Açık',off:'Kapalı',
-    howTitle:'Nasıl Oynanır?',howText:'Blokları tam hizada üst üste diz. 3 tam isabet bloğu genişletir; her 7. katta gelen Altın Blok tam isabette +3 puan verir. 10. kattan sonra 1 kez Son Şans kalkanı devreye girer!',
-    contactDev:'Geliştiriciye Yaz',replayIntro:'Tanıtımı Tekrar İzle',skip:'Geç',next:'İleri',startGame:'Oyuna Başla',shieldLocked:'🔒 Son Şans · 10. kat',
+    howTitle:'Nasıl Oynanır?',howText:'Blokları tam hizada üst üste diz. 3 tam isabet bloğu genişletir, 5 tam isabet Ateş Modu’nu açar (puanlar ×2); her 7. katta gelen Altın Blok tam isabette +3 puan verir. 10. kattan sonra 1 kez Son Şans kalkanı devreye girer!',
+    contactDev:'Geliştiriciye Yaz',bestFloor:'En Yüksek Kat',wheel:'Şans Çarkı',quest:'Günlük Görev',achs:'Başarımlar',share:'Skorumu Paylaş',aurora:'Kutup Işığı',ocean:'Derin Okyanus',
+    needAurora:'20. kata ulaş',needOcean:'100 tam isabet',unlocked:'Yeni tema açıldı: ',gStats:'İstatistik',gSettings:'Ayarlar',gHelp:'Yardım',
+    lives:'Can',wide:'Geniş Başlangıç',rain:'Altın Yağmuru',lifeSaved:'CAN KULLANILDI!',boostWide:'Geniş Başlangıç aktif!',boostRain:'Altın Yağmuru aktif!',
+    spin:'Çevir',noSpin:'Yarın yeniden gel. Günlük görevi bitirirsen 1 çevirme daha kazanırsın.',spinsLeft:'Kalan çevirme: ',won:'Kazandın: ',freeNote:'Çark tamamen ücretsizdir. Can, bloğu kaçırdığında oyunda 1 kez seni kurtarır.',
+    questDone:'GÖREV TAMAM! +1 çevirme',doneToday:'Bugünkü görev tamamlandı. Yarın yenisi gelecek.',reward:'Ödül: 1 çark çevirme',achNew:'Başarım: ',
+    shareText:'Solis Stack\'te {s} puan yaptım, {f}. kata çıktım. Sen geçebilir misin? 🏗️',
+    timeMode:'60 Saniye Modu',timeOver:'Süre doldu',timeMiss:'-3 SANİYE',fire:'ATEŞ MODU ×2',daily:'Giriş Serisi',day:'Gün',dailyGot:'Bugünün ödülü: ',dailyNote:'Her gün gir, ödül büyüsün. Bir gün kaçırırsan seri baştan başlar.',ok:'Harika!',spinWord:'Çevirme',
+    writeTitle:'Geliştiriciye Yaz',writeAsk:'Ne yazmak istiyorsun?',writeHint:'Öneri, hata veya görüşünü yaz...',replyHint:'Cevap istersen e-posta veya telefon (isteğe bağlı)',send:'Gönder',sending:'Gönderiliyor...',
+    sent:'Mesajın geliştiriciye ulaştı. Teşekkürler! 🧡',sendFail:'Gönderilemedi. İnternetini kontrol edip tekrar dene.',notActive:'Mesaj servisi henüz etkinleştirilmedi. Lütfen daha sonra tekrar dene.',tooShort:'Lütfen bir mesaj yaz.',
+    replayIntro:'Tanıtımı Tekrar İzle',skip:'Geç',next:'İleri',startGame:'Oyuna Başla',shieldLocked:'🔒 Son Şans · 10. kat',
     onb1:'Işığa doğru kendi kuleni inşa et',onb2:'Kayan blokları tam hizada bırak. Üst üste 3 tam isabet bloğunu yeniden genişletir!',
     onb3:'Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans kalkanı seni 1 kez kurtarır!',
-    onb4:'Gün Batımı, Pastel ve Neon Gece temalarını keşfet, en yüksek skoru kır!',resumeGame:'Devam Et',version:'Sürüm 1.0.0'
+    onb4:'Gün Batımı, Pastel ve Neon Gece temalarını keşfet, en yüksek skoru kır!',resumeGame:'Devam Et',version:'Sürüm 1.1.0'
   },
   en:{
     best:'Best',hint:'Tap, click or press Space to drop the block',tag:'Rise toward the light. 3 perfect drops widen your block; Gold Blocks give +3 bonus.',
@@ -330,11 +438,20 @@ const T = {
     perfect:'Perfect',goldBonus:'GOLD PERFECT +3!',wider:'Block widened!',saved:'LAST CHANCE SAVED!',levelUp:'LEVEL UP! Lv.',
     shieldReady:'🛡️ Last Chance',shieldUsed:'🛡️ Used',record:'New record!',bestIs:'High score: ',sound:'Sound',
     drawerTitle:'Menu',maxLevel:'Max Level',gamesPlayed:'Games',soundLabel:'Sound Effects',vibLabel:'Vibration',on:'On',off:'Off',
-    howTitle:'How to Play?',howText:'Stack sliding blocks squarely. 3 perfect drops widen your block; every 7th Gold Block gives +3 bonus points on a perfect drop. After floor 10, a one-time Last Chance shield protects you!',
-    contactDev:'Contact Developer',replayIntro:'Watch Intro Again',skip:'Skip',next:'Next',startGame:'Start Game',shieldLocked:'🔒 Last Chance · floor 10',
+    howTitle:'How to Play?',howText:'Stack sliding blocks squarely. 3 perfect drops widen your block, 5 start Fire Mode (points ×2); every 7th Gold Block gives +3 bonus points on a perfect drop. After floor 10, a one-time Last Chance shield protects you!',
+    contactDev:'Contact Developer',bestFloor:'Best Floor',wheel:'Lucky Wheel',quest:'Daily Quest',achs:'Achievements',share:'Share My Score',aurora:'Aurora',ocean:'Deep Ocean',
+    needAurora:'Reach floor 20',needOcean:'100 perfects',unlocked:'New theme unlocked: ',gStats:'Stats',gSettings:'Settings',gHelp:'Help',
+    lives:'Lives',wide:'Wide Start',rain:'Gold Rain',lifeSaved:'LIFE USED!',boostWide:'Wide Start active!',boostRain:'Gold Rain active!',
+    spin:'Spin',noSpin:'Come back tomorrow. Finish the daily quest to earn 1 more spin.',spinsLeft:'Spins left: ',won:'You won: ',freeNote:'The wheel is completely free. A life saves you once per game when you miss.',
+    questDone:'QUEST COMPLETE! +1 spin',doneToday:'Today\'s quest is complete. A new one arrives tomorrow.',reward:'Reward: 1 wheel spin',achNew:'Achievement: ',
+    shareText:'I scored {s} and reached floor {f} in Solis Stack. Can you beat me? 🏗️',
+    timeMode:'60 Second Mode',timeOver:'Time is up',timeMiss:'-3 SECONDS',fire:'FIRE MODE ×2',daily:'Login Streak',day:'Day',dailyGot:'Today\'s reward: ',dailyNote:'Come back every day for bigger rewards. Miss a day and the streak restarts.',ok:'Great!',spinWord:'Spin',
+    writeTitle:'Contact Developer',writeAsk:'What would you like to say?',writeHint:'Your idea, bug or feedback...',replyHint:'Email or phone if you want a reply (optional)',send:'Send',sending:'Sending...',
+    sent:'Your message reached the developer. Thank you! 🧡',sendFail:'Could not send. Check your connection and try again.',notActive:'The message service is not active yet. Please try again later.',tooShort:'Please write a message.',
+    replayIntro:'Watch Intro Again',skip:'Skip',next:'Next',startGame:'Start Game',shieldLocked:'🔒 Last Chance · floor 10',
     onb1:'Build your own tower toward the light',onb2:'Drop the sliding blocks in perfect alignment. 3 perfect drops in a row widen your block again!',
     onb3:'The Gold Block on every 7th floor gives +3 points. After floor 10, the Last Chance shield saves you once!',
-    onb4:'Explore the Sunset, Pastel and Neon Night themes and beat the high score!',resumeGame:'Continue',version:'Version 1.0.0'
+    onb4:'Explore the Sunset, Pastel and Neon Night themes and beat the high score!',resumeGame:'Continue',version:'Version 1.1.0'
   }
 };
 
@@ -352,7 +469,11 @@ const THEMES = {
   pastel:{ sky:['#6f7fb3','#9d93c4','#d7a9bf','#f6d3c4'], sun:'255,244,224', panel:'rgba(52,50,100,.30)', accent:'#fff0b8', ink:'#3d3a68',
     color:i => ramp([[160,55,78],[195,62,80],[228,68,83],[275,55,82],[340,72,84],[25,85,82],[48,80,80]], i, .18) },
   neon:{ sky:['#05041a','#0f0a35','#231052','#3a1266'], sun:'160,80,255', panel:'rgba(120,90,255,.18)', accent:'#5ff6ff', ink:'#17104a', neon:true,
-    color:i => [(185 + i * 11) % 360, 100, 60] }
+    color:i => [(185 + i * 11) % 360, 100, 60] },
+  aurora:{ sky:['#061528','#0c3a4a','#146b6a','#3f9d7c'], sun:'141,255,176', panel:'rgba(10,60,66,.36)', accent:'#b8ffd0', ink:'#07303a',
+    color:i => ramp([[150,70,62],[175,68,55],[200,72,62],[265,58,68],[175,68,55]], i, .2) },
+  ocean:{ sky:['#0e2a55','#155a8a','#2f9fd0','#a8e6ee'], sun:'200,246,255', panel:'rgba(8,40,80,.34)', accent:'#c4f4ff', ink:'#0c3158',
+    color:i => ramp([[190,75,70],[205,78,58],[222,70,56],[178,62,56],[196,80,66]], i, .2) }
 };
 
 /* ---------- Kalıcı kayıt ---------- */
@@ -408,6 +529,14 @@ let state = 'menu';            // menu | play | over
 let paused = false;
 let blocks = [], moving = null, debris = [], parts = [], rings = [];
 let streak = 0, score = 0, level = 1, shieldUsed = false, camY = 0, clock = 0, overAt = 0;
+let lifeUsed = false, goldEvery = 7, mode = 'normal', timeLeft = 0;
+const FIRE_AT = 5;
+const onFire = () => state === 'play' && streak >= FIRE_AT;
+// Her modun rekoru ayrı tutulur
+function saveRecord() {
+  if (mode === 'time') { if (score > meta.bestTime) { meta.bestTime = score; saveMeta(); newRecord = true; } }
+  else if (score > best) { best = score; store.set('best', best); newRecord = true; }
+}
 
 function baseTower(demo) {
   blocks = [{x:0, z:0, w:BASE, d:BASE, gold:false}];
@@ -422,25 +551,31 @@ function baseTower(demo) {
 function spawn() {
   const top = blocks[blocks.length - 1], i = blocks.length;
   const axis = i % 2 ? 'x' : 'z';
-  const isGold = i > 0 && i % 7 === 0;
+  const isGold = i > 0 && i % goldEvery === 0;
   moving = {x:top.x, z:top.z, w:top.w, d:top.d, i, axis, dir:1, gold:isGold};
   moving[axis] = top[axis] - RANGE;
 }
-function start() {
+function start(nextMode = mode) {
+  mode = nextMode; timeLeft = 60;
   initAudio(); sfx.start();
   gamesPlayed++; store.set('games', gamesPlayed);
   baseTower(false); score = 0; streak = 0; level = 1; shieldUsed = false;
+  lifeUsed = false; goldEvery = 7;
+  const boost = mode === 'normal' ? takeBoosts() : '';
   state = 'play'; paused = false; spawn();
   $('menu').hidden = true; $('over').hidden = true;
   $('hud').hidden = false; $('hint').hidden = false;
   $('toast').className = 'toast'; $('toast').textContent = '';
   if (document.activeElement) document.activeElement.blur();
   updateHud();
+  if (boost) toast(boost);
+  track('game');
 }
 function toMenu() {
-  state = 'menu'; paused = false; baseTower(true);
+  state = 'menu'; paused = false; baseTower(true); mode = 'normal'; updateHud();
   $('menu').hidden = false; $('over').hidden = true;
   $('hud').hidden = true; $('hint').hidden = true;
+  refreshMenu();
 }
 
 function drop() {
@@ -451,7 +586,7 @@ function drop() {
 
   if (Math.abs(delta) <= TOL) {
     m[axis] = top[axis]; streak++;
-    const bonus = m.gold ? 3 : 1;
+    const bonus = (m.gold ? 3 : 1) * (streak >= FIRE_AT ? 2 : 1);
     score += bonus;
     if (m.gold) sfx.gold(); else sfx.perfect(streak);
     let msg = m.gold ? T[lang].goldBonus : (T[lang].perfect + (streak > 1 ? ' ×' + streak : ''));
@@ -464,23 +599,34 @@ function drop() {
     } else burst(placed, m.gold ? 28 : 12);
     blocks.push(placed);
     rings.push({x:placed.x, z:placed.z, w:placed.w, d:placed.d, y:(m.i + 1) * BH, t:0});
+    if (streak === FIRE_AT) { msg = T[lang].fire; sfx.grow(); burst(placed, 40); }
     toast(msg); vibrate(m.gold ? 25 : 14);
+    track('perfect', m.gold);
   } else {
     const overlap = m[size] - Math.abs(delta);
     if (overlap <= 0) {
-      // Son Şans Kalkanı (10. kattan sonra 1 kez devreye girer)
-      if (!shieldUsed && shieldUnlocked()) {
-        shieldUsed = true;
+      if (mode === 'time') {
+        debris.push({x:m.x, z:m.z, w:m.w, d:m.d, i:m.i, gold:m.gold, y:m.i * BH, vy:0, axis, side:Math.sign(delta), drift:0});
+        streak = 0; timeLeft = Math.max(0, timeLeft - 3); sfx.place(); vibrate(40);
+        toast(T[lang].timeMiss); spawn(); updateHud();
+        return;
+      }
+      // Son Şans Kalkanı (10. kattan sonra 1 kez); yoksa çarktan kazanılan Can (oyunda 1 kez)
+      const byShield = !shieldUsed && shieldUnlocked();
+      if (byShield || (!lifeUsed && meta.lives > 0)) {
+        if (byShield) shieldUsed = true;
+        else { lifeUsed = true; meta.lives--; saveMeta(); }
         sfx.shield(); vibrate(40);
         const saved = {x:top.x, z:top.z, w:top.w, d:top.d, i:m.i, gold:m.gold};
         blocks.push(saved);
         rings.push({x:saved.x, z:saved.z, w:saved.w, d:saved.d, y:(m.i + 1) * BH, t:0});
         burst(saved, 26);
         streak = 0; score++;
-        toast(T[lang].saved);
+        toast(byShield ? T[lang].saved : T[lang].lifeSaved);
         checkLevel();
-        if (score > best) { best = score; store.set('best', best); newRecord = true; }
+        saveRecord();
         spawn(); updateHud();
+        track('floor');
         return;
       }
       debris.push({x:m.x, z:m.z, w:m.w, d:m.d, i:m.i, gold:m.gold, y:m.i * BH, vy:0, axis, side:Math.sign(delta), drift:0});
@@ -497,8 +643,9 @@ function drop() {
     streak = 0; score++; sfx.place();
   }
   checkLevel();
-  if (score > best) { best = score; store.set('best', best); newRecord = true; }
+  saveRecord();
   spawn(); updateHud();
+  track('floor');
 }
 
 const shieldUnlocked = () => blocks.length - 1 >= 10;
@@ -512,7 +659,7 @@ function checkLevel() {
   }
 }
 
-let newRecord = false;
+let newRecord = false, featuresReady = false;
 function gameOver() {
   state = 'over'; overAt = performance.now(); sfx.over(); vibrate(60);
   $('hint').hidden = true;
@@ -522,14 +669,25 @@ function gameOver() {
   }, 750);
 }
 function renderOver() {
+  document.querySelector('#over h2').textContent = T[lang][mode === 'time' ? 'timeOver' : 'over'];
   $('final').textContent = score;
-  $('record').textContent = newRecord ? T[lang].record : T[lang].bestIs + best;
+  $('record').textContent = newRecord ? T[lang].record : T[lang].bestIs + (mode === 'time' ? meta.bestTime : best);
   $('record').className = newRecord ? 'record' : '';
 }
 function vibrate(ms) { try { if (vibOn && navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
 function toast(msg) { const el = $('toast'); el.textContent = msg; el.className = 'toast'; void el.offsetWidth; el.className = 'toast show'; }
+function showTimer() {
+  const t = $('timerBadge');
+  t.hidden = mode !== 'time';
+  t.textContent = '⏱️ ' + Math.ceil(timeLeft);
+  t.className = timeLeft <= 10 ? 'badge timer low' : 'badge timer';
+}
 function updateHud() {
-  $('score').textContent = score; $('best').textContent = best;
+  $('score').textContent = score; $('best').textContent = mode === 'time' ? meta.bestTime : best;
+  showTimer();
+  $('shieldBadge').hidden = mode === 'time';
+  $('fireBadge').hidden = !onFire();
+  $('fireBadge').textContent = '🔥 ×2';
   $('lvlBadge').textContent = 'Lv. ' + level;
   const sb = $('shieldBadge');
   const open = shieldUnlocked();
@@ -537,6 +695,8 @@ function updateHud() {
   sb.className = shieldUsed ? 'badge shield used' : open ? 'badge shield' : 'badge shield locked';
   const n = streak === 0 ? 0 : (streak % 3 || 3);
   [...$('dots').children].forEach((d, i) => d.className = i < n ? 'on' : '');
+  $('livesBadge').hidden = !meta.lives || mode === 'time';
+  $('livesBadge').textContent = '❤️ ' + meta.lives;
 }
 function burst(b, n) {
   for (let k = 0; k < n; k++) {
@@ -550,6 +710,11 @@ function burst(b, n) {
 function update(dt) {
   if (paused) return;
   clock += dt;
+  if (state === 'play' && mode === 'time') {
+    timeLeft = Math.max(0, timeLeft - dt);
+    showTimer();
+    if (timeLeft <= 0) { moving = null; gameOver(); }
+  }
   if (state === 'play' && moving) {
     const top = blocks[blocks.length - 1], a = moving.axis;
     const speed = Math.min(150 + score * 3.5, 335);
@@ -641,6 +806,17 @@ function drawSky() {
   const disc = ctx.createLinearGradient(0, sy - R, 0, sy + R);
   disc.addColorStop(0, `rgba(${th.sun},.75)`); disc.addColorStop(1, `rgba(${th.sun},0)`);
   ctx.fillStyle = disc; ctx.beginPath(); ctx.arc(sx, sy, R, 0, Math.PI * 2); ctx.fill();
+  if (state === 'menu') drawFloaters();
+}
+const floaters = Array.from({length:12}, (_, i) => ({x:Math.random(), y:Math.random(), s:7 + Math.random() * 12, v:.012 + Math.random() * .02, c:i * 2}));
+function drawFloaters() {
+  for (const f of floaters) {
+    const y = ((f.y - clock * f.v) % 1 + 1) % 1 * (H + 80) - 40;
+    const x = f.x * W + Math.sin(clock * .6 + f.c) * 12, a = f.s * COS, b = f.s * SIN, c = theme().color(f.c);
+    poly([[x - a, y], [x, y + b], [x, y + b + f.s], [x - a, y + f.s]], hsl(c, -8, .5));
+    poly([[x + a, y], [x, y + b], [x, y + b + f.s], [x + a, y + f.s]], hsl(c, -18, .5));
+    poly([[x - a, y], [x, y - b], [x + a, y], [x, y + b]], hsl(c, 10, .5));
+  }
 }
 
 function render() {
@@ -651,6 +827,7 @@ function render() {
   for (let k = 1; k < blocks.length; k++) drawBlock(blocks[k], k * BH);
   debris.filter(p => p.side > 0).forEach(drawDebris);
   if (moving && state === 'play') drawBlock(moving, moving.i * BH);
+  if (onFire()) drawFire(blocks[blocks.length - 1]);
 
   for (const r of rings) {
     const grow = r.t * 34, w = r.w / 2 + grow, d = r.d / 2 + grow;
@@ -664,6 +841,21 @@ function render() {
     ctx.fillStyle = theme().neon ? `rgba(160,250,255,${p.life})` : `rgba(255,244,214,${p.life})`;
     ctx.beginPath(); ctx.arc(x, y, (1 + p.life * 2) * S, 0, Math.PI * 2); ctx.fill();
   }
+}
+
+function drawFire(b) {
+  const y = (b.i + 1) * BH;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (let k = 0; k < 28; k++) {
+    const u = k / 28 * 4, side = Math.floor(u), f = u - side - .5;
+    const x = b.x + (side < 2 ? f * b.w : (side === 2 ? -.5 : .5) * b.w);
+    const z = b.z + (side < 2 ? (side === 0 ? -.5 : .5) * b.d : f * b.d);
+    const life = (clock * 1.8 + k * .37) % 1;
+    const [px, py] = iso(x, y + life * 34, z);
+    ctx.fillStyle = `rgba(255,${Math.round(210 - life * 150)},60,${(1 - life) * .75})`;
+    ctx.beginPath(); ctx.arc(px, py, (7 - life * 5) * S, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
 }
 
 let last = performance.now();
@@ -687,6 +879,7 @@ function applyLang() {
   updateDrawerUI();
   updateOnb();
   if (!$('over').hidden) renderOver();
+  if (featuresReady) { refreshMenu(); if (sheetKind) renderSheet(); }
 }
 function applyTheme() {
   const th = theme(), r = document.documentElement.style;
@@ -736,11 +929,261 @@ $('btnResume').onclick = closeDrawer;
 $('drawer').onclick = e => { if (e.target === $('drawer')) closeDrawer(); };
 
 document.querySelectorAll('.theme').forEach(b => b.onclick = () => {
+  if (!themeOpen(b.dataset.theme)) { initAudio(); tone(200, {dur:.15, vol:.2}); return; }
   themeName = b.dataset.theme; store.set('theme', themeName); applyTheme(); initAudio(); tone(660, {dur:.15, vol:.15});
 });
-$('btnStart').onclick = () => { newRecord = false; start(); };
+$('btnStart').onclick = () => { newRecord = false; start('normal'); };
+$('btnTime').onclick = () => { newRecord = false; start('time'); };
 $('btnAgain').onclick = () => { newRecord = false; start(); };
 $('btnMenu').onclick = toMenu;
+
+/* ---------- Kayıtlı ilerleme: can, çark, görev, başarımlar ---------- */
+const DEFAULT_META = {lives:0, wide:0, rain:0, perfects:0, floor:0, spins:0, bestTime:0, loginDay:'', loginStreak:0, spinDay:'', quest:null, quests:0, ach:[]};
+let meta = {...DEFAULT_META};
+try { Object.assign(meta, JSON.parse(store.get('meta', '{}'))); } catch (e) {}
+const saveMeta = () => store.set('meta', JSON.stringify(meta));
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
+
+const QUESTS = [
+  {id:'perfect', goal:10, tr:'Bugün toplam 10 tam isabet yap', en:'Make 10 perfect drops today'},
+  {id:'floor',   goal:15, tr:'Bir oyunda 15. kata ulaş', en:'Reach floor 15 in one game'},
+  {id:'streak',  goal:4,  tr:'Üst üste 4 tam isabet yap', en:'Make 4 perfect drops in a row'},
+  {id:'game',    goal:3,  tr:'Bugün 3 oyun oyna', en:'Play 3 games today'},
+  {id:'gold',    goal:1,  tr:'Bir Altın Bloğu tam isabetle yerleştir', en:'Place a Gold Block perfectly'}
+];
+function quest() {
+  if (!meta.quest || meta.quest.day !== today()) {
+    const d = new Date(), n = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000);
+    meta.quest = {day:today(), id:QUESTS[n % QUESTS.length].id, n:0, done:false}; saveMeta();
+  }
+  return meta.quest;
+}
+const questDef = () => QUESTS.find(q => q.id === quest().id);
+
+const ACHS = [
+  {id:'first', icon:'🧱', tr:['İlk adım','İlk oyununu oyna'], en:['First step','Play your first game'], ok:() => gamesPlayed >= 1},
+  {id:'perfect', icon:'🎯', tr:['Tam isabet','İlk tam isabetini yap'], en:['Bullseye','Make your first perfect drop'], ok:() => meta.perfects >= 1},
+  {id:'triple', icon:'↔️', tr:['Genişleten','Üst üste 3 tam isabet'], en:['Widener','3 perfect drops in a row'], ok:() => streak >= 3},
+  {id:'ten', icon:'🔥', tr:['Durdurulamaz','Üst üste 10 tam isabet'], en:['Unstoppable','10 perfect drops in a row'], ok:() => streak >= 10},
+  {id:'gold', icon:'✨', tr:['Altın dokunuş','Altın Bloğu tam yerleştir'], en:['Golden touch','Place a Gold Block perfectly'], ok:(gold) => gold},
+  {id:'f10', icon:'🏠', tr:['10. kat','10. kata ulaş'], en:['Floor 10','Reach floor 10'], ok:() => meta.floor >= 10},
+  {id:'f25', icon:'🏢', tr:['Gökdelen','25. kata ulaş'], en:['Skyscraper','Reach floor 25'], ok:() => meta.floor >= 25},
+  {id:'f50', icon:'🚀', tr:['Güneşe doğru','50. kata ulaş'], en:['Toward the sun','Reach floor 50'], ok:() => meta.floor >= 50},
+  {id:'g10', icon:'🎮', tr:['Müdavim','10 oyun oyna'], en:['Regular','Play 10 games'], ok:() => gamesPlayed >= 10},
+  {id:'quest', icon:'📅', tr:['Görev adamı','Bir günlük görevi bitir'], en:['On a mission','Finish a daily quest'], ok:() => meta.quests >= 1}
+];
+const LOCKS = { aurora:() => meta.floor >= 20, ocean:() => meta.perfects >= 100 };
+const themeOpen = id => !LOCKS[id] || LOCKS[id]();
+
+// Oyundaki her olay buradan geçer: görev ilerlemesi, başarımlar ve tema kilitleri
+function track(event, gold) {
+  const was = Object.keys(LOCKS).filter(themeOpen);
+  const q = quest(), def = questDef();
+  if (event === 'perfect') meta.perfects++;
+  if (state === 'play') meta.floor = Math.max(meta.floor, blocks.length - 1);
+  if (!q.done) {
+    if (q.id === 'perfect' && event === 'perfect') q.n++;
+    if (q.id === 'game' && event === 'game') q.n++;
+    if (q.id === 'gold' && event === 'perfect' && gold) q.n++;
+    if (q.id === 'floor') q.n = Math.max(q.n, blocks.length - 1);
+    if (q.id === 'streak') q.n = Math.max(q.n, streak);
+    if (q.n >= def.goal) { q.done = true; q.n = def.goal; meta.quests++; meta.spins++; toast(T[lang].questDone); }
+  }
+  for (const a of ACHS) if (!meta.ach.includes(a.id) && a.ok(gold)) { meta.ach.push(a.id); toast(T[lang].achNew + a[lang][0]); }
+  for (const id in LOCKS) if (themeOpen(id) && !was.includes(id)) toast(T[lang].unlocked + T[lang][id]);
+  saveMeta();
+}
+
+// Çarktan kazanılan avantajlar oyun başlarken otomatik kullanılır
+function takeBoosts() {
+  const used = [];
+  if (meta.wide > 0) { meta.wide--; blocks[0].w = blocks[0].d = MAXSIZE; used.push(T[lang].boostWide); }
+  if (meta.rain > 0) { meta.rain--; goldEvery = 4; used.push(T[lang].boostRain); }
+  saveMeta();
+  return used.join(' · ');
+}
+
+function refreshMenu() {
+  $('stBest').textContent = best; $('stFloor').textContent = meta.floor; $('stGames').textContent = gamesPlayed;
+  const line = [];
+  if (meta.lives) line.push('❤️ ' + T[lang].lives + ' ' + meta.lives);
+  if (meta.wide) line.push('↔️ ' + T[lang].wide + ' ' + meta.wide);
+  if (meta.rain) line.push('✨ ' + T[lang].rain + ' ' + meta.rain);
+  $('livesLine').textContent = line.join('  ·  ');
+  const n = spinsLeft();
+  $('spinBadge').hidden = !n; $('spinBadge').textContent = n;
+  $('questBadge').hidden = !quest().done;
+  $('stTime').textContent = meta.bestTime ? ' · ' + meta.bestTime : '';
+  document.querySelectorAll('.theme').forEach(b => {
+    const id = b.dataset.theme, open = themeOpen(id);
+    b.classList.toggle('locked', !open);
+    let lock = b.querySelector('.lock');
+    if (!open && !lock) { lock = document.createElement('i'); lock.className = 'lock'; lock.textContent = '🔒'; b.appendChild(lock); }
+    if (open && lock) lock.remove();
+    const note = b.querySelector('small');
+    if (note) note.textContent = open ? '' : T[lang][id === 'aurora' ? 'needAurora' : 'needOcean'];
+  });
+}
+
+/* Tema düğmelerine küçük kule önizlemesi */
+document.querySelectorAll('.theme').forEach(b => {
+  const th = THEMES[b.dataset.theme];
+  let svg = '';
+  [0, 1, 2].forEach(k => {
+    const [h, sat, l] = th.color(k * 3), y = 30 - k * 9, w = 17 - k * 2;
+    const c = d => `hsl(${h},${sat}%,${l + d}%)`;
+    svg += `<path d="M${23 - w} ${y}L23 ${y + 7}V${y + 15}L${23 - w} ${y + 8}Z" fill="${c(-8)}"/><path d="M${23 + w} ${y}L23 ${y + 7}V${y + 15}L${23 + w} ${y + 8}Z" fill="${c(-18)}"/><path d="M${23 - w} ${y}L23 ${y - 7}L${23 + w} ${y}L23 ${y + 7}Z" fill="${c(8)}" stroke="#fff" stroke-opacity=".5" stroke-width=".6"/>`;
+  });
+  b.querySelector('span').innerHTML = `<svg viewBox="0 0 46 46" aria-hidden="true">${svg}</svg>`;
+});
+
+/* ---------- Açılır sayfa (çark, görev, başarımlar, mesaj) ---------- */
+let sheetKind = null, spinning = false;
+function openSheet(kind) {
+  sheetKind = kind;
+  if (state === 'play') paused = true;
+  $('drawer').hidden = true;
+  $('sheet').hidden = false;
+  renderSheet();
+}
+function closeSheet() {
+  if (spinning) return;
+  $('sheet').hidden = true; sheetKind = null; paused = false; last = performance.now();
+  refreshMenu(); updateHud();
+}
+function renderSheet() {
+  const t = T[lang], body = $('sheetBody');
+  if (sheetKind === 'quest') {
+    const q = quest(), def = questDef();
+    $('sheetTitle').textContent = t.quest;
+    body.innerHTML = `<div class="quest-box"><p>${def[lang]}</p><div class="progress"><i style="width:${Math.min(100, q.n / def.goal * 100)}%"></i></div><b>${Math.min(q.n, def.goal)} / ${def.goal}</b></div><p class="muted">${q.done ? t.doneToday : t.reward}</p>`;
+  } else if (sheetKind === 'ach') {
+    $('sheetTitle').textContent = t.achs + ' ' + meta.ach.length + '/' + ACHS.length;
+    body.innerHTML = ACHS.map(a => `<div class="ach${meta.ach.includes(a.id) ? '' : ' off'}"><span>${a.icon}</span><div><b>${a[lang][0]}</b><small>${a[lang][1]}</small></div></div>`).join('');
+  } else if (sheetKind === 'wheel') renderWheel();
+  else if (sheetKind === 'write') renderWrite();
+  else if (sheetKind === 'daily') renderDaily();
+}
+
+/* Şans çarkı: ücretsiz, günde 1 + görev ödülü */
+const PRIZES = [
+  {icon:'❤️', give:{lives:1}}, {icon:'↔️', give:{wide:1}}, {icon:'✨', give:{rain:1}}, {icon:'❤️❤️', give:{lives:2}},
+  {icon:'❤️', give:{lives:1}}, {icon:'↔️↔️', give:{wide:2}}, {icon:'✨✨', give:{rain:2}}, {icon:'❤️❤️❤️', give:{lives:3}, rare:true}
+];
+const spinsLeft = () => meta.spins + (meta.spinDay !== today() ? 1 : 0);
+const prizeName = p => Object.entries(p.give).map(([k, n]) => `${n} × ${T[lang][k === 'lives' ? 'lives' : k]}`).join(', ');
+function renderWheel() {
+  const t = T[lang];
+  $('sheetTitle').textContent = t.wheel;
+  const colors = ['#ff7f8f','#ffb36b','#ffd86b','#a36bd9','#ff8fb0','#5fb8e8','#6fd6a8','#d9577a'];
+  const pt = (deg, r) => [100 + r * Math.sin(deg * Math.PI / 180), 100 - r * Math.cos(deg * Math.PI / 180)];
+  const slices = PRIZES.map((p, i) => {
+    const [x1, y1] = pt(i * 45 - 22.5, 96), [x2, y2] = pt(i * 45 + 22.5, 96);
+    return `<path d="M100 100L${x1} ${y1}A96 96 0 0 1 ${x2} ${y2}Z" fill="${colors[i]}"/><text x="100" y="34" text-anchor="middle" font-size="${p.icon.length > 4 ? 11 : 15}" transform="rotate(${i * 45} 100 100)">${p.icon}</text>`;
+  }).join('');
+  $('sheetBody').innerHTML = `<div class="wheel-wrap"><div class="pointer"></div><svg id="wheelSvg" viewBox="0 0 200 200">${slices}<circle cx="100" cy="100" r="97" fill="none" stroke="#fff3d6" stroke-width="4"/><circle cx="100" cy="100" r="18" fill="#fff3d6"/></svg></div>
+    <div class="prize" id="prize" aria-live="polite"></div><button class="primary" id="btnSpin"></button><p class="muted" style="margin-top:10px">${t.freeNote}</p>`;
+  $('btnSpin').onclick = spin;
+  updateSpinButton();
+}
+function updateSpinButton() {
+  const t = T[lang], n = spinsLeft(), b = $('btnSpin');
+  b.textContent = n ? `${t.spin} (${t.spinsLeft}${n})` : t.spin;
+  b.disabled = !n || spinning;
+  if (!n && !$('prize').textContent) $('prize').textContent = t.noSpin;
+}
+function spin() {
+  if (spinning || !spinsLeft()) return;
+  initAudio(); spinning = true;
+  if (meta.spinDay !== today()) meta.spinDay = today(); else meta.spins--;
+  // Büyük ödül daha seyrek çıkar
+  const weights = PRIZES.map(p => p.rare ? .25 : 1);
+  let r = Math.random() * weights.reduce((a, b) => a + b), i = 0;
+  while (r > weights[i]) r -= weights[i++];
+  const p = PRIZES[i];
+  // Ödül hemen kaydedilir; uygulama kapansa da kaybolmaz
+  for (const k in p.give) meta[k] = Math.min(9, meta[k] + p.give[k]);
+  saveMeta();
+  $('prize').textContent = ''; updateSpinButton();
+  const svg = $('wheelSvg');
+  void svg.getBoundingClientRect();
+  svg.style.transform = `rotate(${360 * 5 - i * 45}deg)`;
+  for (let k = 0; k < 18; k++) setTimeout(() => tone(700 + k * 12, {type:'triangle', dur:.05, vol:.1}), 3600 * (k / 18) ** 2);
+  setTimeout(() => {
+    spinning = false; sfx.grow(); vibrate(30);
+    if ($('prize')) { $('prize').textContent = T[lang].won + p.icon + ' ' + prizeName(p); updateSpinButton(); }
+    refreshMenu();
+  }, 4100);
+}
+
+/* Giriş serisi: her gün ilk açılışta ödül; 7 günde bir başa döner */
+const DAILY = [
+  {icon:'↔️', give:{wide:1}}, {icon:'🎡', give:{spins:1}}, {icon:'❤️', give:{lives:1}}, {icon:'✨', give:{rain:1}},
+  {icon:'🎡', give:{spins:1}}, {icon:'❤️', give:{lives:1}}, {icon:'🎁', give:{lives:2, spins:1}}
+];
+function claimDaily() {
+  if (meta.loginDay === today()) return;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  const yesterday = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate();
+  meta.loginStreak = meta.loginDay === yesterday ? meta.loginStreak + 1 : 1;
+  meta.loginDay = today();
+  const reward = DAILY[(meta.loginStreak - 1) % 7];
+  for (const k in reward.give) meta[k] = k === 'spins' ? meta[k] + reward.give[k] : Math.min(9, meta[k] + reward.give[k]);
+  saveMeta(); refreshMenu();
+  openSheet('daily');
+}
+function renderDaily() {
+  const t = T[lang], at = (meta.loginStreak - 1) % 7, reward = DAILY[at];
+  const names = {lives:t.lives, wide:t.wide, rain:t.rain, spins:t.spinWord};
+  $('sheetTitle').textContent = t.daily + ' · ' + meta.loginStreak;
+  $('sheetBody').innerHTML = `<div class="days">${DAILY.map((d, i) => `<div class="day${i < at ? ' got' : i === at ? ' now' : ''}"><span>${d.icon}</span>${t.day} ${i + 1}</div>`).join('')}</div>
+    <div class="prize">${t.dailyGot}${Object.entries(reward.give).map(([k, n]) => `${n} × ${names[k]}`).join(', ')}</div>
+    <button class="primary" id="btnDailyOk">${t.ok}</button><p class="muted" style="margin-top:10px">${t.dailyNote}</p>`;
+  $('btnDailyOk').onclick = closeSheet;
+}
+
+/* Geliştiriciye mesaj: e-posta uygulaması açılmadan gönderilir */
+const FEEDBACK_URL = 'https://formsubmit.co/ajax/mustafa@mustafasahbaz.com';
+function renderWrite() {
+  const t = T[lang];
+  $('sheetTitle').textContent = t.writeTitle;
+  $('sheetBody').innerHTML = `<p style="font-weight:800;margin-bottom:10px">${t.writeAsk}</p><textarea id="msg" maxlength="2000"></textarea><input id="reply" maxlength="120"><div class="prize" id="sendState" aria-live="polite"></div><button class="primary" id="btnSend">${t.send}</button>`;
+  $('msg').placeholder = t.writeHint; $('reply').placeholder = t.replyHint;
+  $('msg').value = store.get('draft', '');
+  $('msg').oninput = () => store.set('draft', $('msg').value);
+  $('btnSend').onclick = sendMessage;
+}
+async function sendMessage() {
+  const t = T[lang], msg = $('msg'), out = $('sendState'), btn = $('btnSend');
+  const text = msg.value.trim();
+  if (text.length < 3) { out.textContent = t.tooShort; return; }
+  btn.disabled = true; out.textContent = t.sending;
+  const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 15000);
+  try {
+    const res = await fetch(FEEDBACK_URL, { method:'POST', signal:ctl.signal,
+      headers:{'Content-Type':'application/json', 'Accept':'application/json'},
+      body:JSON.stringify({ _subject:'Solis Stack oyuncu mesajı', _captcha:'false', _template:'table',
+        Mesaj:text, Iletisim:$('reply').value.trim() || '-', Surum:'1.1.0', Dil:lang }) });
+    const data = await res.json();
+    if (String(data.success) !== 'true') { out.textContent = /activ/i.test(data.message || '') ? t.notActive : t.sendFail; btn.disabled = false; return; }
+    store.set('draft', ''); msg.value = ''; $('reply').value = ''; out.textContent = t.sent; btn.disabled = false;
+  } catch (e) { out.textContent = t.sendFail; btn.disabled = false; }
+  finally { clearTimeout(timer); }
+}
+
+function shareScore() {
+  const text = T[lang].shareText.replace('{s}', score).replace('{f}', blocks.length - 1);
+  if (navigator.share) { navigator.share({text}).catch(() => {}); return; }
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+}
+
+$('btnWheel').onclick = () => openSheet('wheel');
+$('btnQuest').onclick = () => openSheet('quest');
+$('btnAch').onclick = () => openSheet('ach');
+$('btnContact').onclick = () => openSheet('write');
+$('btnCloseSheet').onclick = closeSheet;
+$('sheet').onclick = e => { if (e.target === $('sheet') && sheetKind !== 'write') closeSheet(); };
+$('btnShare').onclick = shareScore;
 
 /* ---------- Tanıtım (Onboarding) ---------- */
 const onbPages = [...document.querySelectorAll('.onb-page')];
@@ -771,7 +1214,8 @@ function closeOnb(startGame) {
   store.set('onboarded', '1');
   $('onb').hidden = true;
   paused = false; last = performance.now();
-  if (startGame && state !== 'play') { newRecord = false; start(); }
+  if (startGame && state !== 'play') { newRecord = false; start('normal'); }
+  else if (state === 'menu') claimDaily();
 }
 function onbGo(step) {
   const n = onbPage + step;
@@ -798,6 +1242,7 @@ $('onbView').style.touchAction = 'pan-y';
 function handleBack() {
   const app = window.Capacitor?.Plugins?.App;
   if (!$('onb').hidden) { if (onbPage > 0) onbGo(-1); else closeOnb(false); }
+  else if (!$('sheet').hidden) closeSheet();
   else if (!$('drawer').hidden) closeDrawer();
   else if (state === 'play') openDrawer();
   else if (state === 'over') toMenu();
@@ -806,7 +1251,7 @@ function handleBack() {
 window.Capacitor?.Plugins?.App?.addListener('backButton', handleBack);
 
 canvas.addEventListener('pointerdown', e => {
-  if (paused || !$('drawer').hidden) return;
+  if (paused || !$('drawer').hidden || !$('sheet').hidden) return;
   if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
   e.preventDefault(); drop();
 });
@@ -818,6 +1263,7 @@ window.addEventListener('keydown', e => {
     else if (e.code === 'ArrowLeft') onbGo(-1);
     return;
   }
+  if (!$('sheet').hidden) { if (e.code === 'Escape') closeSheet(); return; }
   if (e.code === 'Escape' && !$('drawer').hidden) { closeDrawer(); return; }
   if (paused || !$('drawer').hidden) return;
   if (e.code !== 'Space' && e.code !== 'Enter') return;
@@ -833,7 +1279,7 @@ window.addEventListener('resize', resize);
 /* ---------- Otomatik güncelleme (yalnızca telefonda) ----------
    GitHub'daki guncelleme/version.json daha yeni bir sürüm gösterirse arka planda indirir;
    oyun bir sonraki açılışta (veya arka plana alınıp dönüldüğünde) yeni sürümle gelir. */
-const WEB_VERSION = 1;
+const WEB_VERSION = 2;
 const UPDATE_URL = 'https://raw.githubusercontent.com/mustafasahbaz/solis-stack/main/guncelleme/version.json';
 async function checkUpdate() {
   const updater = window.Capacitor?.Plugins?.CapacitorUpdater;
@@ -855,9 +1301,12 @@ async function checkUpdate() {
   } catch (e) { console.warn('Güncelleme denetlenemedi', e); }
 }
 
-resize(); applyTheme(); applyLang(); applySound(); updateHud(); baseTower(true);
+if (!themeOpen(themeName)) themeName = 'solis';
+featuresReady = true;
+resize(); applyTheme(); applyLang(); applySound(); updateHud(); baseTower(true); refreshMenu();
 // Tanıtım yalnızca ilk kez açan oyuncuya gösterilir
 if (store.get('onboarded', '0') !== '1' && gamesPlayed === 0) openOnb();
+else claimDaily();
 requestAnimationFrame(loop);
 checkUpdate();
 </script>
