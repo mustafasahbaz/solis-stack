@@ -179,8 +179,7 @@
   .modal ::placeholder{color:rgba(255,248,242,.5)}
   .group-title{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--soft);margin:4px 2px 8px}
   .share-btn{background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:11px 26px;font-size:13.5px;font-weight:800;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-  #btnTime{flex:none;width:min(340px,100%);background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:11px;font-size:14px;font-weight:800;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-  .badge.fire{color:#ffb347;border-color:rgba(255,150,60,.8);box-shadow:0 0 14px rgba(255,120,40,.55)}
+    .badge.fire{color:#ffb347;border-color:rgba(255,150,60,.8);box-shadow:0 0 14px rgba(255,120,40,.55)}
   .badge.timer{font-size:15px;font-variant-numeric:tabular-nums}
   .badge.timer.low{color:#ff8095;border-color:#ff8095}
   .days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
@@ -196,7 +195,7 @@
   #menu .theme span svg{width:40px;height:40px}
   #menu .theme.locked i.lock{top:14px;font-size:15px}
   #menu .theme small{font-size:8.5px;line-height:1.2}
-  @media (max-height:660px){.screen{gap:7px;padding-top:calc(58px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}#menu .logo{width:56px}#menu h1{font-size:28px}.feature{padding:6px 4px}#btnTime{padding:8px}.lives-line:empty{display:none}}
+  @media (max-height:660px){.screen{gap:7px;padding-top:calc(58px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}#menu .logo{width:56px}#menu h1{font-size:28px}.feature{padding:6px 4px}.lives-line:empty{display:none}}
   @media (max-height:740px){.screen{gap:9px}#menu .logo{width:72px}#menu .tag{display:none}.theme span{height:36px}.theme span svg{height:34px}#btnStart{padding:14px 20px}}
 </style>
 
@@ -235,7 +234,10 @@
     <button class="theme" data-theme="ocean" aria-pressed="false"><span style="background:linear-gradient(135deg,#bdf3ff,#2f9fd0 50%,#123a6b)"></span><em style="font-style:normal" data-t="ocean">Derin Okyanus</em><small></small></button>
   </div>
   <button class="cta" id="btnStart" data-t="startGame">Oyuna Başla</button>
-  <button id="btnTime">⏱️ <i data-t="timeMode" style="font-style:normal">60 Saniye Modu</i><i id="stTime" style="font-style:normal"></i></button>
+  <div class="modes">
+    <button id="btnTime">⏱️ <i data-t="timeShort" style="font-style:normal">60 Saniye</i><i id="stTime" style="font-style:normal"></i></button>
+    <button id="btnSnake">🐍 <i data-t="snake" style="font-style:normal">Yılan Oyunu</i></button>
+  </div>
   <div class="lives-line" id="livesLine"></div>
   <div class="features">
     <button class="feature" id="btnWheel"><span>🎡</span><i data-t="wheel" style="font-style:normal">Şans Çarkı</i><em id="spinBadge" hidden></em></button>
@@ -309,8 +311,48 @@
 
     <div class="signature">
       <div id="signatureText"><strong>Mustafa Şahbaz</strong> tarafından 🧡 üretilmiştir</div>
-      <span class="ver-tag" id="verText">Sürüm 1.1.1</span>
+      <span class="ver-tag" id="verText">Sürüm 1.2.0</span>
     </div>
+  </div>
+</div>
+
+<style>
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(340px,100%);flex:none}
+  .modes button{background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:11px 6px;font-size:13px;font-weight:800;white-space:nowrap;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  @media (max-height:660px){.modes button{padding:8px 4px}}
+  .snake{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));touch-action:none}
+  .snake-head{display:flex;justify-content:space-between;align-items:center;width:min(420px,100%);flex:none}
+  .snake-head button{width:40px;height:40px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:17px;font-weight:800;display:grid;place-items:center}
+  .snake-head div{text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.3)}
+  .snake-head b{display:block;font-size:30px;font-weight:300;line-height:1;font-variant-numeric:tabular-nums}
+  .snake-head small{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--soft)}
+  .snake-area{position:relative;flex:1;min-height:0;width:min(420px,100%);display:flex;align-items:center;justify-content:center}
+  .snake-area canvas{position:static;width:auto;height:auto;border-radius:16px;border:1.5px solid var(--line);background:rgba(20,6,36,.55)}
+  .snake-panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+  .snake-card{background:rgba(36,16,48,.94);border:1px solid var(--line);border-radius:22px;padding:18px;width:min(270px,88%);text-align:center}
+  .snake-card h3{font-size:17px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+  .snake-card p{font-size:12px;line-height:1.5;color:var(--soft);margin-bottom:10px}
+  .snake-card button{display:flex;justify-content:space-between;width:100%;background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:8px;font-weight:800;font-size:14px}
+  .snake-card button.main{justify-content:center;background:var(--ink);color:var(--accent-ink)}
+  .snake-card button small{color:var(--accent);font-weight:800}
+  .dpad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,50px);gap:7px;flex:none}
+  .dpad button{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;font-size:20px;touch-action:none}
+  .dpad button:active{background:var(--ink);color:var(--accent-ink)}
+  @media (max-height:660px){.dpad{grid-template-rows:repeat(2,42px)}}
+</style>
+<div class="snake" id="snake" hidden>
+  <div class="snake-head">
+    <button id="snakeBack" aria-label="Geri">←</button>
+    <div><b id="snakeScore">0</b><small id="snakeInfo"></small></div>
+    <button id="snakePause" aria-label="Duraklat">⏸</button>
+  </div>
+  <div class="snake-area" id="snakeArea">
+    <canvas id="snakeCv"></canvas>
+    <div class="snake-panel" id="snakePanel"></div>
+  </div>
+  <div class="dpad" id="dpad">
+    <span></span><button data-d="up" aria-label="Yukarı">▲</button><span></span>
+    <button data-d="left" aria-label="Sol">◀</button><button data-d="down" aria-label="Aşağı">▼</button><button data-d="right" aria-label="Sağ">▶</button>
   </div>
 </div>
 
@@ -468,12 +510,13 @@ const T = {
     shareText:'Solis Stack\'te {s} puan yaptım, {f}. kata çıktım. Sen geçebilir misin? 🏗️',
     timeMode:'60 Saniye Modu',timeOver:'Süre doldu',timeMiss:'-3 SANİYE',fire:'ATEŞ MODU ×2',daily:'Giriş Serisi',day:'Gün',dailyGot:'Bugünün ödülü: ',dailyNote:'Her gün gir, ödül büyüsün. Bir gün kaçırırsan seri baştan başlar.',ok:'Harika!',spinWord:'Çevirme',
     onb5:'Her gün çarkı çevir, görevi tamamla, ödülleri topla. 5 tam isabetle Ateş Modu’nu aç!',chipFire:'Ateş Modu',
+    timeShort:'60 Saniye',snake:'Yılan Oyunu',easy:'Kolay',hard:'Zor',extreme:'Çok Zor',snakeHelp:'Kaydır veya ok tuşlarına dokun. Altın yem +3 puan verir.',noteEasy:'Kolay: yavaş, duvarlardan geçersin.',noteHard:'Zor: hızlı, duvar öldürür.',noteExtreme:'Çok Zor: çok hızlı, ortada engeller var.',paused:'Duraklatıldı',resume:'Devam Et',snakeOver:'Oyun bitti',levels:'Zorluk seç',newGame:'Zorluk değiştir',
     writeTitle:'Geliştiriciye Yaz',writeAsk:'Ne yazmak istiyorsun?',writeHint:'Öneri, hata veya görüşünü yaz...',replyHint:'Cevap istersen e-posta veya telefon (isteğe bağlı)',send:'Gönder',sending:'Gönderiliyor...',
     sent:'Mesajın geliştiriciye ulaştı. Teşekkürler! 🧡',sendFail:'Gönderilemedi. İnternetini kontrol edip tekrar dene.',notActive:'Mesaj servisi henüz etkinleştirilmedi. Lütfen daha sonra tekrar dene.',tooShort:'Lütfen bir mesaj yaz.',
     replayIntro:'Tanıtımı Tekrar İzle',skip:'Geç',next:'İleri',startGame:'Oyuna Başla',shieldLocked:'🔒 Son Şans · 10. kat',
     onb1:'Işığa doğru kendi kuleni inşa et',onb2:'Kayan blokları tam hizada bırak. Üst üste 3 tam isabet bloğunu yeniden genişletir!',
     onb3:'Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans kalkanı seni 1 kez kurtarır!',
-    onb4:'5 temayı keşfet, kilitli olanları aç ve en yüksek skoru kır!',resumeGame:'Devam Et',version:'Sürüm 1.1.1'
+    onb4:'5 temayı keşfet, kilitli olanları aç ve en yüksek skoru kır!',resumeGame:'Devam Et',version:'Sürüm 1.2.0'
   },
   en:{
     best:'Best',hint:'Tap, click or press Space to drop the block',tag:'Rise toward the light. 3 perfect drops widen your block; Gold Blocks give +3 bonus.',
@@ -490,12 +533,13 @@ const T = {
     shareText:'I scored {s} and reached floor {f} in Solis Stack. Can you beat me? 🏗️',
     timeMode:'60 Second Mode',timeOver:'Time is up',timeMiss:'-3 SECONDS',fire:'FIRE MODE ×2',daily:'Login Streak',day:'Day',dailyGot:'Today\'s reward: ',dailyNote:'Come back every day for bigger rewards. Miss a day and the streak restarts.',ok:'Great!',spinWord:'Spin',
     onb5:'Spin the wheel daily, finish the quest and collect rewards. 5 perfects start Fire Mode!',chipFire:'Fire Mode',
+    timeShort:'60 Seconds',snake:'Snake',easy:'Easy',hard:'Hard',extreme:'Very Hard',snakeHelp:'Swipe or tap the arrows. Golden food gives +3.',noteEasy:'Easy: slow, walls wrap around.',noteHard:'Hard: fast, walls are deadly.',noteExtreme:'Very Hard: very fast, with obstacles.',paused:'Paused',resume:'Resume',snakeOver:'Game over',levels:'Choose difficulty',newGame:'Change difficulty',
     writeTitle:'Contact Developer',writeAsk:'What would you like to say?',writeHint:'Your idea, bug or feedback...',replyHint:'Email or phone if you want a reply (optional)',send:'Send',sending:'Sending...',
     sent:'Your message reached the developer. Thank you! 🧡',sendFail:'Could not send. Check your connection and try again.',notActive:'The message service is not active yet. Please try again later.',tooShort:'Please write a message.',
     replayIntro:'Watch Intro Again',skip:'Skip',next:'Next',startGame:'Start Game',shieldLocked:'🔒 Last Chance · floor 10',
     onb1:'Build your own tower toward the light',onb2:'Drop the sliding blocks in perfect alignment. 3 perfect drops in a row widen your block again!',
     onb3:'The Gold Block on every 7th floor gives +3 points. After floor 10, the Last Chance shield saves you once!',
-    onb4:'Discover 5 themes, unlock them all and beat the high score!',resumeGame:'Continue',version:'Version 1.1.1'
+    onb4:'Discover 5 themes, unlock them all and beat the high score!',resumeGame:'Continue',version:'Version 1.2.0'
   }
 };
 
@@ -1166,7 +1210,7 @@ const DAILY = [
   {icon:'🎡', give:{spins:1}}, {icon:'❤️', give:{lives:1}}, {icon:'🎁', give:{lives:2, spins:1}}
 ];
 function claimDaily() {
-  if (meta.loginDay === today()) return;
+  if (meta.loginDay === today() || !$('snake').hidden) return;
   const y = new Date(); y.setDate(y.getDate() - 1);
   const yesterday = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate();
   meta.loginStreak = meta.loginDay === yesterday ? meta.loginStreak + 1 : 1;
@@ -1207,7 +1251,7 @@ async function sendMessage() {
     const res = await fetch(FEEDBACK_URL, { method:'POST', signal:ctl.signal,
       headers:{'Content-Type':'application/json', 'Accept':'application/json'},
       body:JSON.stringify({ _subject:'Solis Stack oyuncu mesajı', _captcha:'false', _template:'table',
-        Mesaj:text, Iletisim:$('reply').value.trim() || '-', Surum:'1.1.1', Dil:lang }) });
+        Mesaj:text, Iletisim:$('reply').value.trim() || '-', Surum:'1.2.0', Dil:lang }) });
     const data = await res.json();
     if (String(data.success) !== 'true') { out.textContent = /activ/i.test(data.message || '') ? t.notActive : t.sendFail; btn.disabled = false; return; }
     store.set('draft', ''); msg.value = ''; $('reply').value = ''; out.textContent = t.sent; btn.disabled = false;
@@ -1228,6 +1272,163 @@ $('btnContact').onclick = () => openSheet('write');
 $('btnCloseSheet').onclick = closeSheet;
 $('sheet').onclick = e => { if (e.target === $('sheet') && sheetKind !== 'write') closeSheet(); };
 $('btnShare').onclick = shareScore;
+
+/* ---------- Yılan Oyunu ---------- */
+const LEVELS = {
+  easy:    {step:210, min:150, wrap:true,  walls:[]},
+  hard:    {step:135, min:90,  wrap:false, walls:[]},
+  extreme: {step:95,  min:65,  wrap:false, walls:[[3,4],[4,4],[5,4],[9,4],[10,4],[11,4],[3,14],[4,14],[5,14],[9,14],[10,14],[11,14]]}
+};
+const COLS = 15, ROWS = 19;
+const DIRS = {up:[0,-1], down:[0,1], left:[-1,0], right:[1,0]};
+const sCv = $('snakeCv'), sx2 = sCv.getContext('2d');
+let sn = null, cell = 20, snakeFrame = 0;
+
+const snakeBest = id => (meta.snake && meta.snake[id]) || 0;
+function snakeSize() {
+  const area = $('snakeArea');
+  cell = Math.max(8, Math.floor(Math.min((area.clientWidth - 4) / COLS, (area.clientHeight - 4) / ROWS)));
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  sCv.width = COLS * cell * dpr; sCv.height = ROWS * cell * dpr;
+  sCv.style.width = COLS * cell + 'px'; sCv.style.height = ROWS * cell + 'px';
+  sx2.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function openSnake() {
+  initAudio(); sn = null;
+  $('snake').hidden = false;
+  $('snake').style.background = `linear-gradient(${theme().sky.join(',')})`;
+  snakeSize(); snakeHud(); snakePanel('levels'); snakeDraw();
+}
+function closeSnake() {
+  cancelAnimationFrame(snakeFrame); sn = null;
+  $('snake').hidden = true; last = performance.now(); refreshMenu();
+}
+function snakeStart(id) {
+  sn = {id, body:[[7,11],[7,12],[7,13]], dir:'up', queue:[], score:0, eaten:0, state:'play', acc:0, prev:performance.now(), food:null, record:false};
+  snakeFood(); snakeHud(); snakePanel(null); sfx.start();
+  cancelAnimationFrame(snakeFrame); snakeFrame = requestAnimationFrame(snakeLoop);
+}
+function snakeFood() {
+  const free = [];
+  for (let x = 0; x < COLS; x++) for (let y = 0; y < ROWS; y++)
+    if (!sn.body.some(c => c[0] === x && c[1] === y) && !LEVELS[sn.id].walls.some(c => c[0] === x && c[1] === y)) free.push([x, y]);
+  if (!free.length) { sn.food = null; return; }
+  const [x, y] = free[Math.floor(Math.random() * free.length)];
+  sn.food = {x, y, gold:(sn.eaten + 1) % 5 === 0};
+}
+const OPPOSITE = {up:'down', down:'up', left:'right', right:'left'};
+function snakeTurn(d) {
+  if (!sn || sn.state !== 'play') return;
+  const from = sn.queue.length ? sn.queue[sn.queue.length - 1] : sn.dir;
+  if (d !== from && d !== OPPOSITE[from] && sn.queue.length < 2) sn.queue.push(d);
+}
+function snakeStep() {
+  const L = LEVELS[sn.id];
+  if (sn.queue.length) sn.dir = sn.queue.shift();
+  let x = sn.body[0][0] + DIRS[sn.dir][0], y = sn.body[0][1] + DIRS[sn.dir][1];
+  if (L.wrap) { x = (x + COLS) % COLS; y = (y + ROWS) % ROWS; }
+  const eats = sn.food && x === sn.food.x && y === sn.food.y;
+  const tail = eats ? sn.body : sn.body.slice(0, -1);
+  if (x < 0 || y < 0 || x >= COLS || y >= ROWS || tail.some(c => c[0] === x && c[1] === y) || L.walls.some(c => c[0] === x && c[1] === y)) return snakeEnd();
+  sn.body.unshift([x, y]);
+  if (eats) {
+    sn.eaten++; sn.score += sn.food.gold ? 3 : 1;
+    if (sn.food.gold) sfx.gold(); else tone(PENTA[sn.eaten % PENTA.length], {dur:.14, vol:.2});
+    vibrate(sn.food.gold ? 25 : 12);
+    if (sn.score > snakeBest(sn.id)) { meta.snake = {...meta.snake, [sn.id]:sn.score}; saveMeta(); sn.record = true; }
+    snakeFood(); snakeHud();
+    if (!sn.food) snakeEnd();
+  } else sn.body.pop();
+}
+function snakeEnd() { sn.state = 'over'; sfx.over(); vibrate(60); snakePanel('over'); }
+function snakePause() {
+  if (!sn || sn.state === 'over') return;
+  sn.state = sn.state === 'play' ? 'paused' : 'play';
+  sn.prev = performance.now();
+  snakePanel(sn.state === 'paused' ? 'paused' : null);
+}
+function snakeLoop(now) {
+  if (!sn) return;
+  const step = Math.max(LEVELS[sn.id].min, LEVELS[sn.id].step - sn.eaten * 2);
+  if (sn.state === 'play') {
+    sn.acc += Math.min(100, Math.max(0, now - sn.prev));
+    while (sn.acc >= step && sn.state === 'play') { sn.acc -= step; snakeStep(); }
+  }
+  sn.prev = now;
+  snakeDraw(); snakeFrame = requestAnimationFrame(snakeLoop);
+}
+function snakeDraw() {
+  const c = cell, th = theme();
+  sx2.clearRect(0, 0, COLS * c, ROWS * c);
+  sx2.fillStyle = 'rgba(255,255,255,.04)';
+  for (let x = 0; x < COLS; x++) for (let y = 0; y < ROWS; y++) if ((x + y) % 2) sx2.fillRect(x * c, y * c, c, c);
+  if (!sn) return;
+  const box = (x, y, fill, top) => {
+    sx2.fillStyle = fill; sx2.beginPath();
+    if (sx2.roundRect) sx2.roundRect(x * c + 1, y * c + 1, c - 2, c - 2, c * .28); else sx2.rect(x * c + 1, y * c + 1, c - 2, c - 2);
+    sx2.fill();
+    if (top) { sx2.fillStyle = 'rgba(255,255,255,.3)'; sx2.fillRect(x * c + c * .2, y * c + c * .14, c * .6, c * .18); }
+  };
+  LEVELS[sn.id].walls.forEach(([x, y]) => box(x, y, 'rgba(255,255,255,.35)', true));
+  if (sn.food) {
+    const f = sn.food, pulse = 1 + .12 * Math.sin(performance.now() / 160);
+    sx2.save(); sx2.shadowColor = f.gold ? '#ffd23f' : th.accent; sx2.shadowBlur = 14;
+    sx2.fillStyle = f.gold ? '#ffd23f' : th.accent;
+    sx2.beginPath(); sx2.arc((f.x + .5) * c, (f.y + .5) * c, c * (f.gold ? .42 : .34) * pulse, 0, Math.PI * 2); sx2.fill(); sx2.restore();
+  }
+  for (let i = sn.body.length - 1; i >= 0; i--) box(sn.body[i][0], sn.body[i][1], hsl(th.color(Math.floor(i / 2)), i ? 0 : 10), true);
+  const [hx, hy] = sn.body[0], [dx, dy] = DIRS[sn.dir];
+  sx2.fillStyle = '#1d0b2e';
+  for (const side of [-1, 1]) {
+    sx2.beginPath();
+    sx2.arc((hx + .5) * c + dx * c * .2 - dy * side * c * .2, (hy + .5) * c + dy * c * .2 + dx * side * c * .2, c * .09, 0, Math.PI * 2); sx2.fill();
+  }
+}
+function snakeHud() {
+  const t = T[lang];
+  $('snakeScore').textContent = sn ? sn.score : 0;
+  $('snakeInfo').textContent = sn ? `${t[sn.id]} · ${t.best} ${snakeBest(sn.id)}` : t.snake;
+}
+function snakePanel(kind) {
+  const t = T[lang], panel = $('snakePanel');
+  panel.hidden = !kind;
+  if (!kind) { panel.innerHTML = ''; return; }
+  const levels = Object.keys(LEVELS).map(id => `<button data-level="${id}">${t[id]} <small>${t.best} ${snakeBest(id)}</small></button>`).join('');
+  if (kind === 'levels') panel.innerHTML = `<div class="snake-card"><h3>🐍 ${t.levels}</h3><p>${t.snakeHelp}</p>${levels}<p style="margin:12px 0 0">${t.noteEasy}<br>${t.noteHard}<br>${t.noteExtreme}</p></div>`;
+  else if (kind === 'paused') panel.innerHTML = `<div class="snake-card"><h3>${t.paused}</h3><button class="main" data-act="resume">${t.resume}</button><button class="main" data-act="levels">${t.newGame}</button></div>`;
+  else panel.innerHTML = `<div class="snake-card"><h3>${t.snakeOver}</h3><p style="font-size:34px;margin:0">${sn.score}</p><p>${sn.record ? t.record : t.bestIs + snakeBest(sn.id)}</p><button class="main" data-act="again">${t.again}</button><button class="main" data-act="levels">${t.newGame}</button></div>`;
+}
+$('snakePanel').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.level) snakeStart(b.dataset.level);
+  else if (b.dataset.act === 'resume') snakePause();
+  else if (b.dataset.act === 'again') snakeStart(sn.id);
+  else { cancelAnimationFrame(snakeFrame); sn = null; snakeHud(); snakePanel('levels'); snakeDraw(); }
+};
+$('btnSnake').onclick = openSnake;
+$('snakeBack').onclick = closeSnake;
+$('snakePause').onclick = snakePause;
+$('dpad').addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (b) { e.preventDefault(); snakeTurn(b.dataset.d); } });
+let touch = null;
+$('snakeArea').addEventListener('pointerdown', e => touch = [e.clientX, e.clientY]);
+$('snakeArea').addEventListener('pointermove', e => {
+  if (!touch) return;
+  const dx = e.clientX - touch[0], dy = e.clientY - touch[1];
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
+  snakeTurn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+  touch = [e.clientX, e.clientY];
+});
+window.addEventListener('pointerup', () => touch = null);
+window.addEventListener('pointercancel', () => touch = null);
+document.addEventListener('visibilitychange', () => { if (document.hidden && sn && sn.state === 'play') snakePause(); });
+window.addEventListener('resize', () => { if (!$('snake').hidden) { snakeSize(); snakeDraw(); } });
+function snakeKey(e) {
+  const d = {ArrowUp:'up', ArrowDown:'down', ArrowLeft:'left', ArrowRight:'right'}[e.code];
+  if (d) { e.preventDefault(); snakeTurn(d); }
+  else if (e.code === 'Escape') closeSnake();
+  else if (e.code === 'Space') { e.preventDefault(); snakePause(); }
+}
 
 /* ---------- Tanıtım (Onboarding) ---------- */
 const onbPages = [...document.querySelectorAll('.onb-page')];
@@ -1286,6 +1487,7 @@ $('onbView').style.touchAction = 'pan-y';
 function handleBack() {
   const app = window.Capacitor?.Plugins?.App;
   if (!$('onb').hidden) { if (onbPage > 0) onbGo(-1); else closeOnb(false); }
+  else if (!$('snake').hidden) { if (sn && sn.state === 'play') snakePause(); else closeSnake(); }
   else if (!$('sheet').hidden) closeSheet();
   else if (!$('drawer').hidden) closeDrawer();
   else if (state === 'play') openDrawer();
@@ -1307,6 +1509,7 @@ window.addEventListener('keydown', e => {
     else if (e.code === 'ArrowLeft') onbGo(-1);
     return;
   }
+  if (!$('snake').hidden) { snakeKey(e); return; }
   if (!$('sheet').hidden) { if (e.code === 'Escape') closeSheet(); return; }
   if (e.code === 'Escape' && !$('drawer').hidden) { closeDrawer(); return; }
   if (paused || !$('drawer').hidden) return;
@@ -1323,7 +1526,7 @@ window.addEventListener('resize', resize);
 /* ---------- Otomatik güncelleme (yalnızca telefonda) ----------
    GitHub'daki guncelleme/version.json daha yeni bir sürüm gösterirse arka planda indirir;
    oyun bir sonraki açılışta (veya arka plana alınıp dönüldüğünde) yeni sürümle gelir. */
-const WEB_VERSION = 3;
+const WEB_VERSION = 4;
 const UPDATE_URL = 'https://raw.githubusercontent.com/mustafasahbaz/solis-stack/main/guncelleme/version.json';
 async function checkUpdate() {
   const updater = window.Capacitor?.Plugins?.CapacitorUpdater;
