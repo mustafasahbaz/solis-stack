@@ -1,0 +1,16 @@
+{
+  "files": {
+    "cordova.js": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "cordova_plugins.js": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    "index.html": {
+      "sha256": "abeab7874082227ab840a9e37e9a27bcee0c6d26d1d76ace95fca13f3ae9d011",
+      "size": 49097
+    }
+  }
+}

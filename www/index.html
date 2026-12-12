@@ -830,10 +830,36 @@ window.addEventListener('keydown', e => {
 window.addEventListener('contextmenu', e => e.preventDefault());
 window.addEventListener('resize', resize);
 
+/* ---------- Otomatik güncelleme (yalnızca telefonda) ----------
+   GitHub'daki guncelleme/version.json daha yeni bir sürüm gösterirse arka planda indirir;
+   oyun bir sonraki açılışta (veya arka plana alınıp dönüldüğünde) yeni sürümle gelir. */
+const WEB_VERSION = 1;
+const UPDATE_URL = 'https://raw.githubusercontent.com/mustafasahbaz/solis-stack/main/guncelleme/version.json';
+async function checkUpdate() {
+  const updater = window.Capacitor?.Plugins?.CapacitorUpdater;
+  if (!updater) return;
+  try {
+    // Bu sürüm sağlam açıldı; bildirilmezse eklenti bir önceki sürüme geri döner
+    await updater.notifyAppReady();
+    const res = await fetch(UPDATE_URL + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return;
+    const info = await res.json();
+    if (!(info.version > WEB_VERSION)) return;
+    const version = String(info.version);
+    const { bundles } = await updater.list();
+    let bundle = bundles.find(b => b.version === version);
+    if (bundle && bundle.status === 'error') return; // daha önce açılamayan sürümü tekrar deneme
+    if (!bundle || !['success', 'pending'].includes(bundle.status))
+      bundle = await updater.download({ url: info.url, version, checksum: info.checksum });
+    await updater.next({ id: bundle.id });
+  } catch (e) { console.warn('Güncelleme denetlenemedi', e); }
+}
+
 resize(); applyTheme(); applyLang(); applySound(); updateHud(); baseTower(true);
 // Tanıtım yalnızca ilk kez açan oyuncuya gösterilir
 if (store.get('onboarded', '0') !== '1' && gamesPlayed === 0) openOnb();
 requestAnimationFrame(loop);
+checkUpdate();
 </script>
 </body>
 </html>
