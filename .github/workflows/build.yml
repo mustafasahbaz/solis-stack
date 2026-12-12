@@ -18,15 +18,17 @@ jobs:
         with:
           node-version: 24
 
-      - name: Java 17 kur
+      - name: Java 21 kur
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Paketleri yukle ve esitle
+      - name: Paketleri yukle ve ikonlari olustur
         run: |
           npm install
+          npm install -D @capacitor/assets
+          npx capacitor-assets generate --android
           npx cap sync android
 
       - name: APK olustur
