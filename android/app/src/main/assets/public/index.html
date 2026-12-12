@@ -4,15 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Solis Stack</title>
-<meta name="claude:search" content="Solis Stack is an isometric tower stacking game. Tap, click or press Space to drop sliding blocks; three perfect drops in a row widen the block. Soft sunset, pastel and neon night themes, Turkish and English.">
 <style>
-  :root{--ink:#fff8f2;--soft:rgba(255,248,242,.74);--panel:rgba(62,26,70,.30);--line:rgba(255,248,242,.28);--accent:#ffd9a0;--accent-ink:#4a2342}
+  :root{--ink:#fff8f2;--soft:rgba(255,248,242,.74);--panel:rgba(62,26,70,.32);--line:rgba(255,248,242,.28);--accent:#ffd9a0;--accent-ink:#4a2342}
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{width:100%;height:100%;overflow:hidden;background:#3b2458}
   body{font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);touch-action:none;user-select:none;-webkit-user-select:none}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:pointer}
-  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-  button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+  button,a.btn-link{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-decoration:none}
+  button:focus-visible,a.btn-link:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
   [hidden]{display:none!important}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -22,13 +21,14 @@
 
 <style>
   .bar{position:fixed;z-index:3;top:calc(12px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
-  .tools{display:flex;gap:8px;pointer-events:auto}
+  .tools{display:flex;gap:8px;pointer-events:auto;align-items:center}
+  .right-tools{display:flex;gap:10px;align-items:center;pointer-events:auto}
   .pill{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-  .pill button{min-width:36px;height:30px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;display:grid;place-items:center}
+  .pill button{min-width:34px;height:30px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;display:grid;place-items:center}
   .pill button[aria-pressed="true"]{background:var(--ink);color:var(--accent-ink)}
-  .best{text-align:right;text-shadow:0 1px 8px rgba(0,0,0,.2)}
+  .best{text-align:right;text-shadow:0 1px 8px rgba(0,0,0,.25)}
   .best small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);font-weight:700}
-  .best b{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
+  .best b{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
 </style>
 <div class="bar">
   <div class="tools">
@@ -46,21 +46,38 @@
       </button>
     </div>
   </div>
-  <div class="best"><small data-t="best">En İyi</small><b id="best">0</b></div>
+  <div class="right-tools">
+    <div class="best"><small data-t="best">En İyi</small><b id="best">0</b></div>
+    <div class="pill">
+      <button id="btnOpenDrawer" aria-label="Menü">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
 </div>
 
 <style>
-  .hud{position:fixed;z-index:2;left:0;right:0;top:calc(68px + env(safe-area-inset-top));text-align:center;pointer-events:none}
-  .score{font-size:clamp(56px,11vh,86px);font-weight:200;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 4px 24px rgba(0,0,0,.18)}
-  .dots{display:flex;gap:9px;justify-content:center;margin-top:10px}
+  .hud{position:fixed;z-index:2;left:0;right:0;top:calc(62px + env(safe-area-inset-top));text-align:center;pointer-events:none}
+  .badges{display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:6px}
+  .badge{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .badge.shield{color:#ffd97d;border-color:rgba(255,217,125,.55)}
+  .badge.shield.used{opacity:.38;text-decoration:line-through;color:var(--soft)}
+  .score{font-size:clamp(54px,10.5vh,84px);font-weight:200;line-height:1;font-variant-numeric:tabular-nums;text-shadow:0 4px 24px rgba(0,0,0,.22)}
+  .dots{display:flex;gap:9px;justify-content:center;margin-top:9px}
   .dots i{width:8px;height:8px;transform:rotate(45deg);border:1.5px solid var(--ink);opacity:.55;transition:all .2s}
   .dots i.on{background:var(--accent);border-color:var(--accent);opacity:1;box-shadow:0 0 10px var(--accent)}
-  .toast{margin-top:14px;font-size:15px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);text-shadow:0 1px 10px rgba(50,10,50,.45);opacity:0;min-height:20px}
-  .toast.show{animation:toast 1.1s ease-out}
+  .toast{margin-top:12px;font-size:14px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);text-shadow:0 1px 10px rgba(50,10,50,.5);opacity:0;min-height:20px}
+  .toast.show{animation:toast 1.15s ease-out}
   @keyframes toast{0%{opacity:0;transform:translateY(8px) scale(.92)}15%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
   .hint{position:fixed;z-index:2;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:var(--ink);pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.45);padding:0 16px}
 </style>
 <div class="hud" id="hud" hidden>
+  <div class="badges">
+    <span class="badge" id="lvlBadge">Lv. 1</span>
+    <span class="badge shield locked" id="shieldBadge">🛡️ Son Şans</span>
+  </div>
   <div class="score" id="score">0</div>
   <div class="dots" id="dots"><i></i><i></i><i></i></div>
   <div class="toast" id="toast" aria-live="polite"></div>
@@ -68,15 +85,15 @@
 <div class="hint" id="hint" data-t="hint" hidden>Bloğu bırakmak için dokun, tıkla veya Boşluk'a bas</div>
 
 <style>
-  .screen{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:18px;padding:calc(64px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;touch-action:pan-y;background:radial-gradient(ellipse at 50% 45%,rgba(40,14,52,.34),rgba(40,14,52,.08) 70%);text-align:center}
-  .logo{width:clamp(92px,17vh,128px);height:auto;aspect-ratio:1;flex:none;overflow:visible}
+  .screen{position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:16px;padding:calc(64px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));overflow-y:auto;touch-action:pan-y;background:radial-gradient(ellipse at 50% 45%,rgba(40,14,52,.34),rgba(40,14,52,.08) 70%);text-align:center}
+  .logo{width:clamp(88px,16vh,122px);height:auto;aspect-ratio:1;flex:none;overflow:visible}
   .rays{transform-origin:60px 60px;animation:spin 40s linear infinite}
   .halo{transform-origin:60px 60px;animation:breathe 4s ease-in-out infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   @keyframes breathe{50%{transform:scale(1.09);opacity:.7}}
-  h1{font-weight:200;font-size:clamp(34px,9vw,52px);letter-spacing:.32em;margin-right:-.32em;line-height:1.1;text-shadow:0 4px 24px rgba(40,10,50,.35)}
+  h1{font-weight:200;font-size:clamp(34px,9vw,50px);letter-spacing:.32em;margin-right:-.32em;line-height:1.1;text-shadow:0 4px 24px rgba(40,10,50,.35)}
   h1 b{font-weight:800}
-  .tag{font-size:14px;color:var(--ink);max-width:300px;line-height:1.5;text-shadow:0 1px 8px rgba(40,10,50,.5)}
+  .tag{font-size:13.5px;color:var(--ink);max-width:310px;line-height:1.5;text-shadow:0 1px 8px rgba(40,10,50,.5)}
   .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(340px,100%)}
   .theme{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:8px 6px 9px;font-size:11.5px;font-weight:700;line-height:1.25;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .15s,border-color .15s}
   .theme span{display:block;height:34px;border-radius:10px;margin-bottom:7px}
@@ -84,11 +101,32 @@
   .cta{background:var(--ink);color:var(--accent-ink);font-size:16px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:15px 46px;border-radius:999px;box-shadow:0 10px 30px rgba(30,8,40,.3);transition:transform .12s}
   .cta:active{transform:scale(.96)}
   .ghost{font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:8px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:24px 34px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);min-width:min(300px,100%)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:22px 32px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);min-width:min(300px,100%)}
   .card h2{font-size:13px;letter-spacing:.24em;text-transform:uppercase}
-  .card .final{font-size:76px;font-weight:200;line-height:1.15;font-variant-numeric:tabular-nums}
+  .card .final{font-size:74px;font-weight:200;line-height:1.15;font-variant-numeric:tabular-nums}
   .card p{font-size:13px;color:var(--soft)}
   .card p.record{color:var(--accent);font-weight:800}
+
+  .modal-bg{position:fixed;inset:0;z-index:10;background:rgba(15,6,26,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;padding:20px;touch-action:pan-y}
+  .modal{background:rgba(36,16,48,.95);border:1px solid var(--line);border-radius:26px;width:min(370px,100%);max-height:88vh;overflow-y:auto;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.5);text-align:left}
+  .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+  .modal-head h3{font-size:16px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+  .close-btn{width:32px;height:32px;border-radius:999px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-weight:700}
+  .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+  .stat-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 6px;text-align:center}
+  .stat-box small{display:block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
+  .stat-box b{font-size:20px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  .menu-row{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:11px 14px;margin-bottom:9px;font-size:13.5px;font-weight:700}
+  .toggle-btn{background:var(--ink);color:var(--accent-ink);padding:5px 14px;border-radius:999px;font-size:12px;font-weight:800;min-width:64px;text-align:center}
+  .toggle-btn.off{background:rgba(255,255,255,.15);color:var(--ink)}
+  .how-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px 14px;margin-bottom:14px}
+  .how-box h4{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+  .how-box p{font-size:12px;line-height:1.5;color:var(--soft)}
+  .modal .contact-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--ink);color:var(--accent-ink);font-size:14px;font-weight:800;padding:13px;border-radius:16px;margin-bottom:9px;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+  .resume-btn{display:block;width:100%;text-align:center;background:rgba(255,255,255,.12);border:1px solid var(--line);font-size:13.5px;font-weight:700;padding:11px;border-radius:16px;margin-bottom:14px}
+  .signature{text-align:center;font-size:12.5px;color:var(--soft);padding-top:12px;border-top:1px solid rgba(255,255,255,.12);line-height:1.5}
+  .signature strong{color:var(--ink);font-weight:800}
+  .ver-tag{display:block;font-size:11px;color:rgba(255,248,242,.48);margin-top:4px;letter-spacing:.12em;font-weight:700}
 </style>
 
 <div class="screen" id="menu">
@@ -112,7 +150,7 @@
     </g>
   </svg>
   <h1>SOLIS <b>STACK</b></h1>
-  <p class="tag" data-t="tag">Işığa doğru yüksel. Üst üste 3 tam isabet bloğu genişletir.</p>
+  <p class="tag" data-t="tag">Işığa doğru yüksel. Üst üste 3 tam isabet bloğu genişletir; Altın Bloklar +3 puan verir.</p>
   <div class="themes" role="group" aria-label="Tema">
     <button class="theme" data-theme="solis" aria-pressed="true"><span style="background:linear-gradient(135deg,#ffd3a0,#f47c7c 55%,#6d4a8e)"></span><em style="font-style:normal" data-t="solis">Solis Gün Batımı</em></button>
     <button class="theme" data-theme="pastel" aria-pressed="false"><span style="background:linear-gradient(135deg,#bfe6d8,#c9d2f5 50%,#f7c8d8)"></span><em style="font-style:normal" data-t="pastel">Pastel</em></button>
@@ -131,6 +169,139 @@
   <button class="ghost" id="btnMenu" data-t="menu">Ana menü ve temalar</button>
 </div>
 
+<div class="modal-bg" id="drawer" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="modal-head">
+      <h3 id="drawerTitle" data-t="drawerTitle">Menü</h3>
+      <button class="close-btn" id="btnCloseDrawer" aria-label="Kapat">✕</button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <small data-t="best">En İyi</small>
+        <b id="drawerBest">0</b>
+      </div>
+      <div class="stat-box">
+        <small data-t="maxLevel">Seviye</small>
+        <b id="drawerLevel">1</b>
+      </div>
+      <div class="stat-box">
+        <small data-t="gamesPlayed">Oyun</small>
+        <b id="drawerGames">0</b>
+      </div>
+    </div>
+
+    <div class="menu-row">
+      <span data-t="soundLabel">Ses Efektleri</span>
+      <button class="toggle-btn" id="drawerSoundBtn">Açık</button>
+    </div>
+
+    <div class="menu-row">
+      <span data-t="vibLabel">Titreşim</span>
+      <button class="toggle-btn" id="drawerVibBtn">Açık</button>
+    </div>
+
+    <div class="how-box">
+      <h4 data-t="howTitle">Nasıl Oynanır?</h4>
+      <p data-t="howText">Blokları tam hizada üst üste diz. 3 tam isabet bloğu genişletir; her 7. katta gelen Altın Blok tam isabette +3 puan verir. 10. kattan sonra 1 kez Son Şans kalkanı devreye girer!</p>
+    </div>
+
+    <a class="btn-link contact-btn" href="mailto:mustafa@mustafasahbaz.com?subject=Solis%20Stack%20Geri%20Bildirim">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+      </svg>
+      <span data-t="contactDev">Geliştiriciye Yaz</span>
+    </a>
+
+    <button class="resume-btn" id="btnReplayIntro" data-t="replayIntro" style="margin-bottom:9px">Tanıtımı Tekrar İzle</button>
+
+    <button class="resume-btn" id="btnResume" data-t="resumeGame">Devam Et</button>
+
+    <div class="signature">
+      <div id="signatureText"><strong>Mustafa Şahbaz</strong> tarafından 🧡 üretilmiştir</div>
+      <span class="ver-tag" id="verText">Sürüm 1.0.0</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .badge.shield.locked{opacity:.6;color:var(--soft);border-color:var(--line)}
+  .onb{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom));background:rgba(30,12,48,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);touch-action:pan-y}
+  .onb-card{display:flex;flex-direction:column;width:min(370px,100%);height:min(580px,100%);background:linear-gradient(170deg,rgba(84,48,112,.72),rgba(59,36,88,.9));border:1px solid var(--line);border-radius:28px;padding:16px 20px 20px;box-shadow:0 24px 60px rgba(10,0,20,.5);text-align:center}
+  .onb-top{display:flex;justify-content:flex-end}
+  .onb-view{flex:1;min-height:0;overflow-y:auto}
+  .onb-page{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:8px 0;animation:onbIn .3s ease-out}
+  @keyframes onbIn{from{opacity:0;transform:translateX(18px)}}
+  .onb-art{width:min(190px,56%);height:auto;flex:none;overflow:visible}
+  .onb-page h2{font-size:23px;font-weight:800;line-height:1.3;max-width:290px}
+  .onb-page h2.brand{font-weight:200;font-size:34px;letter-spacing:.28em;margin-right:-.28em}
+  .onb-page h2.brand b{font-weight:800}
+  .onb-page p{font-size:15px;line-height:1.6;color:var(--ink);max-width:290px}
+  .onb-swatches{display:flex;gap:10px}
+  .onb-swatches span{width:54px;height:36px;border-radius:12px;border:1px solid var(--line)}
+  .onb-dots{display:flex;justify-content:center;gap:8px;margin:14px 0}
+  .onb-dots i{width:8px;height:8px;border-radius:99px;background:rgba(255,248,242,.32);transition:width .25s,background .25s}
+  .onb-dots i.on{width:24px;background:var(--accent)}
+  .onb-actions{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .onb-actions .ghost{min-width:64px;min-height:44px}
+  .onb-actions .cta{font-size:14px;padding:14px 26px}
+  @media (max-height:500px){.onb-page{gap:8px}.onb-art{width:auto;height:64px}.onb-page h2.brand{font-size:24px}.onb-page p{font-size:13.5px;line-height:1.4;max-width:320px}.onb-card{padding:10px 18px 12px}.onb-dots{margin:6px 0}.onb-actions .cta{padding:10px 24px}}
+</style>
+<div class="onb" id="onb" role="dialog" aria-modal="true" aria-label="Solis Stack" hidden>
+  <div class="onb-card">
+    <div class="onb-top">
+      <div class="pill" role="group" aria-label="Language / Dil">
+        <button id="onbTR" aria-pressed="true">TR</button>
+        <button id="onbEN" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <div class="onb-view" id="onbView">
+      <section class="onb-page">
+        <div id="onbLogo" style="display:contents"></div>
+        <h2 class="brand">SOLIS <b>STACK</b></h2>
+        <p data-t="onb1">Işığa doğru kendi kuleni inşa et</p>
+      </section>
+      <section class="onb-page" hidden>
+        <svg class="onb-art" viewBox="0 0 160 130" aria-hidden="true">
+          <path d="M40 92L80 112L120 92V104L80 124L40 104Z" fill="#c9566f"/><path d="M40 92L80 72L120 92L80 112Z" fill="#f4877a"/>
+          <path d="M40 76L80 96L120 76V90L80 110L40 90Z" fill="#e06a70"/><path d="M40 76L80 56L120 76L80 96Z" fill="#ffad85"/>
+          <path d="M40 34L80 14L120 34L80 54Z" fill="#ffd3a0"/><path d="M40 34L80 54L120 34V46L80 66L40 46Z" fill="#f2a477"/>
+          <path d="M40 62L80 42L120 62L80 82Z" fill="none" stroke="#fff8f2" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <path d="M140 30v28m-6-7l6 7 6-7" fill="none" stroke="#ffe0a8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p data-t="onb2">Kayan blokları tam hizada bırak. Üst üste 3 tam isabet bloğunu yeniden genişletir!</p>
+      </section>
+      <section class="onb-page" hidden>
+        <svg class="onb-art" viewBox="0 0 170 120" aria-hidden="true">
+          <path d="M8 50L48 30L88 50L48 70Z" fill="#ffe27a"/><path d="M8 50L48 70V88L8 68Z" fill="#f2b51d"/><path d="M48 70L88 50V68L48 88Z" fill="#c98f0c"/>
+          <text x="48" y="22" text-anchor="middle" font-size="17" font-weight="800" fill="#ffe27a">+3</text>
+          <path d="M130 24l32 11v26c0 22-14 34-32 43-18-9-32-21-32-43V35z" fill="rgba(255,224,168,.18)" stroke="#ffe0a8" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M116 63l10 10 19-21" fill="none" stroke="#fff8f2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p data-t="onb3">Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans kalkanı seni 1 kez kurtarır!</p>
+      </section>
+      <section class="onb-page" hidden>
+        <svg class="onb-art" viewBox="0 0 160 110" aria-hidden="true">
+          <circle cx="80" cy="55" r="50" fill="rgba(255,224,168,.14)"/>
+          <path d="M80 12l13 27 30 4-22 21 6 30-27-15-27 15 6-30-22-21 30-4z" fill="#ffe0a8" stroke="#fff8f2" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <div class="onb-swatches" aria-hidden="true">
+          <span style="background:linear-gradient(135deg,#ffd3a0,#f47c7c 55%,#6d4a8e)"></span>
+          <span style="background:linear-gradient(135deg,#bfe6d8,#c9d2f5 50%,#f7c8d8)"></span>
+          <span style="background:linear-gradient(135deg,#0d0b2b,#7a2cff 55%,#19f0ff)"></span>
+        </div>
+        <p data-t="onb4">Gün Batımı, Pastel ve Neon Gece temalarını keşfet, en yüksek skoru kır!</p>
+      </section>
+    </div>
+    <div class="onb-dots" id="onbDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="onb-actions">
+      <button class="ghost" id="onbSkip" data-t="skip">Geç</button>
+      <button class="cta" id="onbNext">İleri</button>
+    </div>
+  </div>
+</div>
+
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -141,16 +312,33 @@ const BASE = 100, MAXSIZE = 130, BH = 26, TOL = 5, GROW = 14, RANGE = 155;
 const COS = Math.cos(Math.PI / 6), SIN = 0.5;
 
 const T = {
-  tr:{best:'En İyi',hint:"Bloğu bırakmak için dokun, tıkla veya Boşluk'a bas",tag:'Işığa doğru yüksel. Üst üste 3 tam isabet bloğu genişletir.',
-      solis:'Solis Gün Batımı',pastel:'Pastel',neon:'Neon Gece',start:'Başla',over:'Kule devrildi',again:'Tekrar oyna',menu:'Ana menü ve temalar',
-      perfect:'Tam isabet',wider:'Blok genişledi!',record:'Yeni rekor!',bestIs:'En yüksek skor: ',sound:'Ses'},
-  en:{best:'Best',hint:'Tap, click or press Space to drop the block',tag:'Rise toward the light. 3 perfect drops in a row widen your block.',
-      solis:'Solis Sunset',pastel:'Pastel',neon:'Neon Night',start:'Play',over:'Tower fell',again:'Play again',menu:'Menu and themes',
-      perfect:'Perfect',wider:'Block widened!',record:'New record!',bestIs:'High score: ',sound:'Sound'}
+  tr:{
+    best:'En İyi',hint:"Bloğu bırakmak için dokun, tıkla veya Boşluk'a bas",tag:'Işığa doğru yüksel. Üst üste 3 tam isabet bloğu genişletir; Altın Bloklar +3 puan verir.',
+    solis:'Solis Gün Batımı',pastel:'Pastel',neon:'Neon Gece',start:'Başla',over:'Kule devrildi',again:'Tekrar oyna',menu:'Ana menü ve temalar',
+    perfect:'Tam isabet',goldBonus:'ALTIN TAM İSABET +3!',wider:'Blok genişledi!',saved:'SON ŞANS KURTARDI!',levelUp:'SEVİYE ATLADIN! Lv.',
+    shieldReady:'🛡️ Son Şans',shieldUsed:'🛡️ Kullanıldı',record:'Yeni rekor!',bestIs:'En yüksek skor: ',sound:'Ses',
+    drawerTitle:'Menü',maxLevel:'En Yüksek Lv',gamesPlayed:'Oyun',soundLabel:'Ses Efektleri',vibLabel:'Titreşim',on:'Açık',off:'Kapalı',
+    howTitle:'Nasıl Oynanır?',howText:'Blokları tam hizada üst üste diz. 3 tam isabet bloğu genişletir; her 7. katta gelen Altın Blok tam isabette +3 puan verir. 10. kattan sonra 1 kez Son Şans kalkanı devreye girer!',
+    contactDev:'Geliştiriciye Yaz',replayIntro:'Tanıtımı Tekrar İzle',skip:'Geç',next:'İleri',startGame:'Oyuna Başla',shieldLocked:'🔒 Son Şans · 10. kat',
+    onb1:'Işığa doğru kendi kuleni inşa et',onb2:'Kayan blokları tam hizada bırak. Üst üste 3 tam isabet bloğunu yeniden genişletir!',
+    onb3:'Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans kalkanı seni 1 kez kurtarır!',
+    onb4:'Gün Batımı, Pastel ve Neon Gece temalarını keşfet, en yüksek skoru kır!',resumeGame:'Devam Et',version:'Sürüm 1.0.0'
+  },
+  en:{
+    best:'Best',hint:'Tap, click or press Space to drop the block',tag:'Rise toward the light. 3 perfect drops widen your block; Gold Blocks give +3 bonus.',
+    solis:'Solis Sunset',pastel:'Pastel',neon:'Neon Night',start:'Play',over:'Tower fell',again:'Play again',menu:'Menu and themes',
+    perfect:'Perfect',goldBonus:'GOLD PERFECT +3!',wider:'Block widened!',saved:'LAST CHANCE SAVED!',levelUp:'LEVEL UP! Lv.',
+    shieldReady:'🛡️ Last Chance',shieldUsed:'🛡️ Used',record:'New record!',bestIs:'High score: ',sound:'Sound',
+    drawerTitle:'Menu',maxLevel:'Max Level',gamesPlayed:'Games',soundLabel:'Sound Effects',vibLabel:'Vibration',on:'On',off:'Off',
+    howTitle:'How to Play?',howText:'Stack sliding blocks squarely. 3 perfect drops widen your block; every 7th Gold Block gives +3 bonus points on a perfect drop. After floor 10, a one-time Last Chance shield protects you!',
+    contactDev:'Contact Developer',replayIntro:'Watch Intro Again',skip:'Skip',next:'Next',startGame:'Start Game',shieldLocked:'🔒 Last Chance · floor 10',
+    onb1:'Build your own tower toward the light',onb2:'Drop the sliding blocks in perfect alignment. 3 perfect drops in a row widen your block again!',
+    onb3:'The Gold Block on every 7th floor gives +3 points. After floor 10, the Last Chance shield saves you once!',
+    onb4:'Explore the Sunset, Pastel and Neon Night themes and beat the high score!',resumeGame:'Continue',version:'Version 1.0.0'
+  }
 };
 
 const lerp = (a, b, t) => a + (b - a) * t;
-// Duraklı renk paletinde döngüsel geçiş
 function ramp(stops, i, step) {
   const p = (i * step) % stops.length, a = Math.floor(p), f = p - a;
   const A = stops[a], B = stops[(a + 1) % stops.length];
@@ -175,7 +363,10 @@ const store = {
 let lang = store.get('lang', 'tr') === 'en' ? 'en' : 'tr';
 let themeName = store.get('theme', 'solis'); if (!THEMES[themeName]) themeName = 'solis';
 let best = parseInt(store.get('best', '0'), 10) || 0;
+let maxLevel = parseInt(store.get('maxLevel', '1'), 10) || 1;
+let gamesPlayed = parseInt(store.get('games', '0'), 10) || 0;
 let muted = store.get('muted', '0') === '1';
+let vibOn = store.get('vib', '1') === '1';
 const theme = () => THEMES[themeName];
 
 /* ---------- Ses (Web Audio API) ---------- */
@@ -205,21 +396,24 @@ const PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 15
 const sfx = {
   place() { tone(190, {type:'triangle', dur:.14, vol:.4, slide:90}); tone(380, {dur:.07, vol:.12}); },
   perfect(n) { const f = PENTA[Math.min(n - 1, PENTA.length - 1)]; tone(f, {dur:.5, vol:.3}); tone(f * 2, {dur:.35, vol:.08, delay:.03}); tone(f * 1.5, {type:'triangle', dur:.3, vol:.08, delay:.07}); },
+  gold() { [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => tone(f, {dur:.35, vol:.25, delay:i * .05})); },
   grow() { [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f, i) => tone(f, {type:'triangle', dur:.4, vol:.2, delay:.08 + i * .07})); },
+  shield() { [440, 554.37, 659.25, 880].forEach((f, i) => tone(f, {type:'triangle', dur:.35, vol:.28, delay:i * .06})); },
   over() { [392, 311.13, 261.63, 196].forEach((f, i) => tone(f, {type:'triangle', dur:.5, vol:.25, delay:i * .14, slide:f * .92})); },
   start() { tone(523.25, {dur:.18, vol:.18}); tone(783.99, {dur:.3, vol:.18, delay:.09}); }
 };
 
 /* ---------- Oyun durumu ---------- */
 let state = 'menu';            // menu | play | over
+let paused = false;
 let blocks = [], moving = null, debris = [], parts = [], rings = [];
-let streak = 0, score = 0, camY = 0, clock = 0, overAt = 0;
+let streak = 0, score = 0, level = 1, shieldUsed = false, camY = 0, clock = 0, overAt = 0;
 
 function baseTower(demo) {
-  blocks = [{x:0, z:0, w:BASE, d:BASE}];
+  blocks = [{x:0, z:0, w:BASE, d:BASE, gold:false}];
   if (demo) {
     const off = [[0,0],[5,0],[0,-4],[-3,0],[0,3],[2,0],[0,0]];
-    off.forEach(([x, z], i) => blocks.push({x, z, w:BASE - i * 4, d:BASE - i * 4}));
+    off.forEach(([x, z], i) => blocks.push({x, z, w:BASE - i * 4, d:BASE - i * 4, gold:(i + 1) % 7 === 0}));
   }
   blocks.forEach((b, i) => b.i = i);
   debris = []; parts = []; rings = []; moving = null;
@@ -228,12 +422,15 @@ function baseTower(demo) {
 function spawn() {
   const top = blocks[blocks.length - 1], i = blocks.length;
   const axis = i % 2 ? 'x' : 'z';
-  moving = {x:top.x, z:top.z, w:top.w, d:top.d, i, axis, dir:1};
+  const isGold = i > 0 && i % 7 === 0;
+  moving = {x:top.x, z:top.z, w:top.w, d:top.d, i, axis, dir:1, gold:isGold};
   moving[axis] = top[axis] - RANGE;
 }
 function start() {
   initAudio(); sfx.start();
-  baseTower(false); score = 0; streak = 0; state = 'play'; spawn();
+  gamesPlayed++; store.set('games', gamesPlayed);
+  baseTower(false); score = 0; streak = 0; level = 1; shieldUsed = false;
+  state = 'play'; paused = false; spawn();
   $('menu').hidden = true; $('over').hidden = true;
   $('hud').hidden = false; $('hint').hidden = false;
   $('toast').className = 'toast'; $('toast').textContent = '';
@@ -241,49 +438,78 @@ function start() {
   updateHud();
 }
 function toMenu() {
-  state = 'menu'; baseTower(true);
+  state = 'menu'; paused = false; baseTower(true);
   $('menu').hidden = false; $('over').hidden = true;
   $('hud').hidden = true; $('hint').hidden = true;
 }
 
 function drop() {
-  if (state !== 'play' || !moving) return;
+  if (state !== 'play' || paused || !moving) return;
   initAudio();
   const top = blocks[blocks.length - 1], m = moving, axis = m.axis, size = axis === 'x' ? 'w' : 'd';
   const delta = m[axis] - top[axis];
 
-  if (Math.abs(delta) <= TOL) {                       // Tam isabet
-    m[axis] = top[axis]; streak++; score++;
-    sfx.perfect(streak);
-    let msg = T[lang].perfect + (streak > 1 ? ' ×' + streak : '');
-    const placed = {x:m.x, z:m.z, w:m.w, d:m.d, i:m.i};
+  if (Math.abs(delta) <= TOL) {
+    m[axis] = top[axis]; streak++;
+    const bonus = m.gold ? 3 : 1;
+    score += bonus;
+    if (m.gold) sfx.gold(); else sfx.perfect(streak);
+    let msg = m.gold ? T[lang].goldBonus : (T[lang].perfect + (streak > 1 ? ' ×' + streak : ''));
+    const placed = {x:m.x, z:m.z, w:m.w, d:m.d, i:m.i, gold:m.gold};
     if (streak % 3 === 0 && (placed.w < MAXSIZE || placed.d < MAXSIZE)) {
       placed.from = {w:placed.w, d:placed.d}; placed.t = 0;
       placed.w = Math.min(MAXSIZE, placed.w + GROW);
       placed.d = Math.min(MAXSIZE, placed.d + GROW);
-      msg = T[lang].wider; sfx.grow(); burst(placed, 34);
-    } else burst(placed, 12);
+      msg = m.gold ? T[lang].goldBonus : T[lang].wider; sfx.grow(); burst(placed, 36);
+    } else burst(placed, m.gold ? 28 : 12);
     blocks.push(placed);
     rings.push({x:placed.x, z:placed.z, w:placed.w, d:placed.d, y:(m.i + 1) * BH, t:0});
-    toast(msg); vibrate(12);
+    toast(msg); vibrate(m.gold ? 25 : 14);
   } else {
     const overlap = m[size] - Math.abs(delta);
-    if (overlap <= 0) {                               // Iska
-      debris.push({x:m.x, z:m.z, w:m.w, d:m.d, i:m.i, y:m.i * BH, vy:0, axis, side:Math.sign(delta), drift:0});
+    if (overlap <= 0) {
+      // Son Şans Kalkanı (10. kattan sonra 1 kez devreye girer)
+      if (!shieldUsed && shieldUnlocked()) {
+        shieldUsed = true;
+        sfx.shield(); vibrate(40);
+        const saved = {x:top.x, z:top.z, w:top.w, d:top.d, i:m.i, gold:m.gold};
+        blocks.push(saved);
+        rings.push({x:saved.x, z:saved.z, w:saved.w, d:saved.d, y:(m.i + 1) * BH, t:0});
+        burst(saved, 26);
+        streak = 0; score++;
+        toast(T[lang].saved);
+        checkLevel();
+        if (score > best) { best = score; store.set('best', best); newRecord = true; }
+        spawn(); updateHud();
+        return;
+      }
+      debris.push({x:m.x, z:m.z, w:m.w, d:m.d, i:m.i, gold:m.gold, y:m.i * BH, vy:0, axis, side:Math.sign(delta), drift:0});
       moving = null; gameOver(); return;
     }
     const cut = Math.abs(delta), side = Math.sign(delta);
-    const piece = {x:m.x, z:m.z, w:m.w, d:m.d, i:m.i, y:m.i * BH, vy:0, axis, side, drift:0};
+    const piece = {x:m.x, z:m.z, w:m.w, d:m.d, i:m.i, gold:m.gold, y:m.i * BH, vy:0, axis, side, drift:0};
     piece[size] = cut;
     piece[axis] = top[axis] + side * (top[size] / 2 + cut / 2);
     debris.push(piece);
-    const placed = {x:m.x, z:m.z, w:m.w, d:m.d, i:m.i};
+    const placed = {x:m.x, z:m.z, w:m.w, d:m.d, i:m.i, gold:m.gold};
     placed[size] = overlap; placed[axis] = top[axis] + delta / 2;
     blocks.push(placed);
     streak = 0; score++; sfx.place();
   }
+  checkLevel();
   if (score > best) { best = score; store.set('best', best); newRecord = true; }
   spawn(); updateHud();
+}
+
+const shieldUnlocked = () => blocks.length - 1 >= 10;
+
+function checkLevel() {
+  const newLvl = Math.floor(blocks.length / 10) + 1;
+  if (newLvl > level) {
+    level = newLvl;
+    if (level > maxLevel) { maxLevel = level; store.set('maxLevel', maxLevel); }
+    toast(T[lang].levelUp + level);
+  }
 }
 
 let newRecord = false;
@@ -300,10 +526,15 @@ function renderOver() {
   $('record').textContent = newRecord ? T[lang].record : T[lang].bestIs + best;
   $('record').className = newRecord ? 'record' : '';
 }
-function vibrate(ms) { try { if (!muted && navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+function vibrate(ms) { try { if (vibOn && navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
 function toast(msg) { const el = $('toast'); el.textContent = msg; el.className = 'toast'; void el.offsetWidth; el.className = 'toast show'; }
 function updateHud() {
   $('score').textContent = score; $('best').textContent = best;
+  $('lvlBadge').textContent = 'Lv. ' + level;
+  const sb = $('shieldBadge');
+  const open = shieldUnlocked();
+  sb.textContent = shieldUsed ? T[lang].shieldUsed : open ? T[lang].shieldReady : T[lang].shieldLocked;
+  sb.className = shieldUsed ? 'badge shield used' : open ? 'badge shield' : 'badge shield locked';
   const n = streak === 0 ? 0 : (streak % 3 || 3);
   [...$('dots').children].forEach((d, i) => d.className = i < n ? 'on' : '');
 }
@@ -317,10 +548,11 @@ function burst(b, n) {
 
 /* ---------- Güncelleme ---------- */
 function update(dt) {
+  if (paused) return;
   clock += dt;
   if (state === 'play' && moving) {
     const top = blocks[blocks.length - 1], a = moving.axis;
-    const speed = Math.min(150 + score * 3.5, 330);
+    const speed = Math.min(150 + score * 3.5, 335);
     moving[a] += moving.dir * speed * dt;
     const lo = top[a] - RANGE, hi = top[a] + RANGE;
     if (moving[a] > hi) { moving[a] = hi; moving.dir = -1; }
@@ -358,7 +590,7 @@ const hsl = ([h, s, l], dl = 0, a = 1) => `hsla(${h},${s}%,${Math.max(0, Math.mi
 
 function drawBlock(b, y, h = BH) {
   let w = b.w, d = b.d;
-  if (b.from && b.t < 1) {                          // yaylanarak genişleme
+  if (b.from && b.t < 1) {
     const t = b.t - 1, e = 1 + 2.7 * t * t * t + 1.7 * t * t;
     w = lerp(b.from.w, b.w, e); d = lerp(b.from.d, b.d, e);
   }
@@ -367,7 +599,7 @@ function drawBlock(b, y, h = BH) {
   const Bb = iso(x1, y, z0), Cb = iso(x1, y, z1), Db = iso(x0, y, z1);
   if (Math.min(Db[1], Bb[1]) > H + 80 && b.i > 0) return;
   if (C[1] < -80) return;
-  const c = theme().color(b.i);
+  const c = b.gold ? [44, 96, 56] : theme().color(b.i);
   if (theme().neon) {
     poly([D, C, Cb, Db], hsl(c, -44)); poly([C, B, Bb, Cb], hsl(c, -50)); poly([A, B, C, D], hsl(c, -34));
     ctx.save();
@@ -384,9 +616,10 @@ function drawBlock(b, y, h = BH) {
     const gr = ctx.createLinearGradient(0, B[1], 0, Cb[1]);
     gr.addColorStop(0, hsl(c, -13)); gr.addColorStop(1, hsl(c, -20));
     const gt = ctx.createLinearGradient(A[0], A[1], C[0], C[1]);
-    gt.addColorStop(0, hsl(c, 13)); gt.addColorStop(1, hsl(c, 5));
+    gt.addColorStop(0, hsl(c, 15)); gt.addColorStop(1, hsl(c, 6));
     poly([D, C, Cb, Db], gl); poly([C, B, Bb, Cb], gr); poly([A, B, C, D], gt);
-    ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.lineWidth = 1;
+    ctx.strokeStyle = b.gold ? 'rgba(255,250,210,.85)' : 'rgba(255,255,255,.45)';
+    ctx.lineWidth = b.gold ? 1.5 : 1;
     ctx.beginPath(); ctx.moveTo(...D); ctx.lineTo(...C); ctx.lineTo(...B); ctx.stroke();
   }
 }
@@ -401,7 +634,6 @@ function drawSky() {
       ctx.fillRect(x * W, y * H, r, r);
     }
   }
-  // güneş ve ışık halesi: yükseldikçe yavaşça batar
   const sx = W / 2, sy = H * .57 + Math.min(camY * .12, H * .2), R = Math.min(W, H) * .2;
   const halo = ctx.createRadialGradient(sx, sy, R * .5, sx, sy, R * 3.2);
   halo.addColorStop(0, `rgba(${th.sun},.55)`); halo.addColorStop(1, `rgba(${th.sun},0)`);
@@ -414,10 +646,10 @@ function drawSky() {
 function render() {
   drawSky();
   const drawDebris = p => drawBlock(p, p.y);
-  debris.filter(p => p.side < 0).forEach(drawDebris);      // arkaya düşenler
+  debris.filter(p => p.side < 0).forEach(drawDebris);
   drawBlock(blocks[0], -700, 700 + BH);
   for (let k = 1; k < blocks.length; k++) drawBlock(blocks[k], k * BH);
-  debris.filter(p => p.side > 0).forEach(drawDebris);      // öne düşenler
+  debris.filter(p => p.side > 0).forEach(drawDebris);
   if (moving && state === 'play') drawBlock(moving, moving.i * BH);
 
   for (const r of rings) {
@@ -440,13 +672,20 @@ function loop(now) {
   update(dt); render(); requestAnimationFrame(loop);
 }
 
-/* ---------- Arayüz ---------- */
+/* ---------- Arayüz & Menü Kontrolü ---------- */
 function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-t]').forEach(el => el.textContent = T[lang][el.dataset.t]);
   $('btnTR').setAttribute('aria-pressed', lang === 'tr');
   $('btnEN').setAttribute('aria-pressed', lang === 'en');
   $('btnSound').setAttribute('aria-label', T[lang].sound);
+  $('signatureText').innerHTML = lang === 'tr'
+    ? '<strong>Mustafa Şahbaz</strong> tarafından 🧡 üretilmiştir'
+    : 'Crafted 🧡 by <strong>Mustafa Şahbaz</strong>';
+  $('verText').textContent = T[lang].version;
+  updateHud();
+  updateDrawerUI();
+  updateOnb();
   if (!$('over').hidden) renderOver();
 }
 function applyTheme() {
@@ -460,12 +699,42 @@ function applySound() {
   $('cross').removeAttribute('hidden');
   $('cross').style.display = muted ? '' : 'none';
   $('btnSound').setAttribute('aria-pressed', 'false');
+  updateDrawerUI();
+}
+function updateDrawerUI() {
+  $('drawerBest').textContent = best;
+  $('drawerLevel').textContent = maxLevel;
+  $('drawerGames').textContent = gamesPlayed;
+  const sBtn = $('drawerSoundBtn');
+  sBtn.textContent = muted ? T[lang].off : T[lang].on;
+  sBtn.className = muted ? 'toggle-btn off' : 'toggle-btn';
+  const vBtn = $('drawerVibBtn');
+  vBtn.textContent = vibOn ? T[lang].on : T[lang].off;
+  vBtn.className = vibOn ? 'toggle-btn' : 'toggle-btn off';
+}
+
+function openDrawer() {
+  if (state === 'play') paused = true;
+  updateDrawerUI();
+  $('drawer').hidden = false;
+}
+function closeDrawer() {
+  $('drawer').hidden = true;
+  paused = false;
+  last = performance.now();
 }
 
 function setLang(l) { lang = l; store.set('lang', l); applyLang(); }
 $('btnTR').onclick = () => setLang('tr');
 $('btnEN').onclick = () => setLang('en');
 $('btnSound').onclick = () => { muted = !muted; store.set('muted', muted ? '1' : '0'); applySound(); initAudio(); if (!muted) sfx.start(); $('btnSound').blur(); };
+$('drawerSoundBtn').onclick = () => { muted = !muted; store.set('muted', muted ? '1' : '0'); applySound(); initAudio(); if (!muted) sfx.start(); };
+$('drawerVibBtn').onclick = () => { vibOn = !vibOn; store.set('vib', vibOn ? '1' : '0'); updateDrawerUI(); if (vibOn) vibrate(25); };
+$('btnOpenDrawer').onclick = openDrawer;
+$('btnCloseDrawer').onclick = closeDrawer;
+$('btnResume').onclick = closeDrawer;
+$('drawer').onclick = e => { if (e.target === $('drawer')) closeDrawer(); };
+
 document.querySelectorAll('.theme').forEach(b => b.onclick = () => {
   themeName = b.dataset.theme; store.set('theme', themeName); applyTheme(); initAudio(); tone(660, {dur:.15, vol:.15});
 });
@@ -473,15 +742,86 @@ $('btnStart').onclick = () => { newRecord = false; start(); };
 $('btnAgain').onclick = () => { newRecord = false; start(); };
 $('btnMenu').onclick = toMenu;
 
+/* ---------- Tanıtım (Onboarding) ---------- */
+const onbPages = [...document.querySelectorAll('.onb-page')];
+let onbPage = 0;
+
+// Logo ana menüdekinin kopyası; gradyan kimlikleri çakışmasın diye yeniden adlandırılır
+(() => {
+  const logo = $('menu').querySelector('.logo').cloneNode(true);
+  logo.setAttribute('class', 'logo onb-art');
+  logo.innerHTML = logo.innerHTML.replace(/id="(glow|sun)"/g, 'id="onb-$1"').replace(/url\(#(glow|sun)\)/g, 'url(#onb-$1)');
+  $('onbLogo').appendChild(logo);
+})();
+
+function updateOnb() {
+  onbPages.forEach((p, i) => p.hidden = i !== onbPage);
+  [...$('onbDots').children].forEach((d, i) => d.className = i === onbPage ? 'on' : '');
+  $('onbNext').textContent = onbPage === onbPages.length - 1 ? T[lang].startGame : T[lang].next;
+  $('onbTR').setAttribute('aria-pressed', lang === 'tr');
+  $('onbEN').setAttribute('aria-pressed', lang === 'en');
+}
+function openOnb() {
+  if (state === 'play') paused = true;
+  $('drawer').hidden = true;
+  onbPage = 0; updateOnb();
+  $('onb').hidden = false;
+}
+function closeOnb(startGame) {
+  store.set('onboarded', '1');
+  $('onb').hidden = true;
+  paused = false; last = performance.now();
+  if (startGame && state !== 'play') { newRecord = false; start(); }
+}
+function onbGo(step) {
+  const n = onbPage + step;
+  if (n >= onbPages.length) { closeOnb(true); return; }
+  onbPage = Math.max(0, n); updateOnb(); $('onbView').scrollTop = 0;
+}
+$('onbNext').onclick = () => { initAudio(); onbGo(1); };
+$('onbSkip').onclick = () => closeOnb(false);
+$('onbTR').onclick = () => setLang('tr');
+$('onbEN').onclick = () => setLang('en');
+$('btnReplayIntro').onclick = openOnb;
+let swipeX = null;
+$('onbView').addEventListener('pointerdown', e => swipeX = e.clientX);
+$('onbView').addEventListener('pointerup', e => {
+  if (swipeX === null) return;
+  const dx = e.clientX - swipeX; swipeX = null;
+  if (dx < -50 && onbPage < onbPages.length - 1) onbGo(1);
+  else if (dx > 50) onbGo(-1);
+});
+$('onbView').addEventListener('pointercancel', () => swipeX = null);
+$('onbView').style.touchAction = 'pan-y';
+
+/* ---------- Android Geri tuşu (@capacitor/app) ---------- */
+function handleBack() {
+  const app = window.Capacitor?.Plugins?.App;
+  if (!$('onb').hidden) { if (onbPage > 0) onbGo(-1); else closeOnb(false); }
+  else if (!$('drawer').hidden) closeDrawer();
+  else if (state === 'play') openDrawer();
+  else if (state === 'over') toMenu();
+  else app?.exitApp();
+}
+window.Capacitor?.Plugins?.App?.addListener('backButton', handleBack);
+
 canvas.addEventListener('pointerdown', e => {
+  if (paused || !$('drawer').hidden) return;
   if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
   e.preventDefault(); drop();
 });
-// iOS: ses bağlamı dokunma bitiminde açılır
 window.addEventListener('pointerup', () => { if (audio) initAudio(); });
 window.addEventListener('keydown', e => {
+  if (!$('onb').hidden) {
+    if (e.code === 'Escape') closeOnb(false);
+    else if (e.code === 'ArrowRight' && onbPage < onbPages.length - 1) onbGo(1);
+    else if (e.code === 'ArrowLeft') onbGo(-1);
+    return;
+  }
+  if (e.code === 'Escape' && !$('drawer').hidden) { closeDrawer(); return; }
+  if (paused || !$('drawer').hidden) return;
   if (e.code !== 'Space' && e.code !== 'Enter') return;
-  if (e.target.closest && e.target.closest('button')) return;   // butonlar kendi tıklamasını yapar
+  if (e.target.closest && e.target.closest('button, a')) return;
   e.preventDefault();
   if (e.repeat) return;
   if (state === 'play') drop();
@@ -491,6 +831,8 @@ window.addEventListener('contextmenu', e => e.preventDefault());
 window.addEventListener('resize', resize);
 
 resize(); applyTheme(); applyLang(); applySound(); updateHud(); baseTower(true);
+// Tanıtım yalnızca ilk kez açan oyuncuya gösterilir
+if (store.get('onboarded', '0') !== '1' && gamesPlayed === 0) openOnb();
 requestAnimationFrame(loop);
 </script>
 </body>

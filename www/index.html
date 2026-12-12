@@ -7,7 +7,7 @@
 <style>
   :root{--ink:#fff8f2;--soft:rgba(255,248,242,.74);--panel:rgba(62,26,70,.32);--line:rgba(255,248,242,.28);--accent:#ffd9a0;--accent-ink:#4a2342}
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{width:100%;height:100%;overflow:hidden;background:#121826}
+  html,body{width:100%;height:100%;overflow:hidden;background:#3b2458}
   body{font-family:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);touch-action:none;user-select:none;-webkit-user-select:none}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:pointer}
   button,a.btn-link{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-decoration:none}
@@ -50,7 +50,7 @@
     <div class="best"><small data-t="best">En İyi</small><b id="best">0</b></div>
     <div class="pill">
       <button id="btnOpenDrawer" aria-label="Menü">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16"/>
         </svg>
       </button>
@@ -76,7 +76,7 @@
 <div class="hud" id="hud" hidden>
   <div class="badges">
     <span class="badge" id="lvlBadge">Lv. 1</span>
-    <span class="badge shield" id="shieldBadge" data-t="shieldReady">🛡️ Son Şans</span>
+    <span class="badge shield locked" id="shieldBadge">🛡️ Son Şans</span>
   </div>
   <div class="score" id="score">0</div>
   <div class="dots" id="dots"><i></i><i></i><i></i></div>
@@ -122,7 +122,7 @@
   .how-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px 14px;margin-bottom:14px}
   .how-box h4{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
   .how-box p{font-size:12px;line-height:1.5;color:var(--soft)}
-  .contact-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--ink);color:var(--accent-ink);font-size:14px;font-weight:800;padding:13px;border-radius:16px;margin-bottom:9px;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+  .modal .contact-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--ink);color:var(--accent-ink);font-size:14px;font-weight:800;padding:13px;border-radius:16px;margin-bottom:9px;box-shadow:0 6px 20px rgba(0,0,0,.22)}
   .resume-btn{display:block;width:100%;text-align:center;background:rgba(255,255,255,.12);border:1px solid var(--line);font-size:13.5px;font-weight:700;padding:11px;border-radius:16px;margin-bottom:14px}
   .signature{text-align:center;font-size:12.5px;color:var(--soft);padding-top:12px;border-top:1px solid rgba(255,255,255,.12);line-height:1.5}
   .signature strong{color:var(--ink);font-weight:800}
@@ -214,11 +214,90 @@
       <span data-t="contactDev">Geliştiriciye Yaz</span>
     </a>
 
+    <button class="resume-btn" id="btnReplayIntro" data-t="replayIntro" style="margin-bottom:9px">Tanıtımı Tekrar İzle</button>
+
     <button class="resume-btn" id="btnResume" data-t="resumeGame">Devam Et</button>
 
     <div class="signature">
       <div id="signatureText"><strong>Mustafa Şahbaz</strong> tarafından 🧡 üretilmiştir</div>
       <span class="ver-tag" id="verText">Sürüm 1.0.0</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .badge.shield.locked{opacity:.6;color:var(--soft);border-color:var(--line)}
+  .onb{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom));background:rgba(30,12,48,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);touch-action:pan-y}
+  .onb-card{display:flex;flex-direction:column;width:min(370px,100%);height:min(580px,100%);background:linear-gradient(170deg,rgba(84,48,112,.72),rgba(59,36,88,.9));border:1px solid var(--line);border-radius:28px;padding:16px 20px 20px;box-shadow:0 24px 60px rgba(10,0,20,.5);text-align:center}
+  .onb-top{display:flex;justify-content:flex-end}
+  .onb-view{flex:1;min-height:0;overflow-y:auto}
+  .onb-page{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:8px 0;animation:onbIn .3s ease-out}
+  @keyframes onbIn{from{opacity:0;transform:translateX(18px)}}
+  .onb-art{width:min(190px,56%);height:auto;flex:none;overflow:visible}
+  .onb-page h2{font-size:23px;font-weight:800;line-height:1.3;max-width:290px}
+  .onb-page h2.brand{font-weight:200;font-size:34px;letter-spacing:.28em;margin-right:-.28em}
+  .onb-page h2.brand b{font-weight:800}
+  .onb-page p{font-size:15px;line-height:1.6;color:var(--ink);max-width:290px}
+  .onb-swatches{display:flex;gap:10px}
+  .onb-swatches span{width:54px;height:36px;border-radius:12px;border:1px solid var(--line)}
+  .onb-dots{display:flex;justify-content:center;gap:8px;margin:14px 0}
+  .onb-dots i{width:8px;height:8px;border-radius:99px;background:rgba(255,248,242,.32);transition:width .25s,background .25s}
+  .onb-dots i.on{width:24px;background:var(--accent)}
+  .onb-actions{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .onb-actions .ghost{min-width:64px;min-height:44px}
+  .onb-actions .cta{font-size:14px;padding:14px 26px}
+  @media (max-height:500px){.onb-page{gap:8px}.onb-art{width:auto;height:64px}.onb-page h2.brand{font-size:24px}.onb-page p{font-size:13.5px;line-height:1.4;max-width:320px}.onb-card{padding:10px 18px 12px}.onb-dots{margin:6px 0}.onb-actions .cta{padding:10px 24px}}
+</style>
+<div class="onb" id="onb" role="dialog" aria-modal="true" aria-label="Solis Stack" hidden>
+  <div class="onb-card">
+    <div class="onb-top">
+      <div class="pill" role="group" aria-label="Language / Dil">
+        <button id="onbTR" aria-pressed="true">TR</button>
+        <button id="onbEN" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <div class="onb-view" id="onbView">
+      <section class="onb-page">
+        <div id="onbLogo" style="display:contents"></div>
+        <h2 class="brand">SOLIS <b>STACK</b></h2>
+        <p data-t="onb1">Işığa doğru kendi kuleni inşa et</p>
+      </section>
+      <section class="onb-page" hidden>
+        <svg class="onb-art" viewBox="0 0 160 130" aria-hidden="true">
+          <path d="M40 92L80 112L120 92V104L80 124L40 104Z" fill="#c9566f"/><path d="M40 92L80 72L120 92L80 112Z" fill="#f4877a"/>
+          <path d="M40 76L80 96L120 76V90L80 110L40 90Z" fill="#e06a70"/><path d="M40 76L80 56L120 76L80 96Z" fill="#ffad85"/>
+          <path d="M40 34L80 14L120 34L80 54Z" fill="#ffd3a0"/><path d="M40 34L80 54L120 34V46L80 66L40 46Z" fill="#f2a477"/>
+          <path d="M40 62L80 42L120 62L80 82Z" fill="none" stroke="#fff8f2" stroke-width="1.5" stroke-dasharray="5 4"/>
+          <path d="M140 30v28m-6-7l6 7 6-7" fill="none" stroke="#ffe0a8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p data-t="onb2">Kayan blokları tam hizada bırak. Üst üste 3 tam isabet bloğunu yeniden genişletir!</p>
+      </section>
+      <section class="onb-page" hidden>
+        <svg class="onb-art" viewBox="0 0 170 120" aria-hidden="true">
+          <path d="M8 50L48 30L88 50L48 70Z" fill="#ffe27a"/><path d="M8 50L48 70V88L8 68Z" fill="#f2b51d"/><path d="M48 70L88 50V68L48 88Z" fill="#c98f0c"/>
+          <text x="48" y="22" text-anchor="middle" font-size="17" font-weight="800" fill="#ffe27a">+3</text>
+          <path d="M130 24l32 11v26c0 22-14 34-32 43-18-9-32-21-32-43V35z" fill="rgba(255,224,168,.18)" stroke="#ffe0a8" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M116 63l10 10 19-21" fill="none" stroke="#fff8f2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p data-t="onb3">Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans kalkanı seni 1 kez kurtarır!</p>
+      </section>
+      <section class="onb-page" hidden>
+        <svg class="onb-art" viewBox="0 0 160 110" aria-hidden="true">
+          <circle cx="80" cy="55" r="50" fill="rgba(255,224,168,.14)"/>
+          <path d="M80 12l13 27 30 4-22 21 6 30-27-15-27 15 6-30-22-21 30-4z" fill="#ffe0a8" stroke="#fff8f2" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+        <div class="onb-swatches" aria-hidden="true">
+          <span style="background:linear-gradient(135deg,#ffd3a0,#f47c7c 55%,#6d4a8e)"></span>
+          <span style="background:linear-gradient(135deg,#bfe6d8,#c9d2f5 50%,#f7c8d8)"></span>
+          <span style="background:linear-gradient(135deg,#0d0b2b,#7a2cff 55%,#19f0ff)"></span>
+        </div>
+        <p data-t="onb4">Gün Batımı, Pastel ve Neon Gece temalarını keşfet, en yüksek skoru kır!</p>
+      </section>
+    </div>
+    <div class="onb-dots" id="onbDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="onb-actions">
+      <button class="ghost" id="onbSkip" data-t="skip">Geç</button>
+      <button class="cta" id="onbNext">İleri</button>
     </div>
   </div>
 </div>
@@ -240,7 +319,10 @@ const T = {
     shieldReady:'🛡️ Son Şans',shieldUsed:'🛡️ Kullanıldı',record:'Yeni rekor!',bestIs:'En yüksek skor: ',sound:'Ses',
     drawerTitle:'Menü',maxLevel:'En Yüksek Lv',gamesPlayed:'Oyun',soundLabel:'Ses Efektleri',vibLabel:'Titreşim',on:'Açık',off:'Kapalı',
     howTitle:'Nasıl Oynanır?',howText:'Blokları tam hizada üst üste diz. 3 tam isabet bloğu genişletir; her 7. katta gelen Altın Blok tam isabette +3 puan verir. 10. kattan sonra 1 kez Son Şans kalkanı devreye girer!',
-    contactDev:'Geliştiriciye Yaz',resumeGame:'Devam Et',version:'Sürüm 1.0.0'
+    contactDev:'Geliştiriciye Yaz',replayIntro:'Tanıtımı Tekrar İzle',skip:'Geç',next:'İleri',startGame:'Oyuna Başla',shieldLocked:'🔒 Son Şans · 10. kat',
+    onb1:'Işığa doğru kendi kuleni inşa et',onb2:'Kayan blokları tam hizada bırak. Üst üste 3 tam isabet bloğunu yeniden genişletir!',
+    onb3:'Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans kalkanı seni 1 kez kurtarır!',
+    onb4:'Gün Batımı, Pastel ve Neon Gece temalarını keşfet, en yüksek skoru kır!',resumeGame:'Devam Et',version:'Sürüm 1.0.0'
   },
   en:{
     best:'Best',hint:'Tap, click or press Space to drop the block',tag:'Rise toward the light. 3 perfect drops widen your block; Gold Blocks give +3 bonus.',
@@ -249,7 +331,10 @@ const T = {
     shieldReady:'🛡️ Last Chance',shieldUsed:'🛡️ Used',record:'New record!',bestIs:'High score: ',sound:'Sound',
     drawerTitle:'Menu',maxLevel:'Max Level',gamesPlayed:'Games',soundLabel:'Sound Effects',vibLabel:'Vibration',on:'On',off:'Off',
     howTitle:'How to Play?',howText:'Stack sliding blocks squarely. 3 perfect drops widen your block; every 7th Gold Block gives +3 bonus points on a perfect drop. After floor 10, a one-time Last Chance shield protects you!',
-    contactDev:'Contact Developer',resumeGame:'Continue',version:'Version 1.0.0'
+    contactDev:'Contact Developer',replayIntro:'Watch Intro Again',skip:'Skip',next:'Next',startGame:'Start Game',shieldLocked:'🔒 Last Chance · floor 10',
+    onb1:'Build your own tower toward the light',onb2:'Drop the sliding blocks in perfect alignment. 3 perfect drops in a row widen your block again!',
+    onb3:'The Gold Block on every 7th floor gives +3 points. After floor 10, the Last Chance shield saves you once!',
+    onb4:'Explore the Sunset, Pastel and Neon Night themes and beat the high score!',resumeGame:'Continue',version:'Version 1.0.0'
   }
 };
 
@@ -383,8 +468,8 @@ function drop() {
   } else {
     const overlap = m[size] - Math.abs(delta);
     if (overlap <= 0) {
-      // Son Şans Kalkanı (En az 10 puanda 1 kez devreye girer)
-      if (!shieldUsed && score >= 10) {
+      // Son Şans Kalkanı (10. kattan sonra 1 kez devreye girer)
+      if (!shieldUsed && shieldUnlocked()) {
         shieldUsed = true;
         sfx.shield(); vibrate(40);
         const saved = {x:top.x, z:top.z, w:top.w, d:top.d, i:m.i, gold:m.gold};
@@ -416,6 +501,8 @@ function drop() {
   spawn(); updateHud();
 }
 
+const shieldUnlocked = () => blocks.length - 1 >= 10;
+
 function checkLevel() {
   const newLvl = Math.floor(blocks.length / 10) + 1;
   if (newLvl > level) {
@@ -445,8 +532,9 @@ function updateHud() {
   $('score').textContent = score; $('best').textContent = best;
   $('lvlBadge').textContent = 'Lv. ' + level;
   const sb = $('shieldBadge');
-  sb.textContent = shieldUsed ? T[lang].shieldUsed : T[lang].shieldReady;
-  sb.className = shieldUsed ? 'badge shield used' : 'badge shield';
+  const open = shieldUnlocked();
+  sb.textContent = shieldUsed ? T[lang].shieldUsed : open ? T[lang].shieldReady : T[lang].shieldLocked;
+  sb.className = shieldUsed ? 'badge shield used' : open ? 'badge shield' : 'badge shield locked';
   const n = streak === 0 ? 0 : (streak % 3 || 3);
   [...$('dots').children].forEach((d, i) => d.className = i < n ? 'on' : '');
 }
@@ -597,6 +685,7 @@ function applyLang() {
   $('verText').textContent = T[lang].version;
   updateHud();
   updateDrawerUI();
+  updateOnb();
   if (!$('over').hidden) renderOver();
 }
 function applyTheme() {
@@ -653,6 +742,69 @@ $('btnStart').onclick = () => { newRecord = false; start(); };
 $('btnAgain').onclick = () => { newRecord = false; start(); };
 $('btnMenu').onclick = toMenu;
 
+/* ---------- Tanıtım (Onboarding) ---------- */
+const onbPages = [...document.querySelectorAll('.onb-page')];
+let onbPage = 0;
+
+// Logo ana menüdekinin kopyası; gradyan kimlikleri çakışmasın diye yeniden adlandırılır
+(() => {
+  const logo = $('menu').querySelector('.logo').cloneNode(true);
+  logo.setAttribute('class', 'logo onb-art');
+  logo.innerHTML = logo.innerHTML.replace(/id="(glow|sun)"/g, 'id="onb-$1"').replace(/url\(#(glow|sun)\)/g, 'url(#onb-$1)');
+  $('onbLogo').appendChild(logo);
+})();
+
+function updateOnb() {
+  onbPages.forEach((p, i) => p.hidden = i !== onbPage);
+  [...$('onbDots').children].forEach((d, i) => d.className = i === onbPage ? 'on' : '');
+  $('onbNext').textContent = onbPage === onbPages.length - 1 ? T[lang].startGame : T[lang].next;
+  $('onbTR').setAttribute('aria-pressed', lang === 'tr');
+  $('onbEN').setAttribute('aria-pressed', lang === 'en');
+}
+function openOnb() {
+  if (state === 'play') paused = true;
+  $('drawer').hidden = true;
+  onbPage = 0; updateOnb();
+  $('onb').hidden = false;
+}
+function closeOnb(startGame) {
+  store.set('onboarded', '1');
+  $('onb').hidden = true;
+  paused = false; last = performance.now();
+  if (startGame && state !== 'play') { newRecord = false; start(); }
+}
+function onbGo(step) {
+  const n = onbPage + step;
+  if (n >= onbPages.length) { closeOnb(true); return; }
+  onbPage = Math.max(0, n); updateOnb(); $('onbView').scrollTop = 0;
+}
+$('onbNext').onclick = () => { initAudio(); onbGo(1); };
+$('onbSkip').onclick = () => closeOnb(false);
+$('onbTR').onclick = () => setLang('tr');
+$('onbEN').onclick = () => setLang('en');
+$('btnReplayIntro').onclick = openOnb;
+let swipeX = null;
+$('onbView').addEventListener('pointerdown', e => swipeX = e.clientX);
+$('onbView').addEventListener('pointerup', e => {
+  if (swipeX === null) return;
+  const dx = e.clientX - swipeX; swipeX = null;
+  if (dx < -50 && onbPage < onbPages.length - 1) onbGo(1);
+  else if (dx > 50) onbGo(-1);
+});
+$('onbView').addEventListener('pointercancel', () => swipeX = null);
+$('onbView').style.touchAction = 'pan-y';
+
+/* ---------- Android Geri tuşu (@capacitor/app) ---------- */
+function handleBack() {
+  const app = window.Capacitor?.Plugins?.App;
+  if (!$('onb').hidden) { if (onbPage > 0) onbGo(-1); else closeOnb(false); }
+  else if (!$('drawer').hidden) closeDrawer();
+  else if (state === 'play') openDrawer();
+  else if (state === 'over') toMenu();
+  else app?.exitApp();
+}
+window.Capacitor?.Plugins?.App?.addListener('backButton', handleBack);
+
 canvas.addEventListener('pointerdown', e => {
   if (paused || !$('drawer').hidden) return;
   if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
@@ -660,6 +812,12 @@ canvas.addEventListener('pointerdown', e => {
 });
 window.addEventListener('pointerup', () => { if (audio) initAudio(); });
 window.addEventListener('keydown', e => {
+  if (!$('onb').hidden) {
+    if (e.code === 'Escape') closeOnb(false);
+    else if (e.code === 'ArrowRight' && onbPage < onbPages.length - 1) onbGo(1);
+    else if (e.code === 'ArrowLeft') onbGo(-1);
+    return;
+  }
   if (e.code === 'Escape' && !$('drawer').hidden) { closeDrawer(); return; }
   if (paused || !$('drawer').hidden) return;
   if (e.code !== 'Space' && e.code !== 'Enter') return;
@@ -673,6 +831,8 @@ window.addEventListener('contextmenu', e => e.preventDefault());
 window.addEventListener('resize', resize);
 
 resize(); applyTheme(); applyLang(); applySound(); updateHud(); baseTower(true);
+// Tanıtım yalnızca ilk kez açan oyuncuya gösterilir
+if (store.get('onboarded', '0') !== '1' && gamesPlayed === 0) openOnb();
 requestAnimationFrame(loop);
 </script>
 </body>
