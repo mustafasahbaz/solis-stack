@@ -309,7 +309,7 @@
 
     <div class="signature">
       <div id="signatureText"><strong>Mustafa Şahbaz</strong> tarafından 🧡 üretilmiştir</div>
-      <span class="ver-tag" id="verText">Sürüm 1.1.0</span>
+      <span class="ver-tag" id="verText">Sürüm 1.1.1</span>
     </div>
   </div>
 </div>
@@ -345,6 +345,37 @@
   .onb-actions{display:flex;justify-content:space-between;align-items:center;gap:12px}
   .onb-actions .ghost{min-width:64px;min-height:44px}
   .onb-actions .cta{font-size:14px;padding:14px 26px}
+  /* Tanıtım animasyonları */
+  .onb-art *{transform-box:fill-box;transform-origin:center}
+  .onb-art .rays,.onb-art .halo{transform-box:view-box;transform-origin:60px 60px}
+  .onb-page:first-child .onb-art{animation:onbFloat 3s ease-in-out infinite}
+  .a-slide{animation:aSlide 2.6s cubic-bezier(.4,0,.2,1) infinite}
+  .a-arrow{animation:aBounce 1.1s ease-in-out infinite}
+  .a-gold{animation:onbFloat 2.2s ease-in-out infinite}
+  .a-pop{animation:aPop 1.6s ease-in-out infinite}
+  .a-shield{animation:aPop 2s ease-in-out .5s infinite}
+  .a-wheel{animation:spin 6s linear infinite}
+  .a-twinkle{animation:aTwinkle 1.4s ease-in-out infinite}
+  .a-twinkle:nth-of-type(2n){animation-delay:.6s}
+  .a-star{animation:aPop 2.4s ease-in-out infinite}
+  .onb-swatches span{animation:onbFloat 2.2s ease-in-out infinite}
+  .onb-swatches span:nth-child(2){animation-delay:.2s}
+  .onb-swatches span:nth-child(3){animation-delay:.4s}
+  .onb-swatches span:nth-child(4){animation-delay:.6s}
+  .onb-swatches span:nth-child(5){animation-delay:.8s}
+  .onb-swatches{gap:8px}
+  .onb-swatches span{width:44px}
+  .onb-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:290px}
+  .onb-chips span{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700;animation:chipIn .5s ease-out both}
+  .onb-chips span:nth-child(2){animation-delay:.15s}
+  .onb-chips span:nth-child(3){animation-delay:.3s}
+  .onb-chips span:nth-child(4){animation-delay:.45s}
+  @keyframes onbFloat{50%{transform:translateY(-7px)}}
+  @keyframes aSlide{0%{transform:translate(-46px,-10px);opacity:0}15%{opacity:1}50%{transform:translate(0,-10px)}70%,88%{transform:none;opacity:1}100%{opacity:0}}
+  @keyframes aBounce{50%{transform:translateY(8px)}}
+  @keyframes aPop{50%{transform:scale(1.12)}}
+  @keyframes aTwinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+  @keyframes chipIn{from{opacity:0;transform:translateY(10px)}}
   @media (max-height:500px){.onb-page{gap:8px}.onb-art{width:auto;height:64px}.onb-page h2.brand{font-size:24px}.onb-page p{font-size:13.5px;line-height:1.4;max-width:320px}.onb-card{padding:10px 18px 12px}.onb-dots{margin:6px 0}.onb-actions .cta{padding:10px 24px}}
 </style>
 <div class="onb" id="onb" role="dialog" aria-modal="true" aria-label="Solis Stack" hidden>
@@ -365,35 +396,46 @@
         <svg class="onb-art" viewBox="0 0 160 130" aria-hidden="true">
           <path d="M40 92L80 112L120 92V104L80 124L40 104Z" fill="#c9566f"/><path d="M40 92L80 72L120 92L80 112Z" fill="#f4877a"/>
           <path d="M40 76L80 96L120 76V90L80 110L40 90Z" fill="#e06a70"/><path d="M40 76L80 56L120 76L80 96Z" fill="#ffad85"/>
-          <path d="M40 34L80 14L120 34L80 54Z" fill="#ffd3a0"/><path d="M40 34L80 54L120 34V46L80 66L40 46Z" fill="#f2a477"/>
+          <g class="a-slide"><path d="M40 34L80 14L120 34L80 54Z" fill="#ffd3a0"/><path d="M40 34L80 54L120 34V46L80 66L40 46Z" fill="#f2a477"/></g>
           <path d="M40 62L80 42L120 62L80 82Z" fill="none" stroke="#fff8f2" stroke-width="1.5" stroke-dasharray="5 4"/>
-          <path d="M140 30v28m-6-7l6 7 6-7" fill="none" stroke="#ffe0a8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="a-arrow" d="M140 30v28m-6-7l6 7 6-7" fill="none" stroke="#ffe0a8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <p data-t="onb2">Kayan blokları tam hizada bırak. Üst üste 3 tam isabet bloğunu yeniden genişletir!</p>
       </section>
       <section class="onb-page" hidden>
         <svg class="onb-art" viewBox="0 0 170 120" aria-hidden="true">
-          <path d="M8 50L48 30L88 50L48 70Z" fill="#ffe27a"/><path d="M8 50L48 70V88L8 68Z" fill="#f2b51d"/><path d="M48 70L88 50V68L48 88Z" fill="#c98f0c"/>
-          <text x="48" y="22" text-anchor="middle" font-size="17" font-weight="800" fill="#ffe27a">+3</text>
-          <path d="M130 24l32 11v26c0 22-14 34-32 43-18-9-32-21-32-43V35z" fill="rgba(255,224,168,.18)" stroke="#ffe0a8" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M116 63l10 10 19-21" fill="none" stroke="#fff8f2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <g class="a-gold"><path d="M8 50L48 30L88 50L48 70Z" fill="#ffe27a"/><path d="M8 50L48 70V88L8 68Z" fill="#f2b51d"/><path d="M48 70L88 50V68L48 88Z" fill="#c98f0c"/>
+          <text class="a-pop" x="48" y="22" text-anchor="middle" font-size="17" font-weight="800" fill="#ffe27a">+3</text></g>
+          <g class="a-twinkle"><circle cx="14" cy="32" r="3" fill="#fff6c8"/></g><g class="a-twinkle"><circle cx="90" cy="30" r="2.5" fill="#fff6c8"/></g><g class="a-twinkle"><circle cx="82" cy="88" r="3" fill="#fff6c8"/></g>
+          <g class="a-shield"><path d="M130 24l32 11v26c0 22-14 34-32 43-18-9-32-21-32-43V35z" fill="rgba(255,224,168,.18)" stroke="#ffe0a8" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M116 63l10 10 19-21" fill="none" stroke="#fff8f2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
         </svg>
         <p data-t="onb3">Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans kalkanı seni 1 kez kurtarır!</p>
       </section>
       <section class="onb-page" hidden>
+        <svg class="onb-art" viewBox="0 0 140 140" aria-hidden="true">
+          <g class="a-wheel"><path d="M70 70L70.0 12.0A58 58 0 0 1 111.0 29.0Z" fill="#ff7f8f"/><path d="M70 70L111.0 29.0A58 58 0 0 1 128.0 70.0Z" fill="#ffb36b"/><path d="M70 70L128.0 70.0A58 58 0 0 1 111.0 111.0Z" fill="#ffd86b"/><path d="M70 70L111.0 111.0A58 58 0 0 1 70.0 128.0Z" fill="#a36bd9"/><path d="M70 70L70.0 128.0A58 58 0 0 1 29.0 111.0Z" fill="#ff8fb0"/><path d="M70 70L29.0 111.0A58 58 0 0 1 12.0 70.0Z" fill="#5fb8e8"/><path d="M70 70L12.0 70.0A58 58 0 0 1 29.0 29.0Z" fill="#6fd6a8"/><path d="M70 70L29.0 29.0A58 58 0 0 1 70.0 12.0Z" fill="#d9577a"/><circle cx="70" cy="70" r="59" fill="none" stroke="#fff3d6" stroke-width="3"/></g>
+          <circle cx="70" cy="70" r="12" fill="#fff3d6"/><path d="M61 4h18l-9 17z" fill="#fff"/>
+        </svg>
+        <p data-t="onb5">Her gün çarkı çevir, görevi tamamla, ödülleri topla. 5 tam isabetle Ateş Modu’nu aç!</p>
+        <div class="onb-chips"><span>🎡 <i data-t="wheel" style="font-style:normal">Şans Çarkı</i></span><span>🎯 <i data-t="quest" style="font-style:normal">Günlük Görev</i></span><span>🔥 <i data-t="chipFire" style="font-style:normal">Ateş Modu</i></span><span>⏱️ <i data-t="timeMode" style="font-style:normal">60 Saniye Modu</i></span></div>
+      </section>
+      <section class="onb-page" hidden>
         <svg class="onb-art" viewBox="0 0 160 110" aria-hidden="true">
           <circle cx="80" cy="55" r="50" fill="rgba(255,224,168,.14)"/>
-          <path d="M80 12l13 27 30 4-22 21 6 30-27-15-27 15 6-30-22-21 30-4z" fill="#ffe0a8" stroke="#fff8f2" stroke-width="2" stroke-linejoin="round"/>
+          <path class="a-star" d="M80 12l13 27 30 4-22 21 6 30-27-15-27 15 6-30-22-21 30-4z" fill="#ffe0a8" stroke="#fff8f2" stroke-width="2" stroke-linejoin="round"/>
         </svg>
         <div class="onb-swatches" aria-hidden="true">
           <span style="background:linear-gradient(135deg,#ffd3a0,#f47c7c 55%,#6d4a8e)"></span>
           <span style="background:linear-gradient(135deg,#bfe6d8,#c9d2f5 50%,#f7c8d8)"></span>
           <span style="background:linear-gradient(135deg,#0d0b2b,#7a2cff 55%,#19f0ff)"></span>
+          <span style="background:linear-gradient(135deg,#071a2e,#146b6a 55%,#8dffb0)"></span>
+          <span style="background:linear-gradient(135deg,#bdf3ff,#2f9fd0 50%,#123a6b)"></span>
         </div>
-        <p data-t="onb4">Gün Batımı, Pastel ve Neon Gece temalarını keşfet, en yüksek skoru kır!</p>
+        <p data-t="onb4">5 temayı keşfet, kilitli olanları aç ve en yüksek skoru kır!</p>
       </section>
     </div>
-    <div class="onb-dots" id="onbDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="onb-dots" id="onbDots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="onb-actions">
       <button class="ghost" id="onbSkip" data-t="skip">Geç</button>
       <button class="cta" id="onbNext">İleri</button>
@@ -425,12 +467,13 @@ const T = {
     questDone:'GÖREV TAMAM! +1 çevirme',doneToday:'Bugünkü görev tamamlandı. Yarın yenisi gelecek.',reward:'Ödül: 1 çark çevirme',achNew:'Başarım: ',
     shareText:'Solis Stack\'te {s} puan yaptım, {f}. kata çıktım. Sen geçebilir misin? 🏗️',
     timeMode:'60 Saniye Modu',timeOver:'Süre doldu',timeMiss:'-3 SANİYE',fire:'ATEŞ MODU ×2',daily:'Giriş Serisi',day:'Gün',dailyGot:'Bugünün ödülü: ',dailyNote:'Her gün gir, ödül büyüsün. Bir gün kaçırırsan seri baştan başlar.',ok:'Harika!',spinWord:'Çevirme',
+    onb5:'Her gün çarkı çevir, görevi tamamla, ödülleri topla. 5 tam isabetle Ateş Modu’nu aç!',chipFire:'Ateş Modu',
     writeTitle:'Geliştiriciye Yaz',writeAsk:'Ne yazmak istiyorsun?',writeHint:'Öneri, hata veya görüşünü yaz...',replyHint:'Cevap istersen e-posta veya telefon (isteğe bağlı)',send:'Gönder',sending:'Gönderiliyor...',
     sent:'Mesajın geliştiriciye ulaştı. Teşekkürler! 🧡',sendFail:'Gönderilemedi. İnternetini kontrol edip tekrar dene.',notActive:'Mesaj servisi henüz etkinleştirilmedi. Lütfen daha sonra tekrar dene.',tooShort:'Lütfen bir mesaj yaz.',
     replayIntro:'Tanıtımı Tekrar İzle',skip:'Geç',next:'İleri',startGame:'Oyuna Başla',shieldLocked:'🔒 Son Şans · 10. kat',
     onb1:'Işığa doğru kendi kuleni inşa et',onb2:'Kayan blokları tam hizada bırak. Üst üste 3 tam isabet bloğunu yeniden genişletir!',
     onb3:'Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans kalkanı seni 1 kez kurtarır!',
-    onb4:'Gün Batımı, Pastel ve Neon Gece temalarını keşfet, en yüksek skoru kır!',resumeGame:'Devam Et',version:'Sürüm 1.1.0'
+    onb4:'5 temayı keşfet, kilitli olanları aç ve en yüksek skoru kır!',resumeGame:'Devam Et',version:'Sürüm 1.1.1'
   },
   en:{
     best:'Best',hint:'Tap, click or press Space to drop the block',tag:'Rise toward the light. 3 perfect drops widen your block; Gold Blocks give +3 bonus.',
@@ -446,12 +489,13 @@ const T = {
     questDone:'QUEST COMPLETE! +1 spin',doneToday:'Today\'s quest is complete. A new one arrives tomorrow.',reward:'Reward: 1 wheel spin',achNew:'Achievement: ',
     shareText:'I scored {s} and reached floor {f} in Solis Stack. Can you beat me? 🏗️',
     timeMode:'60 Second Mode',timeOver:'Time is up',timeMiss:'-3 SECONDS',fire:'FIRE MODE ×2',daily:'Login Streak',day:'Day',dailyGot:'Today\'s reward: ',dailyNote:'Come back every day for bigger rewards. Miss a day and the streak restarts.',ok:'Great!',spinWord:'Spin',
+    onb5:'Spin the wheel daily, finish the quest and collect rewards. 5 perfects start Fire Mode!',chipFire:'Fire Mode',
     writeTitle:'Contact Developer',writeAsk:'What would you like to say?',writeHint:'Your idea, bug or feedback...',replyHint:'Email or phone if you want a reply (optional)',send:'Send',sending:'Sending...',
     sent:'Your message reached the developer. Thank you! 🧡',sendFail:'Could not send. Check your connection and try again.',notActive:'The message service is not active yet. Please try again later.',tooShort:'Please write a message.',
     replayIntro:'Watch Intro Again',skip:'Skip',next:'Next',startGame:'Start Game',shieldLocked:'🔒 Last Chance · floor 10',
     onb1:'Build your own tower toward the light',onb2:'Drop the sliding blocks in perfect alignment. 3 perfect drops in a row widen your block again!',
     onb3:'The Gold Block on every 7th floor gives +3 points. After floor 10, the Last Chance shield saves you once!',
-    onb4:'Explore the Sunset, Pastel and Neon Night themes and beat the high score!',resumeGame:'Continue',version:'Version 1.1.0'
+    onb4:'Discover 5 themes, unlock them all and beat the high score!',resumeGame:'Continue',version:'Version 1.1.1'
   }
 };
 
@@ -1163,7 +1207,7 @@ async function sendMessage() {
     const res = await fetch(FEEDBACK_URL, { method:'POST', signal:ctl.signal,
       headers:{'Content-Type':'application/json', 'Accept':'application/json'},
       body:JSON.stringify({ _subject:'Solis Stack oyuncu mesajı', _captcha:'false', _template:'table',
-        Mesaj:text, Iletisim:$('reply').value.trim() || '-', Surum:'1.1.0', Dil:lang }) });
+        Mesaj:text, Iletisim:$('reply').value.trim() || '-', Surum:'1.1.1', Dil:lang }) });
     const data = await res.json();
     if (String(data.success) !== 'true') { out.textContent = /activ/i.test(data.message || '') ? t.notActive : t.sendFail; btn.disabled = false; return; }
     store.set('draft', ''); msg.value = ''; $('reply').value = ''; out.textContent = t.sent; btn.disabled = false;
@@ -1279,7 +1323,7 @@ window.addEventListener('resize', resize);
 /* ---------- Otomatik güncelleme (yalnızca telefonda) ----------
    GitHub'daki guncelleme/version.json daha yeni bir sürüm gösterirse arka planda indirir;
    oyun bir sonraki açılışta (veya arka plana alınıp dönüldüğünde) yeni sürümle gelir. */
-const WEB_VERSION = 2;
+const WEB_VERSION = 3;
 const UPDATE_URL = 'https://raw.githubusercontent.com/mustafasahbaz/solis-stack/main/guncelleme/version.json';
 async function checkUpdate() {
   const updater = window.Capacitor?.Plugins?.CapacitorUpdater;
