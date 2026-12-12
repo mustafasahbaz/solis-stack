@@ -257,6 +257,12 @@
   #menu .themes.six .theme span svg{width:36px;height:36px}
   #menu .themes.six .theme small{font-size:8px}
 </style>
+<style>
+  .stores{display:flex;gap:8px;margin:9px 0 4px}
+  .stores div{flex:1;text-align:center;padding:9px 4px;border-radius:14px;background:#14091f;border:1.5px solid rgba(255,255,255,.35);color:#fff}
+  .stores b{display:block;font-size:13px}
+  .stores small{display:block;font-size:10.5px;font-weight:700;color:#ffe9a8;letter-spacing:.08em;margin-top:2px}
+</style>
 <div class="screen" id="menu">
   <svg class="logo" viewBox="0 0 120 120" aria-hidden="true">
     <defs>
@@ -367,6 +373,13 @@
     <button class="resume-btn" id="btnDrawerNews" style="margin-bottom:9px">✨ <i data-t="news" style="font-style:normal">Yenilikler</i></button>
     <button class="resume-btn" id="btnBackup">💾 <i data-t="backup" style="font-style:normal">İlerlemeyi Yedekle</i></button>
 
+    <div class="group-title" data-t="gShare">Paylaş</div>
+    <button class="resume-btn" id="btnShareApp">📲 <i data-t="shareApp" style="font-style:normal">Uygulamayı Paylaş</i></button>
+    <div class="stores">
+      <div><b>▶ Google Play</b><small data-t="soon">Yakında</small></div>
+      <div><b>📱 App Store</b><small data-t="soon">Yakında</small></div>
+    </div>
+
     <div class="group-title" data-t="gHelp">Yardım</div>
     <div class="how-box">
       <h4 data-t="howTitle">Nasıl Oynanır?</h4>
@@ -389,7 +402,7 @@
 
     <div class="signature">
       <div id="signatureText"><strong>Mustafa Şahbaz</strong> tarafından 🧡 üretilmiştir</div>
-      <span class="ver-tag" id="verText">Sürüm 1.4.1</span>
+      <span class="ver-tag" id="verText">Sürüm 1.4.2</span>
     </div>
   </div>
 </div>
@@ -586,7 +599,7 @@
           <g class="a-gold"><rect x="106" y="80" width="44" height="38" rx="5" fill="#e0404f"/><rect x="102" y="70" width="52" height="14" rx="4" fill="#f4667a"/><path d="M123 70h10v48h-10z" fill="#ffe0a8"/><path d="M128 70c-4-14-22-14-16-4 3 4 11 4 16 4zm0 0c4-14 22-14 16-4-3 4-11 4-16 4z" fill="#ffe0a8"/></g>
           <g class="a-twinkle"><circle cx="126" cy="22" r="3" fill="#fff"/></g><g class="a-twinkle"><circle cx="146" cy="44" r="2.5" fill="#fff"/></g><g class="a-twinkle"><circle cx="12" cy="36" r="2.5" fill="#fff"/></g>
         </svg>
-        <p data-t="onb7">Kış geldi! Yılbaşı teması, menüde kar ve her gün sürpriz hediye seni bekliyor. Skorunu da poster olarak paylaş!</p>
+        <p data-t="onb7">Kış geldi! Yılbaşı teması, menüde kar ve her gün sürpriz hediye seni bekliyor. Skorunu ve oyunu arkadaşlarınla paylaş!</p>
       </section>
       <section class="onb-page" hidden>
         <svg class="onb-art" viewBox="0 0 160 110" aria-hidden="true">
@@ -645,14 +658,15 @@ const T = {
     xmas:'Yılbaşı',arena_xmas:'Yılbaşı',playSnake:'BAŞLAT',snow:'Kar Yağışı',gamesSub:'Yılan · 60 Saniye',spinReady:'çark hakkın var',rewardSubIdle:'Görev · Başarım',
     openGift:'Hediyeni aç',daysLeft:'gün kaldı',newYear:'Mutlu yıllar!',giftTitle:'Yılbaşı Hediyesi',
     backup:'İlerlemeyi Yedekle',backupHelp:'Kodu kopyalayıp sakla. Uygulamayı yeniden yüklersen kodu aşağıya yapıştırıp rekorlarını ve ödüllerini geri al.',copyCode:'Yedek Kodunu Kopyala',sendCode:'Kodu Gönder',pasteHere:'Geri yüklemek için kodu buraya yapıştır',restore:'Geri Yükle',copied:'Kopyalandı ✔',copyByHand:'Kodu seçip elle kopyala.',badCode:'Kod geçersiz.',restoreConfirm:'Şu anki kayıtların silinip koddakiler gelecek. Onaylamak için tekrar dokun.',
-    onb7:'Kış geldi! Yılbaşı teması, menüde kar ve her gün sürpriz hediye seni bekliyor. Skorunu da poster olarak paylaş!',
+    onb7:'Kış geldi! Yılbaşı teması, menüde kar ve her gün sürpriz hediye seni bekliyor. Skorunu ve oyunu arkadaşlarınla paylaş!',
     posterTitle:'Skor Posterin',posterScore:'SKORUM',posterFloors:'kat',posterDare:'Sen kaç kat çıkabilirsin?',sharePick:'Paylaş',shareWhere:'Nerede paylaşmak istersin?',needNewApp:'Resim paylaşmak için uygulamanın yeni sürümünü yüklemen gerekiyor.',shareFail:'Paylaşılamadı, tekrar dene.',
+    gShare:'Paylaş',shareApp:'Uygulamayı Paylaş',soon:'Yakında',inviteTop:'Gel, sen de oyna!',inviteBig1:'KAÇ KAT',inviteBig2:'ÇIKARSIN?',inviteSub:'Kule dizme · Yılan · Günlük ödüller',inviteText:'Solis Stack’i dene! Bakalım kaç kat çıkacaksın? Yakında Google Play ve App Store’da.',
     writeTitle:'Geliştiriciye Yaz',writeAsk:'Ne yazmak istiyorsun?',writeHint:'Öneri, hata veya görüşünü yaz...',replyHint:'Cevap istersen e-posta veya telefon (isteğe bağlı)',send:'Gönder',sending:'Gönderiliyor...',
     sent:'Mesajın geliştiriciye ulaştı. Teşekkürler! 🧡',sendFail:'Gönderilemedi. İnternetini kontrol edip tekrar dene.',notActive:'Mesaj servisi henüz etkinleştirilmedi. Lütfen daha sonra tekrar dene.',tooShort:'Lütfen bir mesaj yaz.',
     replayIntro:'Tanıtımı Tekrar İzle',skip:'Geç',next:'İleri',startGame:'Oyuna Başla',shieldLocked:'🔒 Son Şans · 10. kat',
     onb1:'Işığa doğru kendi kuleni inşa et',onb2:'Kayan blokları tam hizada bırak. Üst üste 3 tam isabet bloğunu yeniden genişletir!',
     onb3:'Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans kalkanı seni 1 kez kurtarır!',
-    onb4:'5 temayı keşfet, kilitli olanları aç ve en yüksek skoru kır!',resumeGame:'Devam Et',version:'Sürüm 1.4.1'
+    onb4:'5 temayı keşfet, kilitli olanları aç ve en yüksek skoru kır!',resumeGame:'Devam Et',version:'Sürüm 1.4.2'
   },
   en:{
     best:'Best',hint:'Tap the screen to drop the block',tag:'Rise toward the light. 3 perfect drops widen your block; Gold Blocks give +3 bonus.',
@@ -678,14 +692,15 @@ const T = {
     xmas:'Holiday',arena_xmas:'Holiday',playSnake:'START',snow:'Snowfall',gamesSub:'Snake · 60 Seconds',spinReady:'spins ready',rewardSubIdle:'Quest · Badges',
     openGift:'Open your gift',daysLeft:'days left',newYear:'Happy New Year!',giftTitle:'Holiday Gift',
     backup:'Back Up Progress',backupHelp:'Copy and keep this code. After reinstalling, paste it below to get your records and rewards back.',copyCode:'Copy Backup Code',sendCode:'Send the Code',pasteHere:'Paste a code here to restore',restore:'Restore',copied:'Copied ✔',copyByHand:'Select and copy the code.',badCode:'Invalid code.',restoreConfirm:'Your current records will be replaced. Tap again to confirm.',
-    onb7:'Winter is here! A holiday theme, snow on the menu and a surprise gift every day. Share your score as a poster!',
+    onb7:'Winter is here! A holiday theme, snow on the menu and a surprise gift every day. Share your score and the game with friends!',
     posterTitle:'Your Score Poster',posterScore:'MY SCORE',posterFloors:'floors',posterDare:'How high can you stack?',sharePick:'Share',shareWhere:'Where do you want to share?',needNewApp:'Install the new app version to share pictures.',shareFail:'Could not share, try again.',
+    gShare:'Share',shareApp:'Share the App',soon:'Coming soon',inviteTop:'Come and play!',inviteBig1:'HOW HIGH',inviteBig2:'CAN YOU GO?',inviteSub:'Block stacking · Snake · Daily rewards',inviteText:'Try Solis Stack! How high can you stack? Coming soon to Google Play and the App Store.',
     writeTitle:'Contact Developer',writeAsk:'What would you like to say?',writeHint:'Your idea, bug or feedback...',replyHint:'Email or phone if you want a reply (optional)',send:'Send',sending:'Sending...',
     sent:'Your message reached the developer. Thank you! 🧡',sendFail:'Could not send. Check your connection and try again.',notActive:'The message service is not active yet. Please try again later.',tooShort:'Please write a message.',
     replayIntro:'Watch Intro Again',skip:'Skip',next:'Next',startGame:'Start Game',shieldLocked:'🔒 Last Chance · floor 10',
     onb1:'Build your own tower toward the light',onb2:'Drop the sliding blocks in perfect alignment. 3 perfect drops in a row widen your block again!',
     onb3:'The Gold Block on every 7th floor gives +3 points. After floor 10, the Last Chance shield saves you once!',
-    onb4:'Discover 5 themes, unlock them all and beat the high score!',resumeGame:'Continue',version:'Version 1.4.1'
+    onb4:'Discover 5 themes, unlock them all and beat the high score!',resumeGame:'Continue',version:'Version 1.4.2'
   }
 };
 
@@ -1282,7 +1297,7 @@ function refreshMenu() {
   document.querySelector('.theme[data-theme="xmas"]').hidden = !WINTER;
   document.querySelector('#menu .themes').classList.toggle('six', WINTER);
   refreshGift();
-  $('newsDot').hidden = store.get('newsSeen', '') === '1.4.1';
+  $('newsDot').hidden = store.get('newsSeen', '') === '1.4.2';
   document.querySelectorAll('.theme').forEach(b => {
     const id = b.dataset.theme, open = themeOpen(id);
     b.classList.toggle('locked', !open);
@@ -1519,7 +1534,7 @@ async function sendMessage() {
     const res = await fetch(FEEDBACK_URL, { method:'POST', signal:ctl.signal,
       headers:{'Content-Type':'application/json', 'Accept':'application/json'},
       body:JSON.stringify({ _subject:'Solis Stack oyuncu mesajı', _captcha:'false', _template:'table',
-        Mesaj:text, Iletisim:$('reply').value.trim() || '-', Surum:'1.4.1', Dil:lang }) });
+        Mesaj:text, Iletisim:$('reply').value.trim() || '-', Surum:'1.4.2', Dil:lang }) });
     const data = await res.json();
     if (String(data.success) !== 'true') { out.textContent = /activ/i.test(data.message || '') ? t.notActive : t.sendFail; btn.disabled = false; return; }
     store.set('draft', ''); msg.value = ''; $('reply').value = ''; out.textContent = t.sent; btn.disabled = false;
@@ -1529,7 +1544,7 @@ async function sendMessage() {
 
 // Skor posteri: 1080x1350 resim çizilir, telefonun kendi paylaşım listesi açılır
 let posterUrl = '';
-function makePoster() {
+function makePoster(invite) {
   const t = T[lang], th = theme(), c = document.createElement('canvas');
   c.width = 1080; c.height = 1350;
   const g = c.getContext('2d'), font = (size, weight = 800) => `${weight} ${size}px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif`;
@@ -1548,27 +1563,45 @@ function makePoster() {
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
   g.shadowColor = 'rgba(20,5,35,.45)'; g.shadowBlur = 18;
   g.font = font(88, 900); g.fillText('SOLIS STACK', 540, 130);
+  if (invite) {
+    g.font = font(46, 700); g.fillText(t.inviteTop, 540, 260);
+    g.font = font(120, 900); g.fillStyle = '#ffe9a8'; g.fillText(t.inviteBig1, 540, 410); g.fillText(t.inviteBig2, 540, 540);
+    g.fillStyle = '#fff'; g.font = font(40); g.fillText(t.inviteSub, 540, 650);
+  } else {
   g.font = font(40, 700); g.fillText(t.posterScore, 540, 250);
   g.font = font(270, 900); g.fillStyle = '#ffe9a8'; g.fillText(String(score), 540, 430);
   g.fillStyle = '#fff'; g.font = font(46);
   g.fillText(`${blocks.length - 1} ${t.posterFloors}  ·  ${t.best} ${store.get('best', 0)}`, 540, 610);
+  }
   g.shadowBlur = 0;
   // oyundaki temayla küçük bir kule
-  const floors = 7, w = 190, h = 56, d = 70;
+  const floors = invite ? 6 : 7, w = 190, h = 56, d = 70;
   const face = (pts, col) => { g.fillStyle = col; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.closePath(); g.fill(); };
   for (let i = 0; i < floors; i++) {
-    const [hue, sat, light] = th.color(i), y = 1110 - i * h, x = 540 + (i === floors - 1 ? 26 : 0);
+    const [hue, sat, light] = th.color(i), y = (invite ? 1040 : 1110) - i * h, x = 540 + (i === floors - 1 ? 26 : 0);
     face([[x - w, y], [x, y + d], [x, y + d + h], [x - w, y + h]], `hsl(${hue},${sat}%,${light * .82}%)`);
     face([[x + w, y], [x, y + d], [x, y + d + h], [x + w, y + h]], `hsl(${hue},${sat}%,${light * .64}%)`);
     face([[x, y - d], [x + w, y], [x, y + d], [x - w, y]], th.snow ? '#f4f9ff' : `hsl(${hue},${sat}%,${Math.min(92, light + 12)}%)`);
   }
+  if (invite) {
+    [['▶ Google Play', 110], ['📱 App Store', 560]].forEach(([name, x]) => {
+      g.fillStyle = '#14091f'; g.beginPath(); g.roundRect ? g.roundRect(x, 1190, 410, 130, 30) : g.rect(x, 1190, 410, 130); g.fill();
+      g.fillStyle = '#fff'; g.font = font(42, 900); g.fillText(name, x + 205, 1235);
+      g.fillStyle = '#ffe9a8'; g.font = font(32, 700); g.fillText(t.soon, x + 205, 1288);
+    });
+  } else {
   g.fillStyle = 'rgba(30,8,45,.55)'; g.beginPath(); g.roundRect ? g.roundRect(120, 1230, 840, 84, 42) : g.rect(120, 1230, 840, 84); g.fill();
   g.fillStyle = '#fff'; g.font = font(40); g.fillText(t.posterDare, 540, 1273);
+  }
   return c.toDataURL('image/png');
 }
-const shareText = () => T[lang].shareText.replace('{s}', score).replace('{f}', blocks.length - 1);
+// Mağaza adresi: uygulama yayınlanınca buraya yazılacak, paylaşım mesajına eklenir
+const STORE_URL = '';
+let posterInvite = false;
+const shareText = () => (posterInvite ? T[lang].inviteText : T[lang].shareText.replace('{s}', score).replace('{f}', blocks.length - 1)) + (STORE_URL ? ' ' + STORE_URL : '');
 const hasPlugin = name => !!window.Capacitor?.isPluginAvailable?.(name);
-function shareScore() { posterUrl = makePoster(); openSheet('poster'); }
+function shareScore() { posterInvite = false; posterUrl = makePoster(false); openSheet('poster'); }
+function shareApp() { posterInvite = true; posterUrl = makePoster(true); $('drawer').hidden = true; openSheet('poster'); }
 async function sendPoster() {
   const state = $('shareState');
   try {
@@ -1586,7 +1619,7 @@ async function sendPoster() {
 }
 function renderPoster() {
   const t = T[lang];
-  $('sheetTitle').textContent = t.posterTitle;
+  $('sheetTitle').textContent = posterInvite ? t.shareApp : t.posterTitle;
   $('sheetBody').innerHTML = `<img id="posterImg" alt="" style="display:block;width:auto;max-width:100%;max-height:52vh;margin:0 auto 12px;border-radius:16px">
     <button class="primary" id="btnSendPoster">📤 ${t.sharePick}</button><div class="prize" id="shareState" aria-live="polite"></div>`;
   $('posterImg').src = posterUrl;
@@ -1615,6 +1648,7 @@ $('btnContact').onclick = () => openSheet('write');
 $('btnCloseSheet').onclick = closeSheet;
 $('sheet').onclick = e => { if (e.target === $('sheet') && sheetKind !== 'write' && sheetKind !== 'backup') closeSheet(); };
 $('btnShare').onclick = shareScore;
+$('btnShareApp').onclick = shareApp;
 
 /* ---------- Rütbe: iki oyunda da kazanılan puan birikir ---------- */
 const RANKS = [['Çırak','Apprentice'],['Kalfa','Builder'],['Usta','Master'],['Mimar','Architect'],['Gün Ustası','Sun Master'],['Efsane','Legend']];
@@ -1651,16 +1685,16 @@ $('hub').onclick = e => { if (e.target === $('hub')) closeHub(); };
 
 /* Yenilikler: her sürümde yalnızca bu listeler yenilenir */
 const NEWS = {
-  tr:{ done:[['🚀','Açılış ekranında artık oyunun adı yazıyor'],['▶️','Yılan oyununa büyük BAŞLAT düğmesi'],['🎄','Yılbaşı kule teması ve yılan arenası'],['❄️','Ana menüde kar yağışı (istersen kapat)'],['🎁','Yılbaşına kadar her gün sürpriz hediye'],['🎮','Oyunlar ve Ödüller artık renkli ve belirgin'],['💾','İlerlemeni yedekle, yeniden yükleyince geri al'],['🐢','Kule ve yılan artık daha sakin akıyor'],['🏠','Oyun sonunda büyük, renkli Ana Menü düğmesi'],['🖼️','Skorun artık poster olarak paylaşılıyor']],
+  tr:{ done:[['📲','Menüden uygulamayı arkadaşlarınla paylaş'],['🚀','Açılış ekranında artık oyunun adı yazıyor'],['▶️','Yılan oyununa büyük BAŞLAT düğmesi'],['🎄','Yılbaşı kule teması ve yılan arenası'],['❄️','Ana menüde kar yağışı (istersen kapat)'],['🎁','Yılbaşına kadar her gün sürpriz hediye'],['🎮','Oyunlar ve Ödüller artık renkli ve belirgin'],['💾','İlerlemeni yedekle, yeniden yükleyince geri al'],['🐢','Kule ve yılan artık daha sakin akıyor'],['🏠','Oyun sonunda büyük, renkli Ana Menü düğmesi'],['🖼️','Skorun artık poster olarak paylaşılıyor']],
        next:[['🧘','Zen modu: acelesiz kule dizme'],['🔔','Çarkın hazır olunca hatırlatma'],['🏅','Arkadaşlarla yarışmak için skor tablosu'],['🚀','Google Play’de yayın']] },
-  en:{ done:[['🚀','The opening screen now shows the game name'],['▶️','A big START button for Snake'],['🎄','Holiday tower theme and snake arena'],['❄️','Snowfall on the main menu (you can turn it off)'],['🎁','A surprise gift every day until New Year'],['🎮','Games and Rewards are now bright and clear'],['💾','Back up your progress and restore it after reinstalling'],['🐢','Calmer speed for the tower and snake'],['🏠','A big, colorful Main Menu button after a game'],['🖼️','Share your score as a poster']],
+  en:{ done:[['📲','Share the app with friends from the menu'],['🚀','The opening screen now shows the game name'],['▶️','A big START button for Snake'],['🎄','Holiday tower theme and snake arena'],['❄️','Snowfall on the main menu (you can turn it off)'],['🎁','A surprise gift every day until New Year'],['🎮','Games and Rewards are now bright and clear'],['💾','Back up your progress and restore it after reinstalling'],['🐢','Calmer speed for the tower and snake'],['🏠','A big, colorful Main Menu button after a game'],['🖼️','Share your score as a poster']],
        next:[['🧘','Zen mode: relaxed stacking'],['🔔','A reminder when your wheel is ready'],['🏅','A leaderboard to compete with friends'],['🚀','Release on Google Play']] }
 };
-const APP_NEWS = '1.4.1';
+const APP_NEWS = '1.4.2';
 const newsUnseen = () => store.get('newsSeen', '') !== APP_NEWS;
 function renderNews() {
   const t = T[lang];
-  $('sheetTitle').textContent = t.news + ' · 1.4.1';
+  $('sheetTitle').textContent = t.news + ' · 1.4.2';
   const list = items => '<ul>' + items.map(([icon, text]) => `<li><b>${icon}</b><span>${text}</span></li>`).join('') + '</ul>';
   $('sheetBody').innerHTML = `<div class="news"><h4>${t.newsDone}</h4>${list(NEWS[lang].done)}<h4>${t.newsNext}</h4>${list(NEWS[lang].next)}</div>`;
 }
@@ -2024,7 +2058,7 @@ window.addEventListener('resize', resize);
 /* ---------- Otomatik güncelleme (yalnızca telefonda) ----------
    GitHub'daki guncelleme/version.json daha yeni bir sürüm gösterirse arka planda indirir;
    oyun bir sonraki açılışta (veya arka plana alınıp dönüldüğünde) yeni sürümle gelir. */
-const WEB_VERSION = 9;
+const WEB_VERSION = 10;
 const UPDATE_URL = 'https://raw.githubusercontent.com/mustafasahbaz/solis-stack/main/guncelleme/version.json';
 async function checkUpdate() {
   const updater = window.Capacitor?.Plugins?.CapacitorUpdater;
