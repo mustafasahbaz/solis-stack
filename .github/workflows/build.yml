@@ -24,13 +24,13 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Paketleri yukle ve ikonlari olustur
+      - name: Ikonu gercek PNG yap ve Android ikonlarini olustur
         run: |
           npm install
           npm install -D @capacitor/assets
-          mkdir -p assets
-          find . -maxdepth 3 \( -iname "*icon*.png" -o -iname "*ADMPx9*.png" -o -iname "*.png" \) ! -path "./android/*" ! -path "./ios/*" ! -path "./node_modules/*" -exec cp {} assets/icon.png \; -quit
-          npx capacitor-assets generate --android
+          pip install pillow
+          python3 -c "from PIL import Image; img = Image.open('icon.png.jpg').convert('RGBA').resize((1024, 1024)); img.save('assets/icon.png'); img.save('assets/icon-only.png'); img.save('assets/icon-foreground.png')"
+          npx capacitor-assets generate --android --iconBackgroundColor '#121826' --iconBackgroundColorDark '#121826'
           npx cap sync android
 
       - name: APK olustur
