@@ -10,5 +10,8 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        // Açılışta sayfa yüklenirken siyah yerine tema rengi görünsün
+        getWindow().getDecorView().setBackgroundColor(0xFF3B2458);
+        getBridge().getWebView().setBackgroundColor(0xFF3B2458);
     }
 }
