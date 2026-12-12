@@ -1,0 +1,36 @@
+name: Play yayin paketi
+
+on:
+  push:
+    branches: [ "yayin-derle" ]
+
+permissions:
+  contents: write
+
+jobs:
+  aab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+      - run: |
+          npm ci
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew bundleRelease
+      # Imzasiz paket gecici bir dala konur; imzalama depo disinda yapilir
+      - run: |
+          cp android/app/build/outputs/bundle/release/app-release.aab /tmp/solis.aab
+          git checkout -f --orphan yayin-paketi
+          git rm -rfq .
+          cp /tmp/solis.aab .
+          git add -f solis.aab
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "imzasiz yayin paketi"
+          git push -f origin yayin-paketi
