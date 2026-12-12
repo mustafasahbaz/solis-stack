@@ -24,32 +24,18 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Ferah Ikon ve Acilis Ekrani (Splash) Olustur
+      - name: Paketleri yukle, ikon, koyu acilis ekrani ve surum ayarla
         run: |
           npm install
           npm install -D @capacitor/assets @capacitor/splash-screen
           pip install pillow
-          python3 -c "
-          from PIL import Image
-          bg_color = (18, 24, 38, 255)
-          src = Image.open('icon.png.jpg').convert('RGBA')
-          
-          # 1. Ferah Ikon (Safe Zone uyumlu %68 olcek)
-          icon_canvas = Image.new('RGBA', (1024, 1024), bg_color)
-          icon_resized = src.resize((690, 690), Image.LANCZOS)
-          icon_canvas.paste(icon_resized, (167, 167), icon_resized)
-          icon_canvas.save('assets/icon.png')
-          icon_canvas.save('assets/icon-only.png')
-          icon_canvas.save('assets/icon-foreground.png')
-          
-          # 2. Acilis Ekrani (Splash Screen 2732x2732)
-          splash_canvas = Image.new('RGBA', (2732, 2732), bg_color)
-          splash_logo = src.resize((720, 720), Image.LANCZOS)
-          splash_canvas.paste(splash_logo, ((2732-720)//2, (2732-720)//2), splash_logo)
-          splash_canvas.save('assets/splash.png')
-          splash_canvas.save('assets/splash-dark.png')
-          "
+          mkdir -p assets
+          python3 -c "from PIL import Image; bg=(18,24,38,255); src=Image.open('icon.png.jpg').convert('RGBA'); ic=Image.new('RGBA',(1024,1024),bg); ir=src.resize((620,620),Image.LANCZOS); ic.paste(ir,(202,202),ir); ic.save('assets/icon.png'); ic.save('assets/icon-only.png'); ic.save('assets/icon-foreground.png'); sc=Image.new('RGBA',(2732,2732),bg); sr=src.resize((680,680),Image.LANCZOS); sc.paste(sr,((2732-680)//2,(2732-680)//2),sr); sc.save('assets/splash.png'); sc.save('assets/splash-dark.png')"
           npx capacitor-assets generate --android --iconBackgroundColor '#121826' --iconBackgroundColorDark '#121826' --splashBackgroundColor '#121826' --splashBackgroundColorDark '#121826'
+          python3 -c "import glob, re; [open(p,'w').write(re.sub(r'#([fF]{6}|[fF]{8})', '#121826', open(p).read())) for p in glob.glob('android/app/src/main/res/**/*.xml', recursive=True)]"
+          python3 -c "import os; p='android/app/src/main/res/values-v31/styles.xml'; os.makedirs(os.path.dirname(p), exist_ok=True); open(p,'w').write('<?xml version="1.0" encoding="utf-8"?><resources><style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen"><item name="windowSplashScreenBackground">#121826</item><item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher_foreground</item><item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item></style></resources>')"
+          python3 -c "import re; p='android/app/build.gradle'; s=open(p).read(); s=re.sub(r'versionCode\s+\d+', 'versionCode 1', s); s=re.sub(r'versionName\s+["\'].*?["\']', 'versionName "1.0.0"', s); open(p,'w').write(s)"
+          python3 -c "import json; p='capacitor.config.json'; d=json.load(open(p)); d['backgroundColor']='#121826'; d.setdefault('plugins',{})['SplashScreen']={'launchShowDuration':1500,'backgroundColor':'#121826','androidScaleType':'CENTER_CROP','showSpinner':False}; json.dump(d,open(p,'w'),indent=2)"
           npx cap sync android
 
       - name: APK olustur
