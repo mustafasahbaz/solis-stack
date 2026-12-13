@@ -8,10 +8,10 @@ def androidxJunitVersion = rootProject.ext.androidxJunitVersion
 def androidxEspressoCoreVersion = rootProject.ext.androidxEspressoCoreVersion
 
 android {
-    namespace = "com.aslan.solisstack"
+    namespace = "com.yigastech.solisstack"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.aslan.solisstack"
+        applicationId "com.yigastech.solisstack"
         minSdkVersion rootProject.ext.minSdkVersion
         versionCode 12
         versionName "1.5.2"
