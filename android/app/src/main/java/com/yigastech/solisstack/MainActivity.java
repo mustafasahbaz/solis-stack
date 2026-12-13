@@ -1,4 +1,4 @@
-package com.aslan.solisstack;
+package com.yigastech.solisstack;
 
 import android.graphics.Color;
 import android.os.Bundle;
