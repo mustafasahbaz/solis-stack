@@ -5,7 +5,7 @@
   "backgroundColor": "#3b2458",
   "plugins": {
     "SplashScreen": {
-      "launchShowDuration": 1000,
+      "launchShowDuration": 0,
       "launchAutoHide": false,
       "backgroundColor": "#3b2458",
       "androidScaleType": "CENTER_CROP",
