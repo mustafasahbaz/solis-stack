@@ -462,7 +462,7 @@
 
     <div class="signature">
       <div id="signatureText"><strong>YigAs Teknoloji</strong> tarafından 🧡 ile üretildi</div>
-      <span class="ver-tag" id="verText">Sürüm 1.5.2</span>
+      <span class="ver-tag" id="verText">Sürüm 1.5.3</span>
     </div>
   </div>
 </div>
@@ -744,7 +744,7 @@ const T = {
     replayIntro:'Tanıtımı Tekrar İzle',skip:'Geç',next:'İleri',startGame:'Oyuna Başla',shieldLocked:'🔒 Son Şans · 10. kat',
     onb1:'Işığa doğru kendi kuleni inşa et',onb2:'Blokları tam hizada bırak; üst üste 3 tam isabet bloğunu genişletir. Hızı menüdeki Ayarlar’dan seç!',
     onb3:'Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans kalkanı seni 1 kez kurtarır!',
-    onb4:'Temaları keşfet, kilitli olanları aç ve en yüksek skoru kır!',resumeGame:'Devam Et',version:'Sürüm 1.5.2'
+    onb4:'Temaları keşfet, kilitli olanları aç ve en yüksek skoru kır!',resumeGame:'Devam Et',version:'Sürüm 1.5.3'
   },
   en:{
     best:'Best',hint:'Tap the screen to drop the block',tag:'Rise toward the light. 3 perfect drops widen your block; Gold Blocks give +3 bonus.',
@@ -782,7 +782,7 @@ const T = {
     replayIntro:'Watch Intro Again',skip:'Skip',next:'Next',startGame:'Start Game',shieldLocked:'🔒 Last Chance · floor 10',
     onb1:'Build your own tower toward the light',onb2:'Drop blocks in line; 3 perfect drops widen your block. Pick your speed in the menu under Settings!',
     onb3:'The Gold Block on every 7th floor gives +3 points. After floor 10, the Last Chance shield saves you once!',
-    onb4:'Discover the themes, unlock them all and beat the high score!',resumeGame:'Continue',version:'Version 1.5.2'
+    onb4:'Discover the themes, unlock them all and beat the high score!',resumeGame:'Continue',version:'Version 1.5.3'
   }
 };
 
@@ -1454,7 +1454,7 @@ function refreshMenu() {
   document.querySelector('.theme[data-theme="xmas"]').hidden = !WINTER;
   document.querySelector('#menu .themes').classList.toggle('six', WINTER);
   refreshGift();
-  $('newsDot').hidden = store.get('newsSeen', '') === '1.5.2';
+  $('newsDot').hidden = store.get('newsSeen', '') === '1.5.3';
   document.querySelectorAll('.theme').forEach(b => {
     const id = b.dataset.theme, open = themeOpen(id);
     b.classList.toggle('locked', !open);
@@ -1722,7 +1722,7 @@ async function sendMessage() {
     const res = await fetch(FEEDBACK_URL, { method:'POST', signal:ctl.signal,
       headers:{'Content-Type':'application/json', 'Accept':'application/json'},
       body:JSON.stringify({ _subject:'Solis Stack oyuncu mesajı', _captcha:'false', _template:'table',
-        Mesaj:text, Iletisim:$('reply').value.trim() || '-', Surum:'1.5.2', Dil:lang }) });
+        Mesaj:text, Iletisim:$('reply').value.trim() || '-', Surum:'1.5.3', Dil:lang }) });
     const data = await res.json();
     if (String(data.success) !== 'true') { out.textContent = /activ/i.test(data.message || '') ? t.notActive : t.sendFail; btn.disabled = false; return; }
     store.set('draft', ''); msg.value = ''; $('reply').value = ''; out.textContent = t.sent; btn.disabled = false;
@@ -1872,16 +1872,16 @@ $('hub').onclick = e => { if (e.target === $('hub')) closeHub(); };
 
 /* Yenilikler: her sürümde yalnızca bu listeler yenilenir */
 const NEWS = {
-  tr:{ done:[['🚀','Açılışta tek logo, sonra doğrudan oyun'],['🏗️','Kule hızı ayarı: Rahat, Normal, Hızlı'],['🐍','Yılan artık akıcı kayıyor; 4 farklı desen ve sade menü'],['⚙️','Ayarlar artık tek dokunuşla açılıp kapanıyor'],['🎄','Hediye düğmesi ve yılbaşı ayrıntıları düzeltildi'],['🏷️','Menüde yeni YigAs Teknoloji imzası']],
+  tr:{ done:[['🛠️','Bazı telefonlarda açılışta kapanma sorunu giderildi']],
        next:[['🧩','Yeni zeka oyunları'],['🧘','Zen modu: acelesiz kule dizme'],['🔔','Çarkın hazır olunca hatırlatma'],['🏅','Arkadaşlarla yarışmak için skor tablosu'],['🏬','Google Play’de yayın']] },
-  en:{ done:[['🚀','One logo at launch, then straight to the game'],['🏗️','Tower speed setting: Calm, Normal, Fast'],['🐍','Smoother snake, 4 patterns and a simpler menu'],['⚙️','Settings now open and close with one tap'],['🎄','Holiday gift button and seasonal details fixed'],['🏷️','New YigAs Teknoloji signature in the menu']],
+  en:{ done:[['🛠️','Fixed the app closing right after launch on some phones']],
        next:[['🧩','New puzzle games'],['🧘','Zen mode: relaxed stacking'],['🔔','A reminder when your wheel is ready'],['🏅','A leaderboard to compete with friends'],['🏬','Release on Google Play']] }
 };
-const APP_NEWS = '1.5.2';
+const APP_NEWS = '1.5.3';
 const newsUnseen = () => store.get('newsSeen', '') !== APP_NEWS;
 function renderNews() {
   const t = T[lang];
-  $('sheetTitle').textContent = t.news + ' · 1.5.2';
+  $('sheetTitle').textContent = t.news + ' · 1.5.3';
   const list = items => '<ul>' + items.map(([icon, text]) => `<li><b>${icon}</b><span>${text}</span></li>`).join('') + '</ul>';
   $('sheetBody').innerHTML = `<div class="news"><h4>${t.newsDone}</h4>${list(NEWS[lang].done)}<h4>${t.newsNext}</h4>${list(NEWS[lang].next)}</div>`;
 }
@@ -2302,7 +2302,7 @@ window.addEventListener('resize', resize);
 /* ---------- Otomatik güncelleme (yalnızca telefonda) ----------
    GitHub'daki guncelleme/version.json daha yeni bir sürüm gösterirse arka planda indirir;
    oyun bir sonraki açılışta (veya arka plana alınıp dönüldüğünde) yeni sürümle gelir. */
-const WEB_VERSION = 13;
+const WEB_VERSION = 14;
 const UPDATE_URL = 'https://raw.githubusercontent.com/mustafasahbaz/solis-stack/main/guncelleme/version.json';
 async function checkUpdate() {
   const updater = window.Capacitor?.Plugins?.CapacitorUpdater;
