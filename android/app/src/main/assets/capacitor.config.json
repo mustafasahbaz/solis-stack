@@ -11,6 +11,10 @@
 			"androidScaleType": "CENTER_CROP",
 			"showSpinner": false
 		},
+		"LocalNotifications": {
+			"smallIcon": "ic_stat_solis",
+			"iconColor": "#FF9A8A"
+		},
 		"CapacitorUpdater": {
 			"autoUpdate": "off",
 			"statsUrl": "",
