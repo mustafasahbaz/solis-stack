@@ -27,6 +27,8 @@ public class MainActivity extends BridgeActivity {
         // Açılışta sayfa yüklenirken siyah yerine tema rengi görünsün
         getWindow().getDecorView().setBackgroundColor(0xFF3B2458);
         getBridge().getWebView().setBackgroundColor(0xFF3B2458);
+        // Telefonun "buyuk yazi" ayari oyun ekranlarini tasirmasin
+        getBridge().getWebView().getSettings().setTextZoom(100);
         showCover();
     }
 

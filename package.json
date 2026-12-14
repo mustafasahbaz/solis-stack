@@ -1,6 +1,6 @@
 {
   "name": "solis-stack-renkli-blok-kulesi",
-  "version": "1.5.3",
+  "version": "1.6.0",
   "description": "",
   "main": "index.js",
   "scripts": {
@@ -17,8 +17,10 @@
     "@capacitor/core": "^9.2.0",
     "@capacitor/filesystem": "^9.0.0",
     "@capacitor/ios": "^9.2.0",
+    "@capacitor/local-notifications": "^9.0.0",
     "@capacitor/share": "^9.0.2",
     "@capacitor/splash-screen": "^9.0.2",
+    "@capawesome/capacitor-app-review": "^9.0.0",
     "@capgo/capacitor-updater": "^9.1.1"
   }
 }
