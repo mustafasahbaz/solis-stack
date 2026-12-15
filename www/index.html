@@ -17,7 +17,7 @@
   button,a.btn-link{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-decoration:none}
   button:focus-visible,a.btn-link:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
   [hidden]{display:none!important}
-  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
@@ -176,7 +176,7 @@
   .ach.off{opacity:.5}
   .ach.off span{filter:grayscale(1)}
   .wheel-wrap{position:relative;width:min(260px,100%);margin:0 auto 12px}
-  .wheel-wrap svg{display:block;width:100%;height:auto;transition:transform 4s cubic-bezier(.15,.85,.2,1)}
+  .wheel-wrap svg{display:block;width:100%;height:auto}
   .pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid #fff;z-index:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
   .modal .primary{display:block;width:100%;background:var(--ink);color:var(--accent-ink);font-size:14px;font-weight:800;padding:13px;border-radius:16px;text-align:center}
   .modal .primary:disabled{opacity:.45}
@@ -486,7 +486,7 @@
     
     <div class="signature">
       <div id="signatureText"><strong>YigAs Teknoloji</strong> tarafından 🧡 ile üretildi</div>
-      <span class="ver-tag" id="verText">Sürüm 1.6.1</span>
+      <span class="ver-tag" id="verText">Sürüm 1.6.2</span>
     </div>
   </div>
 </div>
@@ -778,7 +778,7 @@ const T = {
     perfect:'Tam isabet',goldBonus:'ALTIN TAM İSABET +3!',wider:'Blok genişledi!',saved:'SON ŞANS KURTARDI!',levelUp:'SEVİYE ATLADIN! Lv.',
     shieldReady:'🛡️ Son Şans',shieldUsed:'🛡️ Kullanıldı',record:'Yeni rekor!',bestIs:'En yüksek skor: ',sound:'Ses',
     drawerTitle:'Menü',maxLevel:'En Yüksek Lv',gamesPlayed:'Oyun',soundLabel:'Ses Efektleri',vibLabel:'Titreşim',on:'Açık',off:'Kapalı',
-    howTitle:'Nasıl Oynanır?',howText:'Blokları tam hizada üst üste diz. 3 tam isabet bloğu genişletir, 5 tam isabet Ateş Modu’nu açar (puanlar ×2); her 7. katta gelen Altın Blok tam isabette +3 puan verir. Kule yükseldikçe hızlanır. 10. kattan sonra 1 kez Son Şans kalkanı devreye girer; yandığında canın varsa oyun başına 1 kez devam edebilirsin.\n\nYılan: 3 yem NOS’u doldurur; NOS açıkken hızlanırsın ve puan 2 kat olur.',
+    howTitle:'Nasıl Oynanır?',howText:'Blokları tam hizada üst üste diz. 3 tam isabet bloğu genişletir, 5 tam isabet Ateş Modu’nu açar (puanlar ×2); her 7. katta gelen Altın Blok tam isabette +3 puan verir. Kule yükseldikçe ve seviye atladıkça hızlanır. 10 tam isabette alev maviye döner. 10. kattan sonra 1 kez Son Şans kalkanı devreye girer; yandığında canın varsa oyun başına 1 kez devam edebilirsin.\n\nYılan: 3 yem NOS’u doldurur; NOS açıkken hızlanırsın ve puan 2 kat olur.',
     contactDev:'Görüş / Öneri Yaz',bestFloor:'En Yüksek Kat',wheel:'Şans Çarkı',quest:'Günlük Görev',achs:'Başarımlar',share:'Skorumu Paylaş',aurora:'Kutup Işığı',ocean:'Derin Okyanus',
     needAurora:'20. kata ulaş',needOcean:'tam isabet',unlocked:'Yeni tema açıldı: ',gStats:'İstatistik',gSettings:'Ayarlar',gHelp:'Yardım',
     lives:'Can',wide:'Geniş Başlangıç',rain:'Altın Yağmuru',lifeSaved:'CAN KULLANILDI!',boostWide:'Geniş Başlangıç aktif!',boostRain:'Altın Yağmuru aktif!',
@@ -806,9 +806,9 @@ const T = {
     writeTitle:'Geliştiriciye Yaz',writeAsk:'Ne yazmak istiyorsun?',writeHint:'Öneri, hata veya görüşünü yaz...',replyHint:'Cevap istersen e-posta veya telefon (isteğe bağlı)',send:'Gönder',sending:'Gönderiliyor...',
     sent:'Mesajın geliştiriciye ulaştı. Teşekkürler! 🧡',sendFail:'Gönderilemedi. İnternetini kontrol edip tekrar dene.',notActive:'Mesaj servisi henüz etkinleştirilmedi. Lütfen daha sonra tekrar dene.',tooShort:'Lütfen bir mesaj yaz.',
     replayIntro:'Tanıtımı Tekrar İzle',skip:'Geç',next:'İleri',startGame:'Oyuna Başla',shieldLocked:'🔒 Son Şans · 10. kat',
-    onb1:'Işığa doğru kendi kuleni inşa et',onb2:'Blokları tam hizada bırak; üst üste 3 tam isabet bloğunu genişletir. Kule yükseldikçe hızlanır; ⏸ ile istediğin an duraklat.',
+    onb1:'Işığa doğru kendi kuleni inşa et',onb2:'Blokları tam hizada bırak; üst üste 3 tam isabet bloğunu genişletir. Kule yükseldikçe ve seviye atladıkça hızlanır. 5 tam isabette alevler çıkar, 10’da maviye döner! ⏸ ile istediğin an duraklat.',
     onb3:'Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans seni 1 kez kurtarır; yandığında canınla devam edebilirsin!',
-    onb4:'Temaları ve blok görünümlerini aç. Her gün Günün Kulesi’nde yeni bir görev seni bekliyor!',resumeGame:'Devam Et',version:'Sürüm 1.6.1',updTitle:'Yeni sürüm var! 🎉',updText:'Solis Stack’in yeni bir sürümü Google Play’de hazır. Güncelleyince en yeni özellikleri ve düzeltmeleri alırsın.',updBtn:'Google Play’de Güncelle',updLater:'Sonra'
+    onb4:'Temaları ve blok görünümlerini aç. Her gün Günün Kulesi’nde yeni bir görev seni bekliyor!',resumeGame:'Devam Et',version:'Sürüm 1.6.2',speedUp:'Hızlanıyor!',blueFire:'MAVİ ALEV ×2!',updTitle:'Yeni sürüm var! 🎉',updText:'Solis Stack’in yeni bir sürümü Google Play’de hazır. Güncelleyince en yeni özellikleri ve düzeltmeleri alırsın.',updBtn:'Google Play’de Güncelle',updLater:'Sonra'
   },
   en:{
     dailyTower:"Tower of the Day",
@@ -854,7 +854,7 @@ const T = {
     perfect:'Perfect',goldBonus:'GOLD PERFECT +3!',wider:'Block widened!',saved:'LAST CHANCE SAVED!',levelUp:'LEVEL UP! Lv.',
     shieldReady:'🛡️ Last Chance',shieldUsed:'🛡️ Used',record:'New record!',bestIs:'High score: ',sound:'Sound',
     drawerTitle:'Menu',maxLevel:'Max Level',gamesPlayed:'Games',soundLabel:'Sound Effects',vibLabel:'Vibration',on:'On',off:'Off',
-    howTitle:'How to Play?',howText:'Stack sliding blocks squarely. 3 perfect drops widen your block, 5 start Fire Mode (points ×2); every 7th Gold Block gives +3 on a perfect drop. The tower speeds up as it rises. After floor 10 a one-time Last Chance shield protects you; when you fall you can use a life to continue once per game.\n\nSnake: 3 foods fill NOS; while it is on you move faster and score double.',
+    howTitle:'How to Play?',howText:'Stack sliding blocks squarely. 3 perfect drops widen your block, 5 start Fire Mode (points ×2); every 7th Gold Block gives +3 on a perfect drop. The tower speeds up as it rises and as you level up. At 10 perfect drops the flame turns blue. After floor 10 a one-time Last Chance shield protects you; when you fall you can use a life to continue once per game.\n\nSnake: 3 foods fill NOS; while it is on you move faster and score double.',
     contactDev:'Send Feedback',bestFloor:'Best Floor',wheel:'Lucky Wheel',quest:'Daily Quest',achs:'Achievements',share:'Share My Score',aurora:'Aurora',ocean:'Deep Ocean',
     needAurora:'Reach floor 20',needOcean:'perfects',unlocked:'New theme unlocked: ',gStats:'Stats',gSettings:'Settings',gHelp:'Help',
     lives:'Lives',wide:'Wide Start',rain:'Gold Rain',lifeSaved:'LIFE USED!',boostWide:'Wide Start active!',boostRain:'Gold Rain active!',
@@ -882,9 +882,9 @@ const T = {
     writeTitle:'Contact Developer',writeAsk:'What would you like to say?',writeHint:'Your idea, bug or feedback...',replyHint:'Email or phone if you want a reply (optional)',send:'Send',sending:'Sending...',
     sent:'Your message reached the developer. Thank you! 🧡',sendFail:'Could not send. Check your connection and try again.',notActive:'The message service is not active yet. Please try again later.',tooShort:'Please write a message.',
     replayIntro:'Watch Intro Again',skip:'Skip',next:'Next',startGame:'Start Game',shieldLocked:'🔒 Last Chance · floor 10',
-    onb1:'Build your own tower toward the light',onb2:'Drop blocks in line; 3 perfect drops widen your block. The tower speeds up as it rises; pause any time with ⏸.',
+    onb1:'Build your own tower toward the light',onb2:'Drop blocks in line; 3 perfect drops widen your block. The tower speeds up as it rises and as you level up. 5 perfect drops light flames, 10 turn them blue! Pause any time with ⏸.',
     onb3:'The Gold Block on every 7th floor gives +3. After floor 10 Last Chance saves you once, and you can use a life to continue when you fall!',
-    onb4:'Unlock themes and block looks. Tower of the Day brings a new challenge every day!',resumeGame:'Continue',version:'Version 1.6.1',updTitle:'A new version is out! 🎉',updText:'A new version of Solis Stack is ready on Google Play. Update to get the latest features and fixes.',updBtn:'Update on Google Play',updLater:'Later'
+    onb4:'Unlock themes and block looks. Tower of the Day brings a new challenge every day!',resumeGame:'Continue',version:'Version 1.6.2',speedUp:'Faster!',blueFire:'BLUE FLAME ×2!',updTitle:'A new version is out! 🎉',updText:'A new version of Solis Stack is ready on Google Play. Update to get the latest features and fixes.',updBtn:'Update on Google Play',updLater:'Later'
   }
 };
 
@@ -989,6 +989,7 @@ const sfx = {
   grow() { [523.25, 659.25, 783.99, 1046.5, 1318.51].forEach((f, i) => tone(f, {type:'triangle', dur:.4, vol:.2, delay:.08 + i * .07})); },
   shield() { [440, 554.37, 659.25, 880].forEach((f, i) => tone(f, {type:'triangle', dur:.35, vol:.28, delay:i * .06})); },
   over() { [392, 311.13, 261.63, 196].forEach((f, i) => tone(f, {type:'triangle', dur:.5, vol:.25, delay:i * .14, slide:f * .92})); },
+  blue() { [392, 523.25, 659.25, 783.99, 1046.5, 1567.98].forEach((f, i) => tone(f, {type:'sawtooth', dur:.3, vol:.1, delay:i * .05, slide:f * 1.04})); tone(98, {type:'triangle', dur:.6, vol:.35, slide:60}); },
   start() { tone(523.25, {dur:.18, vol:.18}); tone(783.99, {dur:.3, vol:.18, delay:.09}); }
 };
 
@@ -996,9 +997,10 @@ const sfx = {
 let state = 'menu';            // menu | play | over
 let paused = false;
 let blocks = [], moving = null, debris = [], parts = [], rings = [];
-let streak = 0, score = 0, level = 1, shieldUsed = false, camY = 0, clock = 0, overAt = 0;
+let streak = 0, score = 0, level = 1, shieldUsed = false, camY = 0, camX = 0, camZ = 0, clock = 0, overAt = 0;
 let lifeUsed = false, goldEvery = 7, mode = 'normal', timeLeft = 0;
-const FIRE_AT = 5;
+const FIRE_AT = 5, BLUE_AT = 10;
+const LOWEND = (navigator.hardwareConcurrency || 4) <= 4;
 const onFire = () => state === 'play' && streak >= FIRE_AT;
 // Her modun rekoru ayrı tutulur
 function saveRecord() {
@@ -1015,8 +1017,9 @@ function baseTower(demo) {
   }
   blocks.forEach((b, i) => b.i = i);
   debris = []; parts = []; rings = []; moving = null;
-  camY = (blocks.length - 1) * BH;
+  camY = (blocks.length - 1) * BH; camToTop();
 }
+function camToTop() { const t = blocks[blocks.length - 1]; camX = t.x; camZ = t.z; }
 function spawn() {
   const top = blocks[blocks.length - 1], i = blocks.length;
   const axis = i % 2 ? 'x' : 'z';
@@ -1074,10 +1077,11 @@ function drop() {
       placed.w = Math.min(MAXSIZE, placed.w + GROW);
       placed.d = Math.min(MAXSIZE, placed.d + GROW);
       msg = m.gold ? T[lang].goldBonus : T[lang].wider; sfx.grow(); burst(placed, 36);
-    } else burst(placed, m.gold ? 28 : 12);
+    } else burst(placed, (m.gold ? 28 : 12) + Math.min(streak, 12) * 2);
     blocks.push(placed);
     rings.push({x:placed.x, z:placed.z, w:placed.w, d:placed.d, y:(m.i + 1) * BH, t:0});
     if (streak === FIRE_AT) { msg = T[lang].fire; sfx.grow(); burst(placed, 40); }
+    if (streak === BLUE_AT) { msg = T[lang].blueFire; sfx.blue(); burst(placed, 60); }
     toast(msg); vibrate(m.gold ? 25 : 14);
     track('perfect', m.gold);
   } else {
@@ -1131,16 +1135,17 @@ function checkLevel() {
   if (newLvl > level) {
     level = newLvl;
     if (level > maxLevel) { maxLevel = level; store.set('maxLevel', maxLevel); }
-    toast(T[lang].levelUp + level);
+    toast(T[lang].levelUp + level + (level > 1 ? ' · ' + T[lang].speedUp : ''));
   }
 }
 
 /* Kule hızı kat yükseldikçe artar; her 10 katın başında kısa bir nefes verir, sonunda tavana oturur */
 function towerSpeed() {
   const floor = blocks.length - 1, step = floor % 10;
-  let v = 110 + floor * 2.4;
+  const lv = Math.floor(floor / 10);                 // her 10 katta bir seviye
+  let v = (110 + floor * 2.4) * (1 + .05 * lv);      // seviye başına yaklaşık %5 daha hızlı
   if (floor >= 10 && step < 3) v -= [22, 14, 7][step];
-  return Math.min(v, 270) * (mode === 'daily' && dailyRule().fast ? 1.35 : 1);
+  return Math.min(v, Math.min(270 + 10 * lv, 330)) * (mode === 'daily' && dailyRule().fast ? 1.35 : 1);
 }
 
 /* Günün Kulesi: her gün farklı bir kural ve hedef; hedefe ulaşana günde 1 çark hakkı */
@@ -1186,7 +1191,7 @@ function resumeSaved() {
   initAudio(); mode = 'normal';
   blocks = g.blocks.map(b => ({...b})); debris = []; parts = []; rings = [];
   ({score, streak, level, shieldUsed, lifeUsed, goldEvery, startBest, xpGiven} = g);
-  camY = (blocks.length - 1) * BH; newRecord = false; gamePerfects = 0;
+  camY = (blocks.length - 1) * BH; camToTop(); newRecord = false; gamePerfects = 0;
   state = 'play'; spawn(); showPlayUi(); updateHud(); startCountdown();
 }
 function showPlayUi() {
@@ -1267,7 +1272,7 @@ function updateHud() {
   $('recordLine').textContent = recordText();
   $('shieldBadge').hidden = mode !== 'normal';
   $('fireBadge').hidden = !onFire();
-  $('fireBadge').textContent = '🔥 ×2';
+  $('fireBadge').textContent = streak >= BLUE_AT ? '💙🔥 ×2' : '🔥 ×2';
   $('lvlBadge').textContent = 'Lv. ' + level;
   const sb = $('shieldBadge');
   const open = shieldUnlocked();
@@ -1311,6 +1316,9 @@ function update(dt) {
   for (const r of rings) r.t += dt * 1.6;
   rings = rings.filter(r => r.t < 1);
   camY += ((blocks.length - 1) * BH - camY) * Math.min(1, dt * 6);
+  // Kamera kulenin tepesini yatayda da takip eder; kule yana kaymaz
+  const top = blocks[blocks.length - 1], kc = Math.min(1, dt * 5);
+  camX += (top.x - camX) * kc; camZ += (top.z - camZ) * kc;
 }
 
 /* ---------- Çizim ---------- */
@@ -1324,7 +1332,8 @@ function resize() {
   S = Math.min(W / 420, H / 620, 1.7);
 }
 function iso(x, y, z) {
-  return [W / 2 + (x - z) * COS * S, H * (state === 'menu' ? .82 : .57) + ((x + z) * SIN - (y - camY)) * S];
+  const dx = x - camX, dz = z - camZ;
+  return [W / 2 + (dx - dz) * COS * S, H * (state === 'menu' ? .82 : .57) + ((dx + dz) * SIN - (y - camY)) * S];
 }
 function poly(pts, fill) {
   ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
@@ -1481,7 +1490,7 @@ function render() {
   for (let k = 1; k < blocks.length; k++) drawBlock(blocks[k], k * BH);
   debris.filter(p => p.side > 0).forEach(drawDebris);
   if (moving && state === 'play') drawBlock(moving, moving.i * BH);
-  if (onFire()) drawFire(blocks[blocks.length - 1]);
+  if (onFire()) { drawFireEdges(); drawFire(blocks[blocks.length - 1]); }
 
   for (const r of rings) {
     const grow = r.t * 34, w = r.w / 2 + grow, d = r.d / 2 + grow;
@@ -1499,16 +1508,38 @@ function render() {
 }
 
 function drawFire(b) {
-  const y = (b.i + 1) * BH;
-  ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  for (let k = 0; k < 28; k++) {
-    const u = k / 28 * 4, side = Math.floor(u), f = u - side - .5;
+  const y = (b.i + 1) * BH, heat = Math.min(1, (streak - FIRE_AT) / 10), blue = streak >= BLUE_AT;
+  const n = Math.round((28 + heat * 36) * (LOWEND ? .6 : 1)), rise = 38 + heat * 42;
+  ctx.save();
+  // Kulenin tepesinde sıcak bir parlama
+  const [cx, cy] = iso(b.x, y + 8, b.z), gr = (70 + heat * 50) * S;
+  const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, gr);
+  g.addColorStop(0, blue ? 'rgba(70,140,255,.38)' : 'rgba(255,140,40,.36)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(cx - gr, cy - gr, gr * 2, gr * 2);
+  // Alev dilleri: dış renk koyu, çekirdek parlak (açık gökyüzünde de görünsün)
+  for (let k = 0; k < n; k++) {
+    const u = k / n * 4, side = Math.floor(u), f = u - side - .5;
     const x = b.x + (side < 2 ? f * b.w : (side === 2 ? -.5 : .5) * b.w);
     const z = b.z + (side < 2 ? (side === 0 ? -.5 : .5) * b.d : f * b.d);
-    const life = (clock * 1.8 + k * .37) % 1;
-    const [px, py] = iso(x, y + life * 34, z);
-    ctx.fillStyle = `rgba(255,${Math.round(210 - life * 150)},60,${(1 - life) * .75})`;
-    ctx.beginPath(); ctx.arc(px, py, (7 - life * 5) * S, 0, Math.PI * 2); ctx.fill();
+    const life = (clock * 1.8 + k * .37) % 1, a = Math.min(1, (1 - life) * 1.4);
+    const [px, py] = iso(x + Math.sin(clock * 5 + k) * 2.5, y + life * rise, z);
+    const r = (9.5 + heat * 3 - life * 6.5) * S;
+    ctx.fillStyle = blue ? `rgba(30,100,255,${a * .85})` : `rgba(255,${Math.round(90 - life * 40)},20,${a * .85})`;
+    ctx.beginPath(); ctx.ellipse(px, py - r * .5, r * .72, r * 1.7, Math.sin(clock * 4 + k) * .25, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = blue ? `rgba(190,240,255,${a})` : `rgba(255,${Math.round(240 - life * 80)},120,${a})`;
+    ctx.beginPath(); ctx.ellipse(px, py - r * .2, r * .38, r * .95, 0, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+// Ateş Modunda ekranın kenarlarında hafif alev ışığı
+function drawFireEdges() {
+  const blue = streak >= BLUE_AT, a = .16 + Math.min(1, (streak - FIRE_AT) / 10) * .12 + Math.sin(clock * 6) * .03;
+  const c = blue ? '70,150,255' : '255,120,40', w = Math.min(W * .22, 110);
+  ctx.save();
+  for (const [x0, x1, x] of [[0, w, 0], [W, W - w, W - w]]) {
+    const g = ctx.createLinearGradient(x0, 0, x1, 0);
+    g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(1, `rgba(${c},0)`);
+    ctx.fillStyle = g; ctx.fillRect(x, 0, w, H);
   }
   ctx.restore();
 }
@@ -1818,6 +1849,19 @@ function updateSpinButton() {
   $('spinsLeft').textContent = `🎟️ ${t.spinsLeft}${n}`;
   if (!n && !$('prize').textContent) $('prize').textContent = t.noSpin;
 }
+/* Çark dönüşü: telefonun "animasyonları kaldır" ayarından etkilenmesin diye CSS yerine kodla çevrilir */
+let wheelRaf = 0;
+function spinWheelTo(svg, from, to, ms) {
+  cancelAnimationFrame(wheelRaf);
+  const t0 = performance.now();
+  svg.style.transform = `rotate(${from}deg)`;
+  const step = now => {
+    const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 4);
+    svg.style.transform = `rotate(${from + (to - from) * e}deg)`;
+    if (k < 1 && svg.isConnected) wheelRaf = requestAnimationFrame(step);
+  };
+  wheelRaf = requestAnimationFrame(step);
+}
 function spin() {
   if (spinning || !spinsLeft()) return;
   initAudio(); spinning = true;
@@ -1833,13 +1877,14 @@ function spin() {
   $('prize').textContent = ''; updateSpinButton();
   const svg = $('wheelSvg');
   svg.parentElement.classList.add('spinning');
-  void svg.getBoundingClientRect();
   // Her çevirmede bir öncekinin üstüne en az 4 tam tur eklenir
+  const fromAngle = wheelAngle;
   wheelAngle = Math.ceil(wheelAngle / 360) * 360 + 360 * 5 - i * 45;
-  svg.style.transform = `rotate(${wheelAngle}deg)`;
+  spinWheelTo(svg, fromAngle, wheelAngle, 4000);
   for (let k = 0; k < 18; k++) setTimeout(() => tone(700 + k * 12, {type:'triangle', dur:.05, vol:.1}), 3600 * (k / 18) ** 2);
   setTimeout(() => {
     spinning = false; sfx.grow(); vibrate(30);
+    cancelAnimationFrame(wheelRaf); svg.style.transform = `rotate(${wheelAngle}deg)`;
     if ($('prize')) {
       svg.parentElement.classList.remove('spinning');
       $('prize').textContent = p.again ? T[lang].againWon : T[lang].won + p.icon + ' ' + prizeName(p);
@@ -2252,12 +2297,12 @@ async function maybeReview() {
 
 /* Yenilikler: her sürümde yalnızca bu listeler yenilenir */
 const NEWS = {
-  tr:{ done:[['🎡','Çarkta kartın yana kayması düzeltildi'],['✨','Çark sonucu çıkarken ekran artık zıplamıyor'],['🔔','Yeni sürüm çıkınca oyunun içinde haber veriyoruz']],
+  tr:{ done:[['🏗️','Kule artık ekranın ortasında kalıyor, yana kaymıyor'],['🎡','Çark her telefonda dönüyor (animasyonları kapalı olanlarda da)'],['⚡','Seviye atladıkça kule biraz daha hızlanıyor'],['🔥','Seri yapınca alevler: 5 tam isabette ateş, 10’da mavi alev']],
        next:[['🧘','Zen modu: acelesiz kule dizme'],['🧩','Yeni zeka oyunları'],['🏅','Arkadaşlarla yarışmak için skor tablosu'],['🍎','iPhone sürümü'],['🏬','Google Play’de yayın']] },
-  en:{ done:[['🎡','Fixed the wheel card sliding sideways'],['✨','The screen no longer jumps when a wheel result appears'],['🔔','We now tell you inside the game when a new version is out']],
+  en:{ done:[['🏗️','The tower now stays centered, no more drifting sideways'],['🎡','The wheel spins on every phone (even with animations turned off)'],['⚡','The tower gets a bit faster as you level up'],['🔥','Flames on streaks: fire at 5 perfect drops, blue flame at 10']],
        next:[['🧘','Zen mode: relaxed stacking'],['🧩','New puzzle games'],['🏅','A leaderboard to compete with friends'],['🍎','iPhone version'],['🏬','Release on Google Play']] }
 };
-const APP_NEWS = '1.6.1';
+const APP_NEWS = '1.6.2';
 const newsUnseen = () => store.get('newsSeen', '') !== APP_NEWS;
 function renderNews() {
   const t = T[lang];
@@ -2708,7 +2753,7 @@ window.addEventListener('resize', resize);
 /* ---------- Otomatik güncelleme (yalnızca telefonda) ----------
    GitHub'daki guncelleme/version.json daha yeni bir sürüm gösterirse arka planda indirir;
    oyun bir sonraki açılışta (veya arka plana alınıp dönüldüğünde) yeni sürümle gelir. */
-const WEB_VERSION = 16;
+const WEB_VERSION = 17;
 const UPDATE_URL = 'https://raw.githubusercontent.com/mustafasahbaz/solis-stack/main/guncelleme/version.json';
 async function checkUpdate() {
   const updater = window.Capacitor?.Plugins?.CapacitorUpdater;
