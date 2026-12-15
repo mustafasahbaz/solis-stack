@@ -118,7 +118,7 @@
   .card p.record{color:var(--accent);font-weight:800}
 
   .modal-bg{position:fixed;inset:0;z-index:10;background:rgba(15,6,26,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:center;padding:20px;touch-action:pan-y}
-  .modal{background:rgba(36,16,48,.95);border:1px solid var(--line);border-radius:26px;width:min(370px,100%);max-height:88vh;overflow-y:auto;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.5);text-align:left}
+  .modal{background:rgba(36,16,48,.95);border:1px solid var(--line);border-radius:26px;width:min(370px,100%);max-height:88vh;overflow-y:auto;overflow-x:hidden;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.5);text-align:left}
   .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
   .modal-head h3{font-size:16px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
   .close-btn{width:32px;height:32px;border-radius:999px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-weight:700}
@@ -299,7 +299,7 @@
   .hub-spin{position:absolute;left:50%;top:50%;width:25%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffd97d 70%,#f2a93d);color:#4a1f45;font-weight:900;font-size:13px;letter-spacing:.04em;border:3px solid #7a3b78;box-shadow:0 4px 12px rgba(0,0,0,.45);z-index:1}
   .hub-spin:disabled{filter:grayscale(.6)}
   .spins-left{text-align:center;font-size:12.5px;font-weight:800;color:var(--accent);margin-bottom:4px}
-  .prize.win{min-height:30px}
+  .prize.win{min-height:50px;display:flex;align-items:center;justify-content:center}
   .prize.pop{animation:pop .5s cubic-bezier(.2,1.6,.4,1);font-size:17px}
   @keyframes pop{from{transform:scale(.4);opacity:0}}
   .legend{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:10px}
@@ -486,7 +486,7 @@
     
     <div class="signature">
       <div id="signatureText"><strong>YigAs Teknoloji</strong> tarafından 🧡 ile üretildi</div>
-      <span class="ver-tag" id="verText">Sürüm 1.6.0</span>
+      <span class="ver-tag" id="verText">Sürüm 1.6.1</span>
     </div>
   </div>
 </div>
@@ -808,7 +808,7 @@ const T = {
     replayIntro:'Tanıtımı Tekrar İzle',skip:'Geç',next:'İleri',startGame:'Oyuna Başla',shieldLocked:'🔒 Son Şans · 10. kat',
     onb1:'Işığa doğru kendi kuleni inşa et',onb2:'Blokları tam hizada bırak; üst üste 3 tam isabet bloğunu genişletir. Kule yükseldikçe hızlanır; ⏸ ile istediğin an duraklat.',
     onb3:'Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans seni 1 kez kurtarır; yandığında canınla devam edebilirsin!',
-    onb4:'Temaları ve blok görünümlerini aç. Her gün Günün Kulesi’nde yeni bir görev seni bekliyor!',resumeGame:'Devam Et',version:'Sürüm 1.6.0'
+    onb4:'Temaları ve blok görünümlerini aç. Her gün Günün Kulesi’nde yeni bir görev seni bekliyor!',resumeGame:'Devam Et',version:'Sürüm 1.6.1',updTitle:'Yeni sürüm var! 🎉',updText:'Solis Stack’in yeni bir sürümü Google Play’de hazır. Güncelleyince en yeni özellikleri ve düzeltmeleri alırsın.',updBtn:'Google Play’de Güncelle',updLater:'Sonra'
   },
   en:{
     dailyTower:"Tower of the Day",
@@ -884,7 +884,7 @@ const T = {
     replayIntro:'Watch Intro Again',skip:'Skip',next:'Next',startGame:'Start Game',shieldLocked:'🔒 Last Chance · floor 10',
     onb1:'Build your own tower toward the light',onb2:'Drop blocks in line; 3 perfect drops widen your block. The tower speeds up as it rises; pause any time with ⏸.',
     onb3:'The Gold Block on every 7th floor gives +3. After floor 10 Last Chance saves you once, and you can use a life to continue when you fall!',
-    onb4:'Unlock themes and block looks. Tower of the Day brings a new challenge every day!',resumeGame:'Continue',version:'Version 1.6.0'
+    onb4:'Unlock themes and block looks. Tower of the Day brings a new challenge every day!',resumeGame:'Continue',version:'Version 1.6.1',updTitle:'A new version is out! 🎉',updText:'A new version of Solis Stack is ready on Google Play. Update to get the latest features and fixes.',updBtn:'Update on Google Play',updLater:'Later'
   }
 };
 
@@ -1744,6 +1744,7 @@ function openSheet(kind) {
 }
 function closeSheet() {
   if (spinning) return;
+  if (sheetKind === 'update') store.set('updAt', String(Date.now()));
   // Günlük ödülden sonra, güncelleme gelmişse yenilikler bir kez gösterilir
   if (sheetKind === 'daily' && state === 'menu' && newsUnseen()) { openNews(); return; }
   const closed = sheetKind;
@@ -1752,6 +1753,7 @@ function closeSheet() {
   if (state === 'play') startCountdown();
   else if (state === 'over') renderOver();
   else if ((closed === 'daily' || closed === 'wheel') && Notif() && store.get('notif', '') === '' && gamesPlayed > 0) openSheet('remind');
+  else if (state === 'menu') maybeShowUpdate();
 }
 function renderSheet() {
   const t = T[lang], body = $('sheetBody');
@@ -1770,6 +1772,7 @@ function renderSheet() {
   else if (sheetKind === 'backup') renderBackup();
   else if (sheetKind === 'poster') renderPoster();
   else if (sheetKind === 'privacy') renderPrivacy();
+  else if (sheetKind === 'update') renderUpdate();
   else if (sheetKind === 'pause') renderPause();
   else if (sheetKind === 'skins') renderSkins();
   else if (sheetKind === 'remind') renderRemind();
@@ -2201,6 +2204,30 @@ async function enableReminders() {
   updateDrawerUI(); planReminders();
   if (!granted && !$('drawer').hidden) $('drawerNotifBtn').textContent = T[lang].notifDenied;
 }
+/* Yeni sürüm uyarısı: version.json içindeki play.build, yüklü uygulamanın build numarasından büyükse gösterilir */
+const PLAY_URL = 'https://play.google.com/store/apps/details?id=com.yigastech.solisstack';
+let playNewer = false;
+function renderUpdate() {
+  const t = T[lang];
+  $('sheetTitle').textContent = t.updTitle;
+  $('sheetBody').innerHTML = `<div class="quest-box"><p>🚀 ${t.updText}</p></div><button class="primary" id="btnUpdGo">${t.updBtn}</button><button class="resume-btn" id="btnUpdLater" style="margin:10px 0 0">${t.updLater}</button>`;
+  $('btnUpdGo').onclick = () => { store.set('updAt', String(Date.now())); window.location.href = PLAY_URL; };
+  $('btnUpdLater').onclick = () => closeSheet();
+}
+function maybeShowUpdate() {
+  if (!playNewer || state !== 'menu' || !$('sheet').hidden || !$('onb').hidden || !$('hub').hidden) return;
+  if (Date.now() - Number(store.get('updAt', '0')) < 20 * 3600 * 1000) return;
+  openSheet('update');
+}
+async function checkPlayUpdate(info) {
+  try {
+    const app = window.Capacitor?.Plugins?.App;
+    if (!app || !info?.play?.build) return;
+    const cur = await app.getInfo();
+    playNewer = Number(info.play.build) > Number(cur.build);
+    maybeShowUpdate();
+  } catch (e) {}
+}
 function renderRemind() {
   const t = T[lang];
   $('sheetTitle').textContent = t.notifLabel;
@@ -2225,14 +2252,12 @@ async function maybeReview() {
 
 /* Yenilikler: her sürümde yalnızca bu listeler yenilenir */
 const NEWS = {
-  tr:{ done:[['⏸️','Kule oyununa duraklatma ve 3-2-1 ile devam'],['💾','Yarım kalan kuleye kaldığın yerden devam'],['📅','Günün Kulesi: her gün yeni görev'],['🧱','Yeni blok görünümleri'],['🚀','Yılanda NOS: hızlan, 2 kat puan al'],
-              ['❤️','Yandığında canınla devam et'],['🏗️','Kule artık yükseldikçe hızlanıyor'],['📳','Titreşim ve yumuşak “tın” sesi (Play güncellemesiyle)'],['🔔','Günlük hatırlatma (Play güncellemesiyle)'],['📊','Her oyuna ayrı istatistik'],['🧹','Daha sade menü'],['🛠️','Çark ve sonuç ekranı düzeltmeleri']],
-       next:[['🧘','Zen modu: acelesiz kule dizme'],['🧩','Yeni zeka oyunları'],['🏅','Arkadaşlarla yarışmak için skor tablosu'],['🏬','Google Play’de yayın']] },
-  en:{ done:[['⏸️','Pause the tower, resume with 3-2-1'],['💾','Continue an unfinished tower'],['📅','Tower of the Day: a new goal daily'],['🧱','New block looks'],['🚀','Snake NOS: speed up, score double'],
-              ['❤️','Use a life to continue after falling'],['🏗️','The tower now speeds up as it rises'],['📳','Vibration and a soft chime (with the Play update)'],['🔔','Daily reminder (with the Play update)'],['📊','Separate stats for each game'],['🧹','Tidier menu'],['🛠️','Wheel and result screen fixes']],
-       next:[['🧘','Zen mode: relaxed stacking'],['🧩','New puzzle games'],['🏅','A leaderboard to compete with friends'],['🏬','Release on Google Play']] }
+  tr:{ done:[['🎡','Çarkta kartın yana kayması düzeltildi'],['✨','Çark sonucu çıkarken ekran artık zıplamıyor'],['🔔','Yeni sürüm çıkınca oyunun içinde haber veriyoruz']],
+       next:[['🧘','Zen modu: acelesiz kule dizme'],['🧩','Yeni zeka oyunları'],['🏅','Arkadaşlarla yarışmak için skor tablosu'],['🍎','iPhone sürümü'],['🏬','Google Play’de yayın']] },
+  en:{ done:[['🎡','Fixed the wheel card sliding sideways'],['✨','The screen no longer jumps when a wheel result appears'],['🔔','We now tell you inside the game when a new version is out']],
+       next:[['🧘','Zen mode: relaxed stacking'],['🧩','New puzzle games'],['🏅','A leaderboard to compete with friends'],['🍎','iPhone version'],['🏬','Release on Google Play']] }
 };
-const APP_NEWS = '1.6.0';
+const APP_NEWS = '1.6.1';
 const newsUnseen = () => store.get('newsSeen', '') !== APP_NEWS;
 function renderNews() {
   const t = T[lang];
@@ -2676,12 +2701,14 @@ window.addEventListener('keydown', e => {
   else if (state === 'menu' || performance.now() - overAt > 900) { newRecord = false; start(); }
 });
 window.addEventListener('contextmenu', e => e.preventDefault());
+// Kartlar yana kayarsa (ör. dönen çarkın taşması) hemen yerine döner
+document.addEventListener('scroll', e => { const el = e.target; if (el && el.scrollLeft && el.matches && el.matches('.modal, .screen, .snake-card, .onb')) el.scrollLeft = 0; }, true);
 window.addEventListener('resize', resize);
 
 /* ---------- Otomatik güncelleme (yalnızca telefonda) ----------
    GitHub'daki guncelleme/version.json daha yeni bir sürüm gösterirse arka planda indirir;
    oyun bir sonraki açılışta (veya arka plana alınıp dönüldüğünde) yeni sürümle gelir. */
-const WEB_VERSION = 15;
+const WEB_VERSION = 16;
 const UPDATE_URL = 'https://raw.githubusercontent.com/mustafasahbaz/solis-stack/main/guncelleme/version.json';
 async function checkUpdate() {
   const updater = window.Capacitor?.Plugins?.CapacitorUpdater;
@@ -2692,6 +2719,7 @@ async function checkUpdate() {
     const res = await fetch(UPDATE_URL + '?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) return;
     const info = await res.json();
+    checkPlayUpdate(info);
     if (!(info.version > WEB_VERSION)) return;
     const version = String(info.version);
     const { bundles } = await updater.list();
