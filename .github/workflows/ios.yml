@@ -114,6 +114,18 @@ jobs:
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID"
 
+      - name: Hata ayrintilari (imza)
+        if: failure()
+        run: |
+          echo "== sertifikalar =="; security find-identity -v -p codesigning || true
+          echo "== imza kayitlari =="
+          for f in $(find "${TMPDIR:-/var/folders}" /var/folders -name "*.xcdistributionlogs" -maxdepth 6 2>/dev/null | head -3); do
+            echo "-- $f"; find "$f" -type f | head -10
+            grep -rhiE "sign|certificate|identity|profile|entitlement|cloud" "$f" 2>/dev/null | grep -viE "password|private" | cut -c1-300 | head -40
+          done
+          echo "== imza durumu =="
+          codesign -dvv "$RUNNER_TEMP/App.xcarchive/Products/Applications/App.app" 2>&1 | grep -E "Authority|TeamIdentifier|Identifier|Signature" || true
+
       - name: Anahtari sil
         if: always()
         run: rm -rf "$RUNNER_TEMP/keys"
