@@ -30,7 +30,19 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
           mkdir -p "$RUNNER_TEMP/keys"
-          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey.p8"
+          # Anahtar yapistirilirken satir yapisi bozulduysa onar (icerik yazdirilmaz)
+          body=$(printf '%s' "$ASC_KEY_P8" | tr -d '\r' | grep -v -- '-----' | tr -d ' \n\t')
+          {
+            echo "-----BEGIN PRIVATE KEY-----"
+            printf '%s' "$body" | fold -w 64
+            echo
+            echo "-----END PRIVATE KEY-----"
+          } > "$RUNNER_TEMP/keys/AuthKey.p8"
+          if openssl pkey -in "$RUNNER_TEMP/keys/AuthKey.p8" -noout 2>/dev/null; then
+            echo "Anahtar bicimi gecerli"
+          else
+            echo "::error::Anahtar gecersiz (ASC_KEY_P8 yeniden eklenmeli)"; exit 1
+          fi
 
       - name: Arsivle (imzalama Apple bulutundan otomatik)
         env:
