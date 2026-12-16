@@ -3,6 +3,11 @@ name: iOS TestFlight
 # Elle başlatılır (Actions sekmesi -> iOS TestFlight -> Run workflow) ya da ios-derle dalına gönderilince çalışır.
 on:
   workflow_dispatch:
+    inputs:
+      udid:
+        description: 'Test cihazi UDID (opsiyonel)'
+        required: false
+        default: ''
   push:
     branches: [ "ios-derle" ]
 
@@ -30,9 +35,42 @@ jobs:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
         run: |
           mkdir -p "$RUNNER_TEMP/keys"
-          printf '%s' "$ASC_KEY_P8" > "$RUNNER_TEMP/keys/AuthKey.p8"
+          # Anahtar yapistirilirken satir yapisi bozulduysa onar (icerik yazdirilmaz)
+          body=$(printf '%s' "$ASC_KEY_P8" | tr -d '\r' | grep -v -- '-----' | tr -d ' \n\t')
+          {
+            echo "-----BEGIN PRIVATE KEY-----"
+            printf '%s' "$body" | fold -w 64
+            echo
+            echo "-----END PRIVATE KEY-----"
+          } > "$RUNNER_TEMP/keys/AuthKey.p8"
+          if openssl pkey -in "$RUNNER_TEMP/keys/AuthKey.p8" -noout 2>/dev/null; then
+            echo "Anahtar bicimi gecerli"
+          else
+            echo "::error::Anahtar gecersiz (ASC_KEY_P8 yeniden eklenmeli)"; exit 1
+          fi
 
-      - name: Arsivle (imzalama Apple bulutundan otomatik)
+      - name: Test cihazini Apple hesabina kaydet
+        if: ${{ inputs.udid != '' }}
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          DEVICE_UDID: ${{ inputs.udid }}
+        run: |
+          echo "::add-mask::$DEVICE_UDID"
+          pip3 install --quiet --break-system-packages pyjwt cryptography requests 2>/dev/null || pip3 install --quiet pyjwt cryptography requests
+          python3 - <<'PY'
+          import os, time, jwt, requests
+          key = open(os.environ["RUNNER_TEMP"] + "/keys/AuthKey.p8").read()
+          tok = jwt.encode({"iss": os.environ["ASC_ISSUER_ID"], "iat": int(time.time()), "exp": int(time.time()) + 600, "aud": "appstoreconnect-v1"},
+                           key, algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"], "typ": "JWT"})
+          h = {"Authorization": "Bearer " + tok}
+          r = requests.post("https://api.appstoreconnect.apple.com/v1/devices", headers=h, json={"data": {"type": "devices", "attributes": {"name": "iPhone 12", "platform": "IOS", "udid": os.environ["DEVICE_UDID"]}}})
+          print("cihaz kaydi:", r.status_code)
+          if r.status_code not in (200, 201, 409):
+              print(r.text[:600]); raise SystemExit(1)
+          PY
+
+      - name: Arsivle
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -52,30 +90,72 @@ jobs:
             MARKETING_VERSION=1.7.0 \
             CURRENT_PROJECT_VERSION=${{ github.run_number }}
 
-      - name: App Store Connect'e yukle (TestFlight)
+      - name: Dagitim sertifikasi ve profili olustur (Apple API)
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          RUN_NO: ${{ github.run_number }}
+        run: |
+          pip3 install --quiet --break-system-packages pyjwt cryptography requests 2>/dev/null || pip3 install --quiet pyjwt cryptography requests
+          python3 .github/scripts/asc.py setup
+          KC="$RUNNER_TEMP/ci.keychain-db"; PW="$(uuidgen)"
+          echo "$PW" > "$RUNNER_TEMP/sign/kcpw"
+          /usr/bin/openssl x509 -inform DER -in "$RUNNER_TEMP/sign/dist.cer" -out "$RUNNER_TEMP/sign/dist.pem"
+          /usr/bin/openssl pkcs12 -export -inkey "$RUNNER_TEMP/sign/dist.key" -in "$RUNNER_TEMP/sign/dist.pem" -out "$RUNNER_TEMP/sign/dist.p12" -passout "pass:$PW"
+          security create-keychain -p "$PW" "$KC"
+          security set-keychain-settings -lut 21600 "$KC"
+          security unlock-keychain -p "$PW" "$KC"
+          security import "$RUNNER_TEMP/sign/dist.p12" -P "$PW" -A -t cert -f pkcs12 -k "$KC"
+          security set-key-partition-list -S apple-tool:,apple: -k "$PW" "$KC" >/dev/null
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          security find-identity -v -p codesigning "$KC"
+          UUID=$(python3 -c "import json,os;print(json.load(open(os.environ['RUNNER_TEMP']+'/sign/state.json'))['uuid'])")
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          cp "$RUNNER_TEMP/sign/dist.mobileprovision" "$HOME/Library/MobileDevice/Provisioning Profiles/$UUID.mobileprovision"
+
+      - name: IPA olustur (elle imza)
+        env:
           TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
+          NAME=$(python3 -c "import json,os;print(json.load(open(os.environ['RUNNER_TEMP']+'/sign/state.json'))['name'])")
           cat > "$RUNNER_TEMP/export.plist" <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0"><dict>
             <key>method</key><string>app-store-connect</string>
             <key>teamID</key><string>$TEAM_ID</string>
-            <key>signingStyle</key><string>automatic</string>
-            <key>destination</key><string>upload</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>signingCertificate</key><string>Apple Distribution</string>
+            <key>provisioningProfiles</key><dict><key>com.yigastech.solisstack</key><string>$NAME</string></dict>
+            <key>destination</key><string>export</string>
           </dict></plist>
           PLIST
           xcodebuild -exportArchive \
             -archivePath "$RUNNER_TEMP/App.xcarchive" \
             -exportOptionsPlist "$RUNNER_TEMP/export.plist" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey.p8" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+            -exportPath "$RUNNER_TEMP/ipa"
 
-      - name: Anahtari sil
+      - name: IPA imzasini kontrol et ve TestFlight'a yukle
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/chk" && cd "$RUNNER_TEMP/chk" && unzip -q -o "$RUNNER_TEMP/ipa/App.ipa"
+          codesign -dvv Payload/App.app 2>&1 | grep -E "Authority|Identifier=" || true
+          mkdir -p ~/.appstoreconnect/private_keys
+          cp "$RUNNER_TEMP/keys/AuthKey.p8" ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          if xcrun altool --upload-app -f "$RUNNER_TEMP/ipa/App.ipa" -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" > "$RUNNER_TEMP/upload.txt" 2>&1; then
+            tail -8 "$RUNNER_TEMP/upload.txt"; echo "YUKLEME BASARILI"
+          else
+            tail -25 "$RUNNER_TEMP/upload.txt"; echo "::error::Yukleme basarisiz"; exit 1
+          fi
+
+      - name: Temizlik (sertifika, profil, anahtar)
         if: always()
-        run: rm -rf "$RUNNER_TEMP/keys"
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          python3 .github/scripts/asc.py cleanup || true
+          security delete-keychain "$RUNNER_TEMP/ci.keychain-db" 2>/dev/null || true
+          rm -rf ~/.appstoreconnect/private_keys "$RUNNER_TEMP/keys" "$RUNNER_TEMP/sign"
