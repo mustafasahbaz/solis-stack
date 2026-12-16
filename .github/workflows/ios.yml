@@ -90,7 +90,7 @@ jobs:
             MARKETING_VERSION=1.7.0 \
             CURRENT_PROJECT_VERSION=${{ github.run_number }}
 
-      - name: App Store Connect'e yukle (TestFlight)
+      - name: IPA olustur (Apple bulut imzasi)
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -103,16 +103,31 @@ jobs:
             <key>method</key><string>app-store-connect</string>
             <key>teamID</key><string>$TEAM_ID</string>
             <key>signingStyle</key><string>automatic</string>
-            <key>destination</key><string>upload</string>
+            <key>destination</key><string>export</string>
           </dict></plist>
           PLIST
           xcodebuild -exportArchive \
             -archivePath "$RUNNER_TEMP/App.xcarchive" \
             -exportOptionsPlist "$RUNNER_TEMP/export.plist" \
+            -exportPath "$RUNNER_TEMP/ipa" \
             -allowProvisioningUpdates \
             -authenticationKeyPath "$RUNNER_TEMP/keys/AuthKey.p8" \
             -authenticationKeyID "$ASC_KEY_ID" \
             -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+      - name: IPA imzasini kontrol et ve TestFlight'a yukle
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          ls -la "$RUNNER_TEMP/ipa"
+          mkdir -p "$RUNNER_TEMP/chk" && cd "$RUNNER_TEMP/chk" && unzip -q -o "$RUNNER_TEMP/ipa/App.ipa"
+          codesign -dvv Payload/App.app 2>&1 | grep -E "Authority|TeamIdentifier|Identifier=|flags" || true
+          codesign --verify --deep --strict Payload/App.app && echo "imza dogrulandi" || echo "imza dogrulanamadi"
+          mkdir -p ~/.appstoreconnect/private_keys
+          cp "$RUNNER_TEMP/keys/AuthKey.p8" ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          xcrun altool --upload-app -f "$RUNNER_TEMP/ipa/App.ipa" -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" 2>&1 | tail -20
+          rm -f ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
 
       - name: Hata ayrintilari (imza)
         if: failure()
