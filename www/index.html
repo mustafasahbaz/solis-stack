@@ -1342,7 +1342,15 @@ function renderOver() {
     + (mode === 'daily' && dailyState().done ? ' · ' + T[lang].dailyDone : '');
   $('record').className = newRecord ? 'record' : '';
 }
-function vibrate(ms) { try { if (vibOn && navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+function vibrate(ms) {
+  try {
+    if (!vibOn) return;
+    // iPhone'da navigator.vibrate yoktur; Haptics eklentisi varsa onu kullan (Android davranışı değişmez)
+    const C = window.Capacitor, H = C?.Plugins?.Haptics;
+    if (C?.getPlatform?.() === 'ios' && H) { H.impact({style: ms >= 45 ? 'HEAVY' : ms >= 25 ? 'MEDIUM' : 'LIGHT'}).catch?.(() => {}); return; }
+    if (navigator.vibrate) navigator.vibrate(ms);
+  } catch (e) {}
+}
 function toast(msg) { const el = $('toast'); el.textContent = msg; el.className = 'toast'; void el.offsetWidth; el.className = 'toast show'; }
 function showTimer() {
   const t = $('timerBadge');
