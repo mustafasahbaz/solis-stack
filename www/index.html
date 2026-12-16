@@ -215,7 +215,9 @@
   .day.now{border-color:var(--accent);background:rgba(255,217,160,.16);color:var(--ink);opacity:1}
   #menu .tag{display:none}
   #menu h1{white-space:nowrap;font-size:clamp(28px,9vw,42px)}
-  #menu .themes{grid-template-columns:repeat(5,1fr);gap:6px}
+  #menu .themes{display:flex;gap:6px;width:min(340px,100%);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:2px}
+  #menu .themes::-webkit-scrollbar{display:none}
+  #menu .theme{flex:0 0 calc((100% - 24px) / 5);scroll-snap-align:start}
   #menu .theme{padding:5px 3px 7px;font-size:10px;border-radius:13px}
   #menu .theme span{margin-bottom:5px}
   #menu .theme span svg{width:40px;height:40px}
@@ -289,6 +291,10 @@
   .menu-row .toggle-btn::after{content:'';position:absolute;top:3px;left:25px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.35);transition:left .2s}
   .menu-row .toggle-btn.off{background:rgba(255,255,255,.22)}
   .menu-row .toggle-btn.off::after{left:3px}
+  .help-list{display:grid;gap:8px;margin-top:12px}
+  .help-row{display:flex;gap:12px;align-items:flex-start;background:rgba(255,255,255,.06);border-radius:14px;padding:10px 12px}
+  .help-row span{font-size:20px;line-height:1.2;flex:none;width:26px;text-align:center}
+  .help-row p{font-size:13.5px;line-height:1.45;color:var(--ink,#fff)}
   details.how-box{margin-bottom:9px}
   details.how-box summary{font-size:13px;font-weight:800;color:var(--accent);list-style:none;display:flex;justify-content:space-between;cursor:pointer;min-height:24px;align-items:center}
   details.how-box summary::-webkit-details-marker{display:none}
@@ -397,6 +403,9 @@
     <button class="theme" data-theme="xmas" aria-pressed="false" hidden><span></span><em style="font-style:normal" data-t="xmas">Yılbaşı</em></button>
     <button class="theme" data-theme="aurora" aria-pressed="false"><span style="background:linear-gradient(135deg,#071a2e,#146b6a 55%,#8dffb0)"></span><em style="font-style:normal" data-t="aurora">Kutup Işığı</em><small></small></button>
     <button class="theme" data-theme="ocean" aria-pressed="false"><span style="background:linear-gradient(135deg,#bdf3ff,#2f9fd0 50%,#123a6b)"></span><em style="font-style:normal" data-t="ocean">Derin Okyanus</em><small></small></button>
+    <button class="theme" data-theme="galaxy" aria-pressed="false"><span style="background:linear-gradient(135deg,#07051f,#7a3c9c 55%,#ffd6ff)"></span><em style="font-style:normal" data-t="galaxy">Galaksi</em><small></small></button>
+    <button class="theme" data-theme="desert" aria-pressed="false"><span style="background:linear-gradient(135deg,#fbe1a8,#e9a15a 50%,#5a2d1a)"></span><em style="font-style:normal" data-t="desert">Çöl</em><small></small></button>
+    <button class="theme" data-theme="candy" aria-pressed="false"><span style="background:linear-gradient(135deg,#fff1f7,#ff9ad0 55%,#8a2a64)"></span><em style="font-style:normal" data-t="candy">Şeker</em><small></small></button>
   </div>
   <button id="btnContinueSave" hidden></button>
   <button class="cta" id="btnStart" data-t="startGame">Oyuna Başla</button>
@@ -491,10 +500,7 @@
     <button class="resume-btn" id="btnShareStats">📊 <i data-t="shareStats" style="font-style:normal">İstatistik Kartını Paylaş</i></button>
 
     <div class="group-title" data-t="gHelp">Yardım</div>
-    <details class="how-box">
-      <summary data-t="howTitle">Nasıl Oynanır?</summary>
-      <p data-t="howText"></p>
-    </details>
+    <button class="resume-btn" id="btnHelp">📖 <i data-t="howTitle" style="font-style:normal">Nasıl Oynanır?</i></button>
     <details class="how-box">
       <summary data-t="faqTitle">Sık Sorulan Sorular</summary>
       <p data-t="faqText"></p>
@@ -518,7 +524,7 @@
     
     <div class="signature">
       <div id="signatureText"><strong>YigAs Teknoloji</strong> tarafından 🧡 ile üretildi</div>
-      <span class="ver-tag" id="verText">Sürüm 1.6.3</span>
+      <span class="ver-tag" id="verText">Sürüm 1.7.0</span>
     </div>
   </div>
 </div>
@@ -527,6 +533,18 @@
   .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(340px,100%);flex:none}
   .modes button{background:var(--panel);border:1.5px solid var(--line);border-radius:999px;padding:11px 6px;font-size:13px;font-weight:800;white-space:nowrap;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
   @media (max-height:660px){.modes button{padding:8px 4px}}
+  .puz{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(#2a1745,#5b2f6e 60%,#a85380);touch-action:none;color:var(--ink)}
+  .puz[hidden]{display:none}
+  .puz-head{width:100%;max-width:420px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .puz-head button{width:44px;height:44px;border-radius:14px;background:var(--panel);border:1.5px solid var(--line);color:var(--ink);font-size:20px}
+  .puz-head div{text-align:center}.puz-head b{display:block;font-size:34px;line-height:1}.puz-head small{font-size:12px;color:var(--soft);letter-spacing:.1em;text-transform:uppercase}
+  .puz-help{font-size:12.5px;color:var(--soft);text-align:center;max-width:380px}
+  .puz-board{position:relative;width:min(92vw,420px,calc(100vh - 230px));aspect-ratio:1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px;border-radius:20px;background:rgba(255,255,255,.1);border:1.5px solid var(--line)}
+  .puz-t{display:flex;align-items:center;justify-content:center;border-radius:12px;font-weight:900;font-size:clamp(18px,7vw,34px);background:rgba(255,255,255,.08);color:#fff}
+  .puz-t.n{animation:puzpop .16s ease-out}
+  @keyframes puzpop{from{transform:scale(.5);opacity:.4}to{transform:scale(1);opacity:1}}
+  .puz-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:16px 22px;border-radius:18px;background:rgba(20,8,36,.92);border:1.5px solid var(--line);text-align:center;font-weight:800;z-index:2}
+  .puz-msg button{display:block;margin:10px auto 0;padding:10px 20px;border-radius:12px;border:0;background:var(--accent);color:#3a1c4a;font-weight:800}
   .snake{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));touch-action:none}
   .snake-head{display:flex;justify-content:space-between;align-items:center;width:min(420px,100%);flex:none}
   .snake-head button{width:40px;height:40px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:17px;font-weight:800;display:grid;place-items:center}
@@ -558,6 +576,16 @@
   .dpad button:active{background:var(--ink);color:var(--accent-ink)}
   @media (max-height:660px){.dpad{grid-template-rows:repeat(2,42px)}}
 </style>
+<div class="puz" id="puz" hidden>
+  <div class="puz-head">
+    <button id="puzBack" aria-label="Geri">←</button>
+    <div><b id="puzScore">0</b><small id="puzBestLbl"></small></div>
+    <button id="puzNew" aria-label="Yeni oyun">↻</button>
+  </div>
+  <p class="puz-help" id="puzHelp"></p>
+  <div class="puz-board" id="puzBoard"></div>
+  <div class="puz-msg" id="puzMsg" hidden></div>
+</div>
 <div class="snake" id="snake" hidden>
   <div class="snake-head">
     <button id="snakeBack" aria-label="Geri">←</button>
@@ -581,6 +609,7 @@
     <div id="hubGames">
       <button class="hub-item" id="btnTime"><span>⏱️</span><div><b data-t="timeMode">60 Saniye Modu</b><small id="btnTimeSub"></small></div></button>
       <button class="hub-item" id="btnDailyTower"><span>📅</span><div><b data-t="dailyTower">Günün Kulesi</b><small id="btnDailyTowerSub"></small></div></button>
+      <button class="hub-item" id="btnPuzzle"><span>🔢</span><div><b data-t="puzzle">Sayı Kulesi</b><small id="btnPuzzleSub"></small></div></button>
       <button class="hub-item" id="btnSnake"><span>🐍</span><div><b data-t="snake">Yılan Oyunu</b><small id="btnSnakeSub"></small></div></button>
     </div>
     <div id="hubRewards">
@@ -810,22 +839,27 @@ const T = {
     perfect:'Tam isabet',goldBonus:'ALTIN TAM İSABET +3!',wider:'Blok genişledi!',saved:'SON ŞANS KURTARDI!',levelUp:'SEVİYE ATLADIN! Lv.',
     shieldReady:'🛡️ Son Şans',shieldUsed:'🛡️ Kullanıldı',record:'Yeni rekor!',bestIs:'En yüksek skor: ',sound:'Ses',
     drawerTitle:'Menü',maxLevel:'En Yüksek Lv',gamesPlayed:'Oyun',soundLabel:'Ses Efektleri',vibLabel:'Titreşim',on:'Açık',off:'Kapalı',
+    hTower:'Kule',hTime:'60 Saniye',hDaily:'Günün Kulesi',hSnake:'Yılan',
+    helpTower:'🎯|Kayan bloğa dokun, tam hizada bırak.\n✨|Tam isabette blok kesilmez. 3 tam isabet bloğunu genişletir.\n🔥|5 tam isabette Ateş Modu: puanlar ×2. 10 tam isabette alev maviye döner 💙\n🟡|Her 7. kat Altın Blok: tam isabette +3 puan.\n⚡|Kule yükseldikçe ve seviye atladıkça hızlanır.\n🛡️|10. kattan sonra bir kez Son Şans kalkanı seni korur.\n❤️|Yanınca canın varsa kullanıp devam edebilirsin, canın olduğu sürece her yanışta.',
+    helpTime:'⏱️|60 saniyen var, bu sürede en yüksek kuleyi dik.\n⚠️|Kaçırdığın her blok 3 saniye götürür.\n🔥|Tam isabet serisi yaparsan puanlar katlanır.\n🏁|Süre bitince skorun kaydedilir.',
+    helpDaily:'📅|Her gün yeni bir kural var, günde bir kule hakkın.\n🎯|Hedefi tamamla: 12. kata çık, 6 tam isabet yap gibi.\n🎡|Görevi bitirince 1 çark çevirme hakkı kazanırsın.\n🔁|Yarın yeni kural gelir.',
+    helpSnake:'🐍|Kaydır ya da oklara dokun, yılanı yönlendir.\n🍎|Yemleri ye, büyü ve puan topla.\n🚀|3 yem NOS’u doldurur: hızlanırsın ve puan 2 kat olur.\n🎁|Can, yavaşlatma ve çift puan sürprizlerini topla.\n🧱|Duvara ya da kendine çarpma. Zorluk ve arenayı menüden seç.',
     howTitle:'Nasıl Oynanır?',howText:'Blokları tam hizada üst üste diz. 3 tam isabet bloğu genişletir, 5 tam isabet Ateş Modu’nu açar (puanlar ×2); her 7. katta gelen Altın Blok tam isabette +3 puan verir. Kule yükseldikçe ve seviye atladıkça hızlanır. 10 tam isabette alev maviye döner. 10. kattan sonra 1 kez Son Şans kalkanı devreye girer; yandığında canın varsa oyun başına 1 kez devam edebilirsin.\n\nYılan: 3 yem NOS’u doldurur; NOS açıkken hızlanırsın ve puan 2 kat olur.',
-    contactDev:'Görüş / Öneri Yaz',bestFloor:'En Yüksek Kat',wheel:'Şans Çarkı',quest:'Günlük Görev',achs:'Başarımlar',share:'Skorumu Paylaş',aurora:'Kutup Işığı',ocean:'Derin Okyanus',
+    contactDev:'Görüş / Öneri Yaz',bestFloor:'En Yüksek Kat',wheel:'Şans Çarkı',quest:'Günlük Görev',weeklyTitle:'Haftalık Meydan Okuma',weekDone:'HAFTALIK MEYDAN OKUMA TAMAM! +3 çark, +1 can',weekDoneNote:'Bu haftanın ödülünü aldın. Yeni hedef pazartesi gelir.',weekReward:'Ödül: +3 çevirme ve +1 can. Hedef her pazartesi yenilenir.',achs:'Başarımlar',share:'Skorumu Paylaş',aurora:'Kutup Işığı',ocean:'Derin Okyanus',galaxy:'Galaksi',desert:'Çöl',candy:'Şeker',needGalaxy:'40. kata ulaş',needCandy:'görev',
     needAurora:'20. kata ulaş',needOcean:'tam isabet',unlocked:'Yeni tema açıldı: ',gStats:'İstatistik',gSettings:'Ayarlar',gHelp:'Yardım',
     lives:'Can',wide:'Geniş Başlangıç',rain:'Altın Yağmuru',lifeSaved:'CAN KULLANILDI!',boostWide:'Geniş Başlangıç aktif!',boostRain:'Altın Yağmuru aktif!',
     spin:'Çevir',noSpin:'Yarın yeniden gel. Günlük görevi bitirirsen 1 çevirme daha kazanırsın.',spinsLeft:'Kalan çevirme: ',won:'Kazandın: ',freeNote:'Çark tamamen ücretsizdir. Canla, yandığında oyuna devam edersin (oyun başına 1 kez).',
     questDone:'GÖREV TAMAM! +1 çevirme',doneToday:'Bugünkü görev tamamlandı. Yarın yenisi gelecek.',reward:'Ödül: 1 çark çevirme',achNew:'Başarım: ',
     shareText:'Solis Stack\'te {s} puan yaptım, {f}. kata çıktım. Sen geçebilir misin? 🏗️',
     timeMode:'60 Saniye Modu',timeOver:'Süre doldu',timeMiss:'-3 SANİYE',fire:'ATEŞ MODU ×2',daily:'Giriş Serisi',day:'Gün',dailyGot:'Bugünün ödülü: ',dailyNote:'Her gün gir, ödül büyüsün. Bir gün kaçırırsan seri baştan başlar.',ok:'Harika!',spinWord:'Çevirme',
-    onb5:'Her gün çarkı çevir, görevi tamamla, ödülleri topla. İstatistiğinde rütbeni ve son 7 günü gör, skor kartını paylaş. İstersen hazır olunca haber verelim; saatini sen seç!',chipFire:'Ateş Modu',
-    timeShort:'60 Saniye',snake:'Yılan Oyunu',easy:'Kolay',hard:'Zor',extreme:'Çok Zor',snakeHelp:'Kaydır veya oklara dokun. Yemden sonra çıkan sürprizleri kaçırma!',noteEasy:'Kolay: yavaş, duvarlardan geçersin.',noteHard:'Zor: hızlı, duvar öldürür.',noteExtreme:'Çok Zor: çok hızlı, ortada engeller var.',paused:'Duraklatıldı',resume:'Devam Et',snakeOver:'Oyun bitti',levels:'Zorluk seç',newGame:'Zorluk değiştir',
+    onb5:'Her gün çarkı çevir, görevi ve haftalık meydan okumayı tamamla, ödülleri topla. İstatistiğinde rütbeni ve son 7 günü gör, skor kartını paylaş. İstersen hazır olunca haber verelim; saatini sen seç!',chipFire:'Ateş Modu',
+    timeShort:'60 Saniye',snake:'Yılan Oyunu',puzzle:'Sayı Kulesi',puzHelp:'Kaydırarak sayıları birleştir. Aynı iki sayı toplanır. 2048’e ulaş!',puzOver:'Hamle kalmadı!',puzAgain:'Yeniden dene',easy:'Kolay',hard:'Zor',extreme:'Çok Zor',snakeHelp:'Kaydır veya oklara dokun. Yemden sonra çıkan sürprizleri kaçırma!',noteEasy:'Kolay: yavaş, duvarlardan geçersin.',noteHard:'Zor: hızlı, duvar öldürür.',noteExtreme:'Çok Zor: çok hızlı, ortada engeller var.',paused:'Duraklatıldı',resume:'Devam Et',snakeOver:'Oyun bitti',levels:'Zorluk seç',newGame:'Zorluk değiştir',
     onb6:'3 yem ye, 🚀 NOS dolsun: bas, hızlan ve 2 kat puan al. Sürprizleri de kaçırma!',
     games:'Oyunlar',rewards:'Ödüller',news:'Yenilikler',newsDone:'Bu sürümde yeni',newsNext:'Sırada ne var',rank:'Rütbe',rankUp:'Yeni rütbe: ',
     boardSize:'Alan boyutu',size_small:'Küçük',size_mid:'Orta',size_big:'Büyük',wallLabel:'Duvar',wallHit:'Çarpar',wallPass:'İçinden geçer',arenaLabel:'Arena teması',
     arena_grass:'Çimen',arena_desert:'Çöl',arena_ice:'Buz',arena_space:'Uzay',arena_neon:'Neon',item_life:'+1 Can',item_slow:'Yavaşladı',item_cut:'Kısaldı',item_double:'Çift puan',combo:'Seri',snakeSpin:'+1 çark hakkı',
     mainMenu:'Ana Menü',onbHome:'Çıkmak istersen 🏠 düğmesine ya da geri tuşuna dokun.',
-    xmas:'Yılbaşı',arena_xmas:'Yılbaşı',playSnake:'BAŞLAT',snow:'Kar Yağışı',gamesSub:'Yılan · 60 Saniye · Günün Kulesi',spinReady:'çark hakkın var',rewardSubIdle:'Görev · Başarım',
+    xmas:'Yılbaşı',arena_xmas:'Yılbaşı',playSnake:'BAŞLAT',snow:'Kar Yağışı',gamesSub:'Yılan · Sayı Kulesi · 60 Saniye',spinReady:'çark hakkın var',rewardSubIdle:'Görev · Başarım',
     openGift:'Hediyeni aç',daysLeft:'gün kaldı',towerSpeed:'Kule Hızı',speed_calm:'Rahat',speed_normal:'Normal',speed_fast:'Hızlı',snakeOpts:'Görünüm ve seçenekler',skinLabel:'Yılan deseni',skin_plain:'Düz',skin_stripes:'Çizgili',skin_dots:'Benekli',skin_blocks:'Kare',dayLeft:'gün kaldı',giftNext:'Yarın yeni bir hediye seni bekliyor.',giftLast:'Yılın son hediyesini aldın.',giftOver:'Hediyeler aralık ayında geri dönecek.',newYear:'Mutlu yıllar!',giftTitle:'Yılbaşı Hediyesi',
     backup:'İlerlemeyi Yedekle',backupHelp:'Kodu kopyalayıp sakla. Uygulamayı yeniden yüklersen kodu aşağıya yapıştırıp rekorlarını ve ödüllerini geri al.',copyCode:'Yedek Kodunu Kopyala',sendCode:'Kodu Gönder',pasteHere:'Geri yüklemek için kodu buraya yapıştır',restore:'Geri Yükle',copied:'Kopyalandı ✔',copyByHand:'Kodu seçip elle kopyala.',badCode:'Kod geçersiz.',restoreConfirm:'Şu anki kayıtların silinip koddakiler gelecek. Onaylamak için tekrar dokun.',
     onb7:'Yılbaşı temasında kuleye kar yağar, sakin müzik eşlik eder, her gün sürpriz hediye var. Skorunu ve oyunu arkadaşlarınla paylaş!',
@@ -840,7 +874,7 @@ const T = {
     replayIntro:'Tanıtımı Tekrar İzle',skip:'Geç',next:'İleri',startGame:'Oyuna Başla',shieldLocked:'🔒 Son Şans · 10. kat',
     onb1:'Işığa doğru kendi kuleni inşa et',onb2:'Blokları tam hizada bırak; üst üste 3 tam isabet bloğunu genişletir. Kule yükseldikçe ve seviye atladıkça hızlanır. 5 tam isabette alevler çıkar, 10’da maviye döner! ⏸ ile istediğin an duraklat.',
     onb3:'Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans seni 1 kez kurtarır; yandığında canınla devam edebilirsin!',
-    onb4:'Temaları ve blok görünümlerini aç, ses paketini seç. Her gün Günün Kulesi’nde yeni bir görev seni bekliyor!',resumeGame:'Devam Et',version:'Sürüm 1.6.3',speedUp:'Hızlanıyor!',blueFire:'MAVİ ALEV ×2!',shareStats:'İstatistik Kartını Paylaş',statsTitle:'İstatistik Kartın',posterStats:'İSTATİSTİKLERİM',posterBest:'EN İYİ SKORUM',statRank:'Rütbe',statWeek:'Son 7 gün',statGamesWord:'oyun',statToNext:'sonraki rütbeye',statsShareText:'Solis Stack’te istatistiklerim bunlar! Sen de dene, bakalım beni geçebilecek misin? 🏗️',fmtSquare:'Kare',fmtStory:'Hikaye',featTower:'Kule',featSnake:'Yılan',featWheel:'Çark',featDaily:'Günlük',packLabel:'Ses Paketi',pack_bell:'Çan',pack_piano:'Piyano',pack_retro:'Retro',notifTimeLabel:'Bildirim Saati',updTitle:'Yeni sürüm var! 🎉',updText:'Solis Stack’in yeni bir sürümü Google Play’de hazır. Güncelleyince en yeni özellikleri ve düzeltmeleri alırsın.',updBtn:'Google Play’de Güncelle',updLater:'Sonra'
+    onb4:'Galaksi, Çöl ve Şeker gibi yeni temaları aç, ses paketini seç, Sayı Kulesi ile zekanı dene. Her gün Günün Kulesi’nde yeni bir görev seni bekliyor! Menüdeki Nasıl Oynanır’da her oyunun kısa rehberi var.',resumeGame:'Devam Et',version:'Sürüm 1.7.0',speedUp:'Hızlanıyor!',blueFire:'MAVİ ALEV ×2!',shareStats:'İstatistik Kartını Paylaş',statsTitle:'İstatistik Kartın',posterStats:'İSTATİSTİKLERİM',posterBest:'EN İYİ SKORUM',statRank:'Rütbe',statWeek:'Son 7 gün',statGamesWord:'oyun',statToNext:'sonraki rütbeye',statsShareText:'Solis Stack’te istatistiklerim bunlar! Sen de dene, bakalım beni geçebilecek misin? 🏗️',fmtSquare:'Kare',fmtStory:'Hikaye',featTower:'Kule',featSnake:'Yılan',featWheel:'Çark',featDaily:'Günlük',packLabel:'Ses Paketi',pack_bell:'Çan',pack_piano:'Piyano',pack_retro:'Retro',notifTimeLabel:'Bildirim Saati',updTitle:'Yeni sürüm var! 🎉',updText:'Solis Stack’in yeni bir sürümü Google Play’de hazır. Güncelleyince en yeni özellikleri ve düzeltmeleri alırsın.',updBtn:'Google Play’de Güncelle',updLater:'Sonra'
   },
   en:{
     dailyTower:"Tower of the Day",
@@ -886,22 +920,27 @@ const T = {
     perfect:'Perfect',goldBonus:'GOLD PERFECT +3!',wider:'Block widened!',saved:'LAST CHANCE SAVED!',levelUp:'LEVEL UP! Lv.',
     shieldReady:'🛡️ Last Chance',shieldUsed:'🛡️ Used',record:'New record!',bestIs:'High score: ',sound:'Sound',
     drawerTitle:'Menu',maxLevel:'Max Level',gamesPlayed:'Games',soundLabel:'Sound Effects',vibLabel:'Vibration',on:'On',off:'Off',
+    hTower:'Tower',hTime:'60 Seconds',hDaily:'Daily Tower',hSnake:'Snake',
+    helpTower:'🎯|Tap to drop the sliding block squarely.\n✨|A perfect drop keeps the full block. 3 perfect drops widen it.\n🔥|5 perfect drops start Fire Mode: points ×2. At 10 the flame turns blue 💙\n🟡|Every 7th floor is a Gold Block: +3 on a perfect drop.\n⚡|The tower speeds up as it rises and as you level up.\n🛡️|After floor 10 a one-time Last Chance shield protects you.\n❤️|When you fall you can use a life to continue, every time you have one.',
+    helpTime:'⏱️|You have 60 seconds to build the tallest tower.\n⚠️|Every missed block costs 3 seconds.\n🔥|Perfect streaks multiply your points.\n🏁|Your score is saved when time runs out.',
+    helpDaily:'📅|A new rule every day, one tower per day.\n🎯|Reach the goal: climb to floor 12, land 6 perfect drops, and so on.\n🎡|Finish it to earn 1 wheel spin.\n🔁|A new rule arrives tomorrow.',
+    helpSnake:'🐍|Swipe or tap the arrows to steer the snake.\n🍎|Eat food to grow and score.\n🚀|3 foods fill NOS: you move faster and score double.\n🎁|Collect life, slow-down and double-score surprises.\n🧱|Do not hit walls or yourself. Pick difficulty and arena in the menu.',
     howTitle:'How to Play?',howText:'Stack sliding blocks squarely. 3 perfect drops widen your block, 5 start Fire Mode (points ×2); every 7th Gold Block gives +3 on a perfect drop. The tower speeds up as it rises and as you level up. At 10 perfect drops the flame turns blue. After floor 10 a one-time Last Chance shield protects you; when you fall you can use a life to continue once per game.\n\nSnake: 3 foods fill NOS; while it is on you move faster and score double.',
-    contactDev:'Send Feedback',bestFloor:'Best Floor',wheel:'Lucky Wheel',quest:'Daily Quest',achs:'Achievements',share:'Share My Score',aurora:'Aurora',ocean:'Deep Ocean',
+    contactDev:'Send Feedback',bestFloor:'Best Floor',wheel:'Lucky Wheel',quest:'Daily Quest',weeklyTitle:'Weekly Challenge',weekDone:'WEEKLY CHALLENGE DONE! +3 spins, +1 life',weekDoneNote:'You earned this week’s reward. A new goal arrives on Monday.',weekReward:'Reward: +3 spins and +1 life. The goal renews every Monday.',achs:'Achievements',share:'Share My Score',aurora:'Aurora',ocean:'Deep Ocean',galaxy:'Galaxy',desert:'Desert',candy:'Candy',needGalaxy:'Reach floor 40',needCandy:'quests',
     needAurora:'Reach floor 20',needOcean:'perfects',unlocked:'New theme unlocked: ',gStats:'Stats',gSettings:'Settings',gHelp:'Help',
     lives:'Lives',wide:'Wide Start',rain:'Gold Rain',lifeSaved:'LIFE USED!',boostWide:'Wide Start active!',boostRain:'Gold Rain active!',
     spin:'Spin',noSpin:'Come back tomorrow. Finish the daily quest to earn 1 more spin.',spinsLeft:'Spins left: ',won:'You won: ',freeNote:'The wheel is completely free. A life lets you continue after you fall (once per game).',
     questDone:'QUEST COMPLETE! +1 spin',doneToday:'Today\'s quest is complete. A new one arrives tomorrow.',reward:'Reward: 1 wheel spin',achNew:'Achievement: ',
     shareText:'I scored {s} and reached floor {f} in Solis Stack. Can you beat me? 🏗️',
     timeMode:'60 Second Mode',timeOver:'Time is up',timeMiss:'-3 SECONDS',fire:'FIRE MODE ×2',daily:'Login Streak',day:'Day',dailyGot:'Today\'s reward: ',dailyNote:'Come back every day for bigger rewards. Miss a day and the streak restarts.',ok:'Great!',spinWord:'Spin',
-    onb5:'Spin the wheel daily, finish the quest and collect rewards. See your rank and last 7 days in Stats, and share your score card. We can remind you when it is ready; you pick the time!',chipFire:'Fire Mode',
-    timeShort:'60 Seconds',snake:'Snake',easy:'Easy',hard:'Hard',extreme:'Very Hard',snakeHelp:'Swipe or tap the arrows. Grab the surprises that pop up!',noteEasy:'Easy: slow, walls wrap around.',noteHard:'Hard: fast, walls are deadly.',noteExtreme:'Very Hard: very fast, with obstacles.',paused:'Paused',resume:'Resume',snakeOver:'Game over',levels:'Choose difficulty',newGame:'Change difficulty',
+    onb5:'Spin the wheel daily, finish the quest and the weekly challenge, and collect rewards. See your rank and last 7 days in Stats, and share your score card. We can remind you when it is ready; you pick the time!',chipFire:'Fire Mode',
+    timeShort:'60 Seconds',snake:'Snake',puzzle:'Number Tower',puzHelp:'Swipe to merge numbers. Two equal numbers add up. Reach 2048!',puzOver:'No moves left!',puzAgain:'Try again',easy:'Easy',hard:'Hard',extreme:'Very Hard',snakeHelp:'Swipe or tap the arrows. Grab the surprises that pop up!',noteEasy:'Easy: slow, walls wrap around.',noteHard:'Hard: fast, walls are deadly.',noteExtreme:'Very Hard: very fast, with obstacles.',paused:'Paused',resume:'Resume',snakeOver:'Game over',levels:'Choose difficulty',newGame:'Change difficulty',
     onb6:'Eat 3 to fill 🚀 NOS: tap it to speed up and score double. Grab the surprises too!',
     games:'Games',rewards:'Rewards',news:'What\'s New',newsDone:'New in this version',newsNext:'Coming next',rank:'Rank',rankUp:'New rank: ',
     boardSize:'Board size',size_small:'Small',size_mid:'Medium',size_big:'Large',wallLabel:'Walls',wallHit:'Deadly',wallPass:'Pass through',arenaLabel:'Arena theme',
     arena_grass:'Grass',arena_desert:'Desert',arena_ice:'Ice',arena_space:'Space',arena_neon:'Neon',item_life:'+1 Life',item_slow:'Slowed',item_cut:'Shortened',item_double:'Double points',combo:'Combo',snakeSpin:'+1 wheel spin',
     mainMenu:'Main Menu',onbHome:'To leave a game, tap 🏠 or the back button.',
-    xmas:'Holiday',arena_xmas:'Holiday',playSnake:'START',snow:'Snowfall',gamesSub:'Snake · 60s · Tower of the Day',spinReady:'spins ready',rewardSubIdle:'Quest · Badges',
+    xmas:'Holiday',arena_xmas:'Holiday',playSnake:'START',snow:'Snowfall',gamesSub:'Snake · Number Tower · 60s',spinReady:'spins ready',rewardSubIdle:'Quest · Badges',
     openGift:'Open your gift',daysLeft:'days left',towerSpeed:'Tower Speed',speed_calm:'Calm',speed_normal:'Normal',speed_fast:'Fast',snakeOpts:'Look and options',skinLabel:'Snake pattern',skin_plain:'Plain',skin_stripes:'Stripes',skin_dots:'Dots',skin_blocks:'Blocks',dayLeft:'day left',giftNext:'A new gift is waiting tomorrow.',giftLast:'You got the last gift of the year.',giftOver:'Gifts come back in December.',newYear:'Happy New Year!',giftTitle:'Holiday Gift',
     backup:'Back Up Progress',backupHelp:'Copy and keep this code. After reinstalling, paste it below to get your records and rewards back.',copyCode:'Copy Backup Code',sendCode:'Send the Code',pasteHere:'Paste a code here to restore',restore:'Restore',copied:'Copied ✔',copyByHand:'Select and copy the code.',badCode:'Invalid code.',restoreConfirm:'Your current records will be replaced. Tap again to confirm.',
     onb7:'Snow falls on your tower, calm music plays and there is a gift every day. Share your score and the game with friends!',
@@ -916,7 +955,7 @@ const T = {
     replayIntro:'Watch Intro Again',skip:'Skip',next:'Next',startGame:'Start Game',shieldLocked:'🔒 Last Chance · floor 10',
     onb1:'Build your own tower toward the light',onb2:'Drop blocks in line; 3 perfect drops widen your block. The tower speeds up as it rises and as you level up. 5 perfect drops light flames, 10 turn them blue! Pause any time with ⏸.',
     onb3:'The Gold Block on every 7th floor gives +3. After floor 10 Last Chance saves you once, and you can use a life to continue when you fall!',
-    onb4:'Unlock themes and block looks, pick a sound pack. Tower of the Day brings a new challenge every day!',resumeGame:'Continue',version:'Version 1.6.3',speedUp:'Faster!',blueFire:'BLUE FLAME ×2!',shareStats:'Share Stats Card',statsTitle:'Your Stats Card',posterStats:'MY STATS',posterBest:'MY BEST SCORE',statRank:'Rank',statWeek:'Last 7 days',statGamesWord:'games',statToNext:'to next rank',statsShareText:'These are my Solis Stack stats! Try it and see if you can beat me 🏗️',fmtSquare:'Square',fmtStory:'Story',featTower:'Tower',featSnake:'Snake',featWheel:'Wheel',featDaily:'Daily',packLabel:'Sound Pack',pack_bell:'Bell',pack_piano:'Piano',pack_retro:'Retro',notifTimeLabel:'Reminder Time',updTitle:'A new version is out! 🎉',updText:'A new version of Solis Stack is ready on Google Play. Update to get the latest features and fixes.',updBtn:'Update on Google Play',updLater:'Later'
+    onb4:'Unlock new themes like Galaxy, Desert and Candy, pick a sound pack, try Number Tower. Tower of the Day brings a new challenge every day! How to Play in the menu has a short guide for each game.',resumeGame:'Continue',version:'Version 1.7.0',speedUp:'Faster!',blueFire:'BLUE FLAME ×2!',shareStats:'Share Stats Card',statsTitle:'Your Stats Card',posterStats:'MY STATS',posterBest:'MY BEST SCORE',statRank:'Rank',statWeek:'Last 7 days',statGamesWord:'games',statToNext:'to next rank',statsShareText:'These are my Solis Stack stats! Try it and see if you can beat me 🏗️',fmtSquare:'Square',fmtStory:'Story',featTower:'Tower',featSnake:'Snake',featWheel:'Wheel',featDaily:'Daily',packLabel:'Sound Pack',pack_bell:'Bell',pack_piano:'Piano',pack_retro:'Retro',notifTimeLabel:'Reminder Time',updTitle:'A new version is out! 🎉',updText:'A new version of Solis Stack is ready on Google Play. Update to get the latest features and fixes.',updBtn:'Update on Google Play',updLater:'Later'
   }
 };
 
@@ -940,7 +979,13 @@ const THEMES = {
   aurora:{ sky:['#061528','#0c3a4a','#146b6a','#3f9d7c'], sun:'141,255,176', panel:'rgba(10,60,66,.36)', accent:'#b8ffd0', ink:'#07303a',
     color:i => ramp([[150,70,62],[175,68,55],[200,72,62],[265,58,68],[175,68,55]], i, .2) },
   ocean:{ sky:['#0e2a55','#155a8a','#2f9fd0','#a8e6ee'], sun:'200,246,255', panel:'rgba(8,40,80,.34)', accent:'#c4f4ff', ink:'#0c3158',
-    color:i => ramp([[190,75,70],[205,78,58],[222,70,56],[178,62,56],[196,80,66]], i, .2) }
+    color:i => ramp([[190,75,70],[205,78,58],[222,70,56],[178,62,56],[196,80,66]], i, .2) },
+  galaxy:{ sky:['#07051f','#1a0f45','#3b1a6e','#7a3c9c'], sun:'255,190,255', panel:'rgba(90,50,160,.30)', accent:'#ffd6ff', ink:'#1d1048',
+    color:i => ramp([[268,80,62],[292,75,64],[318,78,66],[245,70,60],[330,85,70]], i, .22) },
+  desert:{ sky:['#5a2d1a','#b4602d','#e9a15a','#fbe1a8'], sun:'255,240,200', panel:'rgba(90,40,16,.32)', accent:'#fff0c0', ink:'#5a2a12',
+    color:i => ramp([[28,85,68],[18,80,60],[40,90,72],[8,70,56],[34,75,78]], i, .2) },
+  candy:{ sky:['#ff9ad0','#ffb7d9','#ffd7ea','#fff1f7'], sun:'255,255,255', panel:'rgba(150,40,110,.26)', accent:'#fff', ink:'#8a2a64',
+    color:i => ramp([[330,85,76],[190,80,76],[52,95,76],[280,70,78],[150,70,72]], i, .25) }
 };
 
 /* ---------- Kalıcı kayıt ---------- */
@@ -1618,7 +1663,7 @@ function loop(now) {
   if (state !== 'play' && now - last < 30) { requestAnimationFrame(loop); return; }
   const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
   // Yılan açıkken arkadaki kuleyi çizmeye gerek yok
-  if ($('snake').hidden) { update(dt); render(); }
+  if ($('snake').hidden && $('puz').hidden) { update(dt); render(); }
   requestAnimationFrame(loop);
 }
 
@@ -1724,9 +1769,23 @@ $('drawerNotifTimeBtn').onclick = () => {
 $('btnMenu').onclick = toMenu;
 
 /* ---------- Kayıtlı ilerleme: can, çark, görev, başarımlar ---------- */
-const DEFAULT_META = {lives:0, wide:0, rain:0, perfects:0, floor:0, spins:0, bestTime:0, loginDay:'', loginStreak:0, xp:0, snakeSize:'mid', snakeWrap:false, snakeArena:'grass', snakeSpinDay:'', spinDay:'', quest:null, quests:0, ach:[], log:null};
+const DEFAULT_META = {lives:0, wide:0, rain:0, perfects:0, floor:0, spins:0, bestTime:0, loginDay:'', loginStreak:0, xp:0, snakeSize:'mid', snakeWrap:false, snakeArena:'grass', snakeSpinDay:'', spinDay:'', quest:null, quests:0, ach:[], log:null, wk:null};
 let meta = {...DEFAULT_META};
 try { Object.assign(meta, JSON.parse(store.get('meta', '{}'))); } catch (e) {}
+// Bozuk ya da elle değiştirilmiş kayıt oyunu çökertmesin: her alan beklenen türe zorlanır
+(function sanitizeMeta() {
+  const num = v => (typeof v === 'number' && isFinite(v)) ? v : null;
+  for (const k of Object.keys(DEFAULT_META)) {
+    const d = DEFAULT_META[k], v = meta[k];
+    if (typeof d === 'number') meta[k] = num(v) === null ? d : Math.max(0, Math.min(1e9, Math.floor(v)));
+    else if (typeof d === 'string') meta[k] = typeof v === 'string' ? v.slice(0, 40) : d;
+    else if (typeof d === 'boolean') meta[k] = typeof v === 'boolean' ? v : d;
+  }
+  meta.ach = Array.isArray(meta.ach) ? meta.ach.filter(x => typeof x === 'string').slice(0, 200) : [];
+  if (meta.log !== null && (typeof meta.log !== 'object' || Array.isArray(meta.log))) meta.log = null;
+  if (meta.log) for (const k of Object.keys(meta.log)) { const n = meta.log[k]; if (num(n) === null || n < 0) delete meta.log[k]; }
+  for (const k of ['quest', 'tower', 'snake', 'wk']) if (meta[k] !== undefined && meta[k] !== null && typeof meta[k] !== 'object') meta[k] = null;
+})();
 const saveMeta = () => store.set('meta', JSON.stringify(meta));
 const dayKey = off => { const d = new Date(); d.setDate(d.getDate() - off); return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); };
 function logDay() {
@@ -1752,6 +1811,20 @@ function quest() {
 }
 const questDef = () => QUESTS.find(q => q.id === quest().id);
 
+// Haftalık meydan okuma: her hafta (pazartesi başlar) tek hedef, bitirince +3 çark ve +1 can
+const WEEKLY = [
+  {id:'perfect', goal:120, tr:'Bu hafta toplam 120 tam isabet yap', en:'Make 120 perfect drops this week'},
+  {id:'game',    goal:20,  tr:'Bu hafta 20 oyun oyna', en:'Play 20 games this week'},
+  {id:'floor',   goal:30,  tr:'Bir oyunda 30. kata ulaş', en:'Reach floor 30 in one game'}
+];
+function weekNo() { const d = new Date(), n = Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); return Math.floor((n + 3) / 7); }
+function weekly() {
+  const no = weekNo();
+  if (!meta.wk || meta.wk.no !== no) { meta.wk = {no, id:WEEKLY[no % WEEKLY.length].id, n:0, done:false}; saveMeta(); }
+  return meta.wk;
+}
+const weeklyDef = () => WEEKLY.find(w => w.id === weekly().id) || WEEKLY[0];
+
 const ACHS = [
   {id:'first', icon:'🧱', tr:['İlk adım','İlk oyununu oyna'], en:['First step','Play your first game'], ok:() => gamesPlayed >= 1},
   {id:'perfect', icon:'🎯', tr:['Tam isabet','İlk tam isabetini yap'], en:['Bullseye','Make your first perfect drop'], ok:() => meta.perfects >= 1},
@@ -1762,9 +1835,24 @@ const ACHS = [
   {id:'f25', icon:'🏢', tr:['Gökdelen','25. kata ulaş'], en:['Skyscraper','Reach floor 25'], ok:() => meta.floor >= 25},
   {id:'f50', icon:'🚀', tr:['Güneşe doğru','50. kata ulaş'], en:['Toward the sun','Reach floor 50'], ok:() => meta.floor >= 50},
   {id:'g10', icon:'🎮', tr:['Müdavim','10 oyun oyna'], en:['Regular','Play 10 games'], ok:() => gamesPlayed >= 10},
+  {id:'p100', icon:'🎯', tr:['Keskin göz','100 tam isabet yap'], en:['Sharp eye','Make 100 perfect drops'], ok:() => meta.perfects >= 100},
+  {id:'p500', icon:'🏹', tr:['Nişancı','500 tam isabet yap'], en:['Marksman','Make 500 perfect drops'], ok:() => meta.perfects >= 500},
+  {id:'f75', icon:'🌤️', tr:['Bulutların üstü','75. kata ulaş'], en:['Above the clouds','Reach floor 75'], ok:() => meta.floor >= 75},
+  {id:'st20', icon:'💙', tr:['Mavi alev','Üst üste 20 tam isabet'], en:['Blue flame','20 perfect drops in a row'], ok:() => streak >= 20},
+  {id:'lv10', icon:'⚡', tr:['Hız tutkunu','10. seviyeye ulaş'], en:['Speed lover','Reach level 10'], ok:() => maxLevel >= 10},
+  {id:'g50', icon:'🕹️', tr:['Kule ustası','50 oyun oyna'], en:['Tower master','Play 50 games'], ok:() => gamesPlayed >= 50},
+  {id:'g200', icon:'👑', tr:['Efsane','200 oyun oyna'], en:['Legend','Play 200 games'], ok:() => gamesPlayed >= 200},
+  {id:'q10', icon:'🗓️', tr:['Düzenli','10 günlük görev bitir'], en:['Consistent','Finish 10 daily quests'], ok:() => meta.quests >= 10},
   {id:'quest', icon:'📅', tr:['Görev adamı','Bir günlük görevi bitir'], en:['On a mission','Finish a daily quest'], ok:() => meta.quests >= 1}
 ];
-const LOCKS = { aurora:() => meta.floor >= 20, ocean:() => meta.perfects >= 100 };
+const LOCKS = { aurora:() => meta.floor >= 20, ocean:() => meta.perfects >= 100, galaxy:() => meta.floor >= 40, desert:() => meta.perfects >= 300, candy:() => meta.quests >= 5 };
+const LOCK_NOTE = {
+  aurora:() => T[lang].needAurora,
+  ocean:() => `${meta.perfects}/100 ${T[lang].needOcean}`,
+  galaxy:() => T[lang].needGalaxy,
+  desert:() => `${meta.perfects}/300 ${T[lang].needOcean}`,
+  candy:() => `${meta.quests}/5 ${T[lang].needCandy}`
+};
 const themeOpen = id => !LOCKS[id] || LOCKS[id]();
 
 // Oyundaki her olay buradan geçer: görev ilerlemesi, başarımlar ve tema kilitleri
@@ -1780,6 +1868,13 @@ function track(event, gold) {
     if (q.id === 'floor') q.n = Math.max(q.n, blocks.length - 1);
     if (q.id === 'streak') q.n = Math.max(q.n, streak);
     if (q.n >= def.goal) { q.done = true; q.n = def.goal; meta.quests++; meta.spins++; toast(T[lang].questDone); }
+  }
+  const wk = weekly(), wd = weeklyDef();
+  if (!wk.done) {
+    if (wk.id === 'perfect' && event === 'perfect') wk.n++;
+    if (wk.id === 'game' && event === 'game') wk.n++;
+    if (wk.id === 'floor') wk.n = Math.max(wk.n, blocks.length - 1);
+    if (wk.n >= wd.goal) { wk.done = true; wk.n = wd.goal; meta.spins += 3; meta.lives++; toast(T[lang].weekDone); }
   }
   for (const a of ACHS) if (!meta.ach.includes(a.id) && a.ok(gold)) { meta.ach.push(a.id); toast(T[lang].achNew + a[lang][0]); }
   for (const id in LOCKS) if (themeOpen(id) && !was.includes(id)) toast(T[lang].unlocked + T[lang][id]);
@@ -1829,7 +1924,7 @@ function refreshMenu() {
     if (!open && !lock) { lock = document.createElement('i'); lock.className = 'lock'; lock.textContent = '🔒'; b.appendChild(lock); }
     if (open && lock) lock.remove();
     const note = b.querySelector('small');
-    if (note) note.textContent = open ? '' : id === 'aurora' ? T[lang].needAurora : `${meta.perfects}/100 ${T[lang].needOcean}`;
+    if (note) note.textContent = open || !LOCK_NOTE[id] ? '' : LOCK_NOTE[id]();
   });
 }
 
@@ -1873,7 +1968,7 @@ function renderSheet() {
   if (sheetKind === 'quest') {
     const q = quest(), def = questDef();
     $('sheetTitle').textContent = t.quest;
-    body.innerHTML = `<div class="quest-box"><p>${def[lang]}</p><div class="progress"><i style="width:${Math.min(100, q.n / def.goal * 100)}%"></i></div><b>${Math.min(q.n, def.goal)} / ${def.goal}</b></div><p class="muted">${q.done ? t.doneToday : t.reward}</p>`;
+    body.innerHTML = `<div class="quest-box"><p>${def[lang]}</p><div class="progress"><i style="width:${Math.min(100, q.n / def.goal * 100)}%"></i></div><b>${Math.min(q.n, def.goal)} / ${def.goal}</b></div><p class="muted">${q.done ? t.doneToday : t.reward}</p>${weeklyBox()}`;
   } else if (sheetKind === 'ach') {
     $('sheetTitle').textContent = t.achs + ' ' + meta.ach.length + '/' + ACHS.length;
     body.innerHTML = ACHS.map(a => `<div class="ach${meta.ach.includes(a.id) ? '' : ' off'}"><span>${a.icon}</span><div><b>${a[lang][0]}</b><small>${a[lang][1]}</small></div></div>`).join('');
@@ -1884,6 +1979,7 @@ function renderSheet() {
   else if (sheetKind === 'gift') renderGift();
   else if (sheetKind === 'backup') renderBackup();
   else if (sheetKind === 'poster') renderPoster();
+  else if (sheetKind === 'help') renderHelp();
   else if (sheetKind === 'privacy') renderPrivacy();
   else if (sheetKind === 'update') renderUpdate();
   else if (sheetKind === 'pause') renderPause();
@@ -1983,7 +2079,7 @@ const DAILY = [
   {icon:'🎡', give:{spins:1}}, {icon:'❤️', give:{lives:1}}, {icon:'🎁', give:{lives:2, spins:1}}
 ];
 function claimDaily() {
-  if (meta.loginDay === today() || !$('snake').hidden) return;
+  if (meta.loginDay === today() || !$('snake').hidden || !$('puz').hidden) return;
   const y = new Date(); y.setDate(y.getDate() - 1);
   const yesterday = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate();
   meta.loginStreak = meta.loginDay === yesterday ? meta.loginStreak + 1 : 1;
@@ -2040,7 +2136,7 @@ $('btnGift').onclick = openGift;
 $('drawerSnowBtn').onclick = () => { snowOn = !snowOn; store.set('snow', snowOn ? '1' : '0'); updateDrawerUI(); };
 
 /* İlerleme yedeği: telefondaki kayıtlar tek bir koda çevrilir; sunucu veya üyelik gerekmez */
-const BACKUP_KEYS = ['pack','notifHour','skin','best','maxLevel','games','meta','theme','lang','muted','vib','snow','music','speed','onboarded'];
+const BACKUP_KEYS = ['puzBest','pack','notifHour','skin','best','maxLevel','games','meta','theme','lang','muted','vib','snow','music','speed','onboarded'];
 function makeBackup() {
   const data = {};
   BACKUP_KEYS.forEach(k => { const v = store.get(k, null); if (v !== null) data[k] = String(v); });
@@ -2236,6 +2332,94 @@ async function sendPoster() {
     state.textContent = T[lang].needNewApp;
   } catch (e) { if (!/cancel|abort/i.test(e?.name + ' ' + e?.message)) state.textContent = T[lang].shareFail; }
 }
+/* ---------- Sayı Kulesi (2048 tarzı zeka oyunu) ---------- */
+const PUZ_COLORS = {0:'rgba(255,255,255,.08)',2:'#ffb199',4:'#ff9a8a',8:'#ff7b7b',16:'#f4688f',32:'#d95fb0',64:'#b26ad8',128:'#8a7af0',256:'#5f8ff2',512:'#37a8e8',1024:'#22bfc0',2048:'#f4c84a'};
+let puz = {g:Array(16).fill(0), score:0, over:false, won:false, newAt:-1};
+function puzAdd() {
+  const e = puz.g.map((v, i) => v ? -1 : i).filter(i => i >= 0);
+  if (!e.length) return;
+  const i = e[Math.floor(Math.random() * e.length)];
+  puz.g[i] = Math.random() < .9 ? 2 : 4; puz.newAt = i;
+}
+function puzNew() { puz = {g:Array(16).fill(0), score:0, over:false, won:false, newAt:-1}; puzAdd(); puzAdd(); puzRender(); }
+// Bir satırı sola doğru kaydır ve birleştir; {line, gain, moved} döner
+function puzSlide(line) {
+  const a = line.filter(v => v), out = []; let gain = 0;
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] === a[i + 1]) { out.push(a[i] * 2); gain += a[i] * 2; i++; } else out.push(a[i]);
+  }
+  while (out.length < 4) out.push(0);
+  return {line:out, gain, moved:out.some((v, i) => v !== line[i])};
+}
+function puzMove(dir) {
+  if (puz.over) return false;
+  let moved = false, gain = 0; const g = puz.g.slice();
+  for (let k = 0; k < 4; k++) {
+    const idx = [0, 1, 2, 3].map(j => dir === 'L' ? k * 4 + j : dir === 'R' ? k * 4 + 3 - j : dir === 'U' ? j * 4 + k : (3 - j) * 4 + k);
+    const r = puzSlide(idx.map(i => puz.g[i]));
+    idx.forEach((i, j) => { g[i] = r.line[j]; });
+    moved = moved || r.moved; gain += r.gain;
+  }
+  if (!moved) return false;
+  puz.g = g; puz.score += gain; puzAdd();
+  if (!puz.won && g.includes(2048)) puz.won = true;
+  const best = Math.max(puzBest(), puz.score); store.set('puzBest', String(best));
+  puz.over = !puzCanMove();
+  puzRender(); if (gain) { initAudio(); tone(520 + Math.min(600, gain * 6), {dur:.08, vol:.12}); }
+  return true;
+}
+function puzCanMove() {
+  if (puz.g.includes(0)) return true;
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const v = puz.g[r * 4 + c]; if ((c < 3 && v === puz.g[r * 4 + c + 1]) || (r < 3 && v === puz.g[(r + 1) * 4 + c])) return true; }
+  return false;
+}
+const puzBest = () => Math.max(0, parseInt(store.get('puzBest', '0'), 10) || 0);
+function puzRender() {
+  const t = T[lang];
+  $('puzBoard').innerHTML = puz.g.map((v, i) => `<div class="puz-t${i === puz.newAt ? ' n' : ''}" style="background:${PUZ_COLORS[v] || '#f4c84a'}${v > 4 ? '' : ''}">${v || ''}</div>`).join('');
+  $('puzScore').textContent = puz.score; $('puzBestLbl').textContent = t.best + ' ' + puzBest();
+  $('puzHelp').textContent = t.puzHelp;
+  const m = $('puzMsg');
+  if (puz.over) { m.hidden = false; m.innerHTML = `${t.puzOver}<button id="puzAgain">${t.puzAgain}</button>`; $('puzAgain').onclick = puzNew; }
+  else m.hidden = true;
+}
+function openPuzzle() { $('puz').hidden = false; if (puz.score === 0 && !puz.g.some(v => v)) puzNew(); else puzRender(); }
+function closePuzzle() { $('puz').hidden = true; last = performance.now(); refreshMenu(); }
+$('btnPuzzle').onclick = () => { closeHub(); openPuzzle(); };
+$('puzBack').onclick = closePuzzle;
+$('puzNew').onclick = puzNew;
+(() => {
+  let sx = 0, sy = 0, on = false; const el = $('puz');
+  el.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; sx = e.clientX; sy = e.clientY; on = true; });
+  el.addEventListener('pointerup', e => {
+    if (!on) return; on = false;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+    puzMove(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'R' : 'L') : (dy > 0 ? 'D' : 'U'));
+  });
+  el.addEventListener('pointercancel', () => { on = false; });
+})();
+
+let helpTab = 'tower';
+function openHelp() {
+  helpTab = !$('snake').hidden ? 'snake' : mode === 'time' ? 'time' : mode === 'daily' ? 'daily' : 'tower';
+  openSheet('help');
+}
+function renderHelp() {
+  const t = T[lang], tabs = {tower:t.hTower, time:t.hTime, daily:t.hDaily, snake:t.hSnake};
+  $('sheetTitle').textContent = t.howTitle;
+  const key = 'help' + helpTab[0].toUpperCase() + helpTab.slice(1);
+  $('sheetBody').innerHTML = `<div class="tabs" id="helpTabs">${Object.entries(tabs).map(([id, n]) => `<button data-tab="${id}" aria-pressed="${helpTab === id}">${n}</button>`).join('')}</div>
+    <div class="help-list">${t[key].split('\n').map(l => { const [e, x] = l.split('|'); return `<div class="help-row"><span>${e}</span><p>${x}</p></div>`; }).join('')}</div>`;
+  $('helpTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; helpTab = b.dataset.tab; renderHelp(); };
+}
+$('btnHelp').onclick = openHelp;
+
+function weeklyBox() {
+  const t = T[lang], w = weekly(), d = weeklyDef();
+  return `<div class="group-title" style="margin-top:16px">${t.weeklyTitle}</div><div class="quest-box"><p>${d[lang]}</p><div class="progress"><i style="width:${Math.min(100, w.n / d.goal * 100)}%"></i></div><b>${Math.min(w.n, d.goal)} / ${d.goal}</b></div><p class="muted">${w.done ? t.weekDoneNote : t.weekReward}</p>`;
+}
+
 function renderPoster() {
   const t = T[lang];
   $('sheetTitle').textContent = posterKind === 'invite' ? t.shareApp : posterKind === 'stats' ? t.statsTitle : t.posterTitle;
@@ -2299,6 +2483,7 @@ function renderHub() {
   $('btnTimeSub').textContent = t.best + ' ' + meta.bestTime;
   $('btnDailyTowerSub').textContent = dailyState().done ? t.dailyDone : t['rule_' + dailyRule().id];
   $('btnSkinsSub').textContent = t['bskin_' + blockSkin().id];
+  $('btnPuzzleSub').textContent = t.best + ' ' + puzBest();
   $('btnSnakeSub').textContent = t.best + ' ' + Math.max(0, ...Object.values(meta.snake || {}));
   $('btnWheelSub').textContent = t.spinsLeft + spinsLeft();
   $('btnQuestSub').textContent = questDef()[lang];
@@ -2436,12 +2621,12 @@ async function maybeReview() {
 
 /* Yenilikler: her sürümde yalnızca bu listeler yenilenir */
 const NEWS = {
-  tr:{ done:[['📊','Yenilenen istatistik sayfası: rütbe, son 7 gün grafiği'],['📤','Daha güzel paylaşım kartları: kare ve hikaye boyutu, istatistik kartı'],['🎼','Ses paketleri: Çan, Piyano, Retro'],['🔔','Daha akıllı bildirim: günde en fazla 1, saatini sen seçersin'],['🔥','Daha gerçekçi alevler: hizalamayı kapatmaz'],['❤️','Canların varsa her yanışta hepsini kullanabilirsin'],['✨','Açılışta hareketli logo, tek yazı (Play güncellemesiyle)']],
-       next:[['🧘','Zen modu: acelesiz kule dizme'],['🧩','Yeni zeka oyunları'],['🍎','iPhone sürümü'],['🏬','Google Play’de yayın']] },
-  en:{ done:[['📊','Revamped stats page: rank and a 7-day chart'],['📤','Nicer share cards: square and story sizes, a stats card'],['🎼','Sound packs: Bell, Piano, Retro'],['🔔','Smarter reminders: at most one a day, you pick the time'],['🔥','More realistic flames that no longer hide your alignment'],['❤️','Use all your lives, every time you fall'],['✨','Animated logo on launch, single title (with the Play update)']],
-       next:[['🧘','Zen mode: relaxed stacking'],['🧩','New puzzle games'],['🍎','iPhone version'],['🏬','Release on Google Play']] }
+  tr:{ done:[['🔢','Yeni oyun: Sayı Kulesi, 2048 tarzı zeka oyunu'],['🏆','Haftalık Meydan Okuma: her hafta yeni hedef, ödül +3 çark ve +1 can'],['🎨','3 yeni tema: Galaksi, Çöl, Şeker'],['🏅','8 yeni başarım'],['📖','Yeni Nasıl Oynanır: her oyun için ayrı sekme'],['🛡️','Daha sağlam kayıt ve güvenli güncelleme']],
+       next:[['🧘','Zen modu: acelesiz kule dizme'],['🍎','iPhone sürümü'],['🏬','Google Play’de yayın']] },
+  en:{ done:[['🔢','New game: Number Tower, a 2048-style puzzle'],['🏆','Weekly Challenge: a new goal every week, reward +3 spins and +1 life'],['🎨','3 new themes: Galaxy, Desert, Candy'],['🏅','8 new achievements'],['📖','New How to Play: a tab for every game'],['🛡️','More robust saves and safer updates']],
+       next:[['🧘','Zen mode: relaxed stacking'],['🍎','iPhone version'],['🏬','Release on Google Play']] }
 };
-const APP_NEWS = '1.6.3';
+const APP_NEWS = '1.7.0';
 const newsUnseen = () => store.get('newsSeen', '') !== APP_NEWS;
 function renderNews() {
   const t = T[lang];
@@ -2849,6 +3034,7 @@ $('onbView').style.touchAction = 'pan-y';
 function handleBack() {
   const app = window.Capacitor?.Plugins?.App;
   if (!$('onb').hidden) { if (onbPage > 0) onbGo(-1); else closeOnb(false); }
+  else if (!$('puz').hidden) closePuzzle();
   else if (!$('snake').hidden) { if (sn && sn.state === 'play') snakePause(); else closeSnake(); }
   else if (!$('sheet').hidden) closeSheet();
   else if (!$('hub').hidden) closeHub();
@@ -2872,6 +3058,7 @@ window.addEventListener('keydown', e => {
     else if (e.code === 'ArrowLeft') onbGo(-1);
     return;
   }
+  if (!$('puz').hidden) { const m = {ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'D'}[e.code]; if (m) { e.preventDefault(); puzMove(m); } else if (e.code === 'Escape') closePuzzle(); return; }
   if (!$('snake').hidden) { snakeKey(e); return; }
   if (!$('hub').hidden) { if (e.code === 'Escape') closeHub(); return; }
   if (!$('sheet').hidden) { if (e.code === 'Escape') closeSheet(); return; }
@@ -2892,7 +3079,7 @@ window.addEventListener('resize', resize);
 /* ---------- Otomatik güncelleme (yalnızca telefonda) ----------
    GitHub'daki guncelleme/version.json daha yeni bir sürüm gösterirse arka planda indirir;
    oyun bir sonraki açılışta (veya arka plana alınıp dönüldüğünde) yeni sürümle gelir. */
-const WEB_VERSION = 18;
+const WEB_VERSION = 19;
 const UPDATE_URL = 'https://raw.githubusercontent.com/mustafasahbaz/solis-stack/main/guncelleme/version.json';
 async function checkUpdate() {
   const updater = window.Capacitor?.Plugins?.CapacitorUpdater;
@@ -2904,7 +3091,9 @@ async function checkUpdate() {
     if (!res.ok) return;
     const info = await res.json();
     checkPlayUpdate(info);
-    if (!(info.version > WEB_VERSION)) return;
+    if (!Number.isInteger(info.version) || !(info.version > WEB_VERSION)) return;
+    // Güvenlik: paket yalnızca kendi GitHub deposundan ve sağlama toplamıyla indirilir
+    if (typeof info.url !== 'string' || !info.url.startsWith('https://raw.githubusercontent.com/mustafasahbaz/solis-stack/') || typeof info.checksum !== 'string' || info.checksum.length < 32) return;
     const version = String(info.version);
     const { bundles } = await updater.list();
     let bundle = bundles.find(b => b.version === version);
