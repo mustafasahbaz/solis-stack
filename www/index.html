@@ -448,6 +448,7 @@
 <div class="modal-bg" id="themeModal" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="themeTitle">
     <div class="modal-head">
+      <button class="close-btn back-btn" id="btnThemeBack" aria-label="Geri" hidden>‹</button>
       <h3 id="themeTitle" data-t="themeTitle">Tema</h3>
       <button class="close-btn" id="btnCloseThemes" aria-label="Kapat">✕</button>
     </div>
@@ -494,7 +495,7 @@
       </div>
       <div class="signature">
       <div id="signatureText"><strong>YigAs Teknoloji</strong> tarafından 🧡 ile üretildi</div>
-      <span class="ver-tag" id="verText">Sürüm 1.8.0</span>
+      <span class="ver-tag" id="verText">Sürüm 1.8.1</span>
       </div>
     </section>
 
@@ -652,6 +653,7 @@
 <div class="modal-bg" id="sheet" hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <div class="modal-head">
+      <button class="close-btn back-btn" id="btnSheetBack" aria-label="Geri" hidden>‹</button>
       <h3 id="sheetTitle"></h3>
       <button class="close-btn" id="btnCloseSheet" aria-label="Kapat">✕</button>
     </div>
@@ -832,6 +834,9 @@
   #drawer .modal-head{gap:10px}
   #drawer .modal-head h3{flex:1;text-align:center}
   .back-btn{font-size:22px;line-height:1}
+  .close-btn[hidden]{display:none}
+  #sheet .modal-head,#themeModal .modal-head{gap:10px}
+  #sheet .modal-head h3,#themeModal .modal-head h3{flex:1}
   .prof{margin-bottom:14px}
   .prof .stat-hero{margin-bottom:8px}
   .pr-stats{display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:9px 4px}
@@ -940,7 +945,7 @@ const T = {
     replayIntro:'Tanıtımı Tekrar İzle',skip:'Geç',next:'İleri',startGame:'Oyuna Başla',shieldLocked:'🔒 Son Şans · 10. kat',
     onb1:'Işığa doğru kendi kuleni inşa et',onb2:'Blokları tam hizada bırak; üst üste 3 tam isabet bloğunu genişletir. Kule yükseldikçe ve seviye atladıkça hızlanır. 5 tam isabette alevler çıkar, 10’da maviye döner! ⏸ ile istediğin an duraklat.',
     onb3:'Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans seni 1 kez kurtarır; yandığında canınla devam edebilirsin!',
-    onb4:'Ana ekrandaki tema düğmesinden Galaksi, Çöl ve Şeker gibi temaları seç, ses paketini ayarla, Sayı Kulesi ile zekanı dene. Her gün Günün Kulesi’nde yeni bir görev seni bekliyor! Menüdeki Nasıl Oynanır’da her oyunun kısa rehberi var.',resumeGame:'Devam Et',version:'Sürüm 1.8.0',speedUp:'Hızlanıyor!',blueFire:'MAVİ ALEV ×2!',shareStats:'İstatistik Kartını Paylaş',statsTitle:'İstatistik Kartın',posterStats:'İSTATİSTİKLERİM',posterBest:'EN İYİ SKORUM',statRank:'Rütbe',statWeek:'Son 7 gün',statGamesWord:'oyun',statToNext:'sonraki rütbeye',statsShareText:'Solis Stack’te istatistiklerim bunlar! Sen de dene, bakalım beni geçebilecek misin? 🏗️',fmtSquare:'Kare',fmtStory:'Hikaye',featTower:'Kule',featSnake:'Yılan',featWheel:'Çark',featDaily:'Günlük',packLabel:'Ses Paketi',pack_bell:'Çan',pack_piano:'Piyano',pack_retro:'Retro',notifTimeLabel:'Bildirim Saati',themeTitle:'Tema',fireStart:'Ateş Başlangıcı',xp:'Rütbe Puanı',boostFire:'Ateş Başlangıcı aktif!',updTitle:'Yeni sürüm var! 🎉',updText:'Solis Stack’in yeni bir sürümü Google Play’de hazır. Güncelleyince en yeni özellikleri ve düzeltmeleri alırsın.',updBtn:'Google Play’de Güncelle',updLater:'Sonra'
+    onb4:'Ana ekrandaki tema düğmesinden Galaksi, Çöl ve Şeker gibi temaları seç, ses paketini ayarla, Sayı Kulesi ile zekanı dene. Her gün Günün Kulesi’nde yeni bir görev seni bekliyor! Menüdeki Nasıl Oynanır’da her oyunun kısa rehberi var.',resumeGame:'Devam Et',version:'Sürüm 1.8.1',speedUp:'Hızlanıyor!',blueFire:'MAVİ ALEV ×2!',shareStats:'İstatistik Kartını Paylaş',statsTitle:'İstatistik Kartın',posterStats:'İSTATİSTİKLERİM',posterBest:'EN İYİ SKORUM',statRank:'Rütbe',statWeek:'Son 7 gün',statGamesWord:'oyun',statToNext:'sonraki rütbeye',statsShareText:'Solis Stack’te istatistiklerim bunlar! Sen de dene, bakalım beni geçebilecek misin? 🏗️',fmtSquare:'Kare',fmtStory:'Hikaye',featTower:'Kule',featSnake:'Yılan',featWheel:'Çark',featDaily:'Günlük',packLabel:'Ses Paketi',pack_bell:'Çan',pack_piano:'Piyano',pack_retro:'Retro',notifTimeLabel:'Bildirim Saati',themeTitle:'Tema',fireStart:'Ateş Başlangıcı',xp:'Rütbe Puanı',boostFire:'Ateş Başlangıcı aktif!',updTitle:'Yeni sürüm var! 🎉',updText:'Solis Stack’in yeni bir sürümü Google Play’de hazır. Güncelleyince en yeni özellikleri ve düzeltmeleri alırsın.',updBtn:'Google Play’de Güncelle',updLater:'Sonra'
   },
   en:{
     dailyTower:"Tower of the Day",
@@ -1021,7 +1026,7 @@ const T = {
     replayIntro:'Watch Intro Again',skip:'Skip',next:'Next',startGame:'Start Game',shieldLocked:'🔒 Last Chance · floor 10',
     onb1:'Build your own tower toward the light',onb2:'Drop blocks in line; 3 perfect drops widen your block. The tower speeds up as it rises and as you level up. 5 perfect drops light flames, 10 turn them blue! Pause any time with ⏸.',
     onb3:'The Gold Block on every 7th floor gives +3. After floor 10 Last Chance saves you once, and you can use a life to continue when you fall!',
-    onb4:'Pick themes like Galaxy, Desert and Candy from the theme button on the home screen, set a sound pack, try Number Tower. Tower of the Day brings a new challenge every day! How to Play in the menu has a short guide for each game.',resumeGame:'Continue',version:'Version 1.8.0',speedUp:'Faster!',blueFire:'BLUE FLAME ×2!',shareStats:'Share Stats Card',statsTitle:'Your Stats Card',posterStats:'MY STATS',posterBest:'MY BEST SCORE',statRank:'Rank',statWeek:'Last 7 days',statGamesWord:'games',statToNext:'to next rank',statsShareText:'These are my Solis Stack stats! Try it and see if you can beat me 🏗️',fmtSquare:'Square',fmtStory:'Story',featTower:'Tower',featSnake:'Snake',featWheel:'Wheel',featDaily:'Daily',packLabel:'Sound Pack',pack_bell:'Bell',pack_piano:'Piano',pack_retro:'Retro',notifTimeLabel:'Reminder Time',themeTitle:'Theme',fireStart:'Fire Start',xp:'Rank Points',boostFire:'Fire Start active!',updTitle:'A new version is out! 🎉',updText:'A new version of Solis Stack is ready on Google Play. Update to get the latest features and fixes.',updBtn:'Update on Google Play',updLater:'Later'
+    onb4:'Pick themes like Galaxy, Desert and Candy from the theme button on the home screen, set a sound pack, try Number Tower. Tower of the Day brings a new challenge every day! How to Play in the menu has a short guide for each game.',resumeGame:'Continue',version:'Version 1.8.1',speedUp:'Faster!',blueFire:'BLUE FLAME ×2!',shareStats:'Share Stats Card',statsTitle:'Your Stats Card',posterStats:'MY STATS',posterBest:'MY BEST SCORE',statRank:'Rank',statWeek:'Last 7 days',statGamesWord:'games',statToNext:'to next rank',statsShareText:'These are my Solis Stack stats! Try it and see if you can beat me 🏗️',fmtSquare:'Square',fmtStory:'Story',featTower:'Tower',featSnake:'Snake',featWheel:'Wheel',featDaily:'Daily',packLabel:'Sound Pack',pack_bell:'Bell',pack_piano:'Piano',pack_retro:'Retro',notifTimeLabel:'Reminder Time',themeTitle:'Theme',fireStart:'Fire Start',xp:'Rank Points',boostFire:'Fire Start active!',updTitle:'A new version is out! 🎉',updText:'A new version of Solis Stack is ready on Google Play. Update to get the latest features and fixes.',updBtn:'Update on Google Play',updLater:'Later'
   }
 };
 
@@ -1774,7 +1779,7 @@ function applyTheme() {
   r.setProperty('--panel', th.panel); r.setProperty('--accent', th.accent); r.setProperty('--accent-ink', th.ink);
   document.body.style.background = document.documentElement.style.background = th.sky[0];
   document.querySelectorAll('.theme').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === themeName));
-  if ($('themeNow')) $('themeNow').textContent = T[lang][themeName] || '';
+  if ($('themeNow')) $('themeNow').textContent = T[lang].themeTitle + ': ' + (T[lang][themeName] || '');
 }
 function applySound() {
   $('waves').style.display = muted ? 'none' : '';
@@ -1823,8 +1828,12 @@ function setDView(v) {
   $('drawerTitle').textContent = titles[v] || t.drawerTitle;
   const m = $('drawer').querySelector('.modal'); if (m) m.scrollTop = 0;
 }
-function openThemes() { $('drawer').hidden = true; $('themeModal').hidden = false; }
-function closeThemes() { $('themeModal').hidden = true; }
+function openThemes() { themeFromDrawer = !$('drawer').hidden; $('btnThemeBack').hidden = !themeFromDrawer; $('drawer').hidden = true; $('themeModal').hidden = false; }
+function closeThemes(back) {
+  $('themeModal').hidden = true;
+  const was = themeFromDrawer; themeFromDrawer = false;
+  if (back === true && was) openDrawer();
+}
 function closeDrawer() {
   $('drawer').hidden = true;
   paused = false;
@@ -1846,7 +1855,8 @@ $('rowSettings').onclick = () => setDView('settings');
 $('rowFaq').onclick = () => setDView('faq');
 $('rowThemes').onclick = openThemes;
 $('btnThemes').onclick = openThemes;
-$('btnCloseThemes').onclick = closeThemes;
+$('btnCloseThemes').onclick = () => closeThemes();
+$('btnThemeBack').onclick = () => closeThemes(true);
 $('themeModal').onclick = e => { if (e.target === $('themeModal')) closeThemes(); };
 $('btnResume').onclick = closeDrawer;
 $('drawer').onclick = e => { if (e.target === $('drawer')) closeDrawer(); };
@@ -1854,7 +1864,7 @@ $('drawer').onclick = e => { if (e.target === $('drawer')) closeDrawer(); };
 document.querySelectorAll('.theme').forEach(b => b.onclick = () => {
   if (!themeOpen(b.dataset.theme)) { initAudio(); tone(200, {dur:.15, vol:.2}); return; }
   themeName = b.dataset.theme; store.set('theme', themeName); applyTheme(); initAudio(); tone(660, {dur:.15, vol:.15});
-  setTimeout(closeThemes, 260);
+  setTimeout(() => closeThemes(), 260);
 });
 $('btnStart').onclick = () => { newRecord = false; start('normal'); };
 $('btnTime').onclick = () => { closeHub(); newRecord = false; start('time'); };
@@ -2051,16 +2061,26 @@ document.querySelectorAll('.theme').forEach(b => {
 
 /* ---------- Açılır sayfa (çark, görev, başarımlar, mesaj) ---------- */
 let sheetKind = null, spinning = false;
+let sheetFromDrawer = false, themeFromDrawer = false;
 function openSheet(kind) {
+  if (!$('drawer').hidden) sheetFromDrawer = true;
+  else if ($('sheet').hidden) sheetFromDrawer = false;
   sheetKind = kind;
   stopCountdown();
   if (state === 'play') paused = true;
   $('drawer').hidden = true;
   $('sheet').hidden = false;
   renderSheet();
+  $('btnSheetBack').hidden = !sheetFromDrawer;
 }
-function closeSheet() {
+/* back=true: bir adım geri (menüden açıldıysa menüye dön); back=false: tamamen kapat */
+function closeSheet(back) {
   if (spinning) return;
+  if (back === true && sheetFromDrawer && sheetKind !== 'update') {
+    sheetFromDrawer = false; $('sheet').hidden = true; sheetKind = null; $('btnSheetBack').hidden = true;
+    openDrawer(); return;
+  }
+  sheetFromDrawer = false;
   if (sheetKind === 'update') store.set('updAt', String(Date.now()));
   // Günlük ödülden sonra, güncelleme gelmişse yenilikler bir kez gösterilir
   if (sheetKind === 'daily' && state === 'menu' && newsUnseen()) { openNews(); return; }
@@ -2290,7 +2310,7 @@ function renderBackup() {
     location.reload();
   };
 }
-$('btnPrivacy').onclick = () => { $('drawer').hidden = true; openSheet('privacy'); };
+$('btnPrivacy').onclick = () => openSheet('privacy');
 function renderPrivacy() {
   $('sheetTitle').textContent = T[lang].privacy;
   $('sheetBody').innerHTML = '<div class="how-box"><p id="privacyText"></p></div>';
@@ -2301,7 +2321,7 @@ $('drawerPackBtn').onclick = () => {
   store.set('pack', pack); updateDrawerUI(); initAudio(); sfx.perfect(3); sfx.place();
 };
 $('drawerMusicBtn').onclick = () => { musicOn = !musicOn; store.set('music', musicOn ? '1' : '0'); updateDrawerUI(); wakeMusic(); syncMusic(); };
-$('btnBackup').onclick = () => { $('drawer').hidden = true; openSheet('backup'); };
+$('btnBackup').onclick = () => { openSheet('backup'); };
 
 /* Geliştiriciye mesaj: e-posta uygulaması açılmadan gönderilir */
 const FEEDBACK_URL = 'https://formsubmit.co/ajax/mustafa@mustafasahbaz.com';
@@ -2424,8 +2444,8 @@ const STORE_URL = '';
 const shareText = () => (posterKind === 'invite' ? T[lang].inviteText : posterKind === 'stats' ? T[lang].statsShareText : T[lang].shareText.replace('{s}', score).replace('{f}', blocks.length - 1)) + (STORE_URL ? ' ' + STORE_URL : '');
 const hasPlugin = name => !!window.Capacitor?.isPluginAvailable?.(name);
 function shareScore() { posterKind = 'score'; posterUrl = makePoster('score'); openSheet('poster'); }
-function shareApp() { posterKind = 'invite'; posterUrl = makePoster('invite'); $('drawer').hidden = true; openSheet('poster'); }
-function shareStats() { posterKind = 'stats'; posterUrl = makePoster('stats'); $('drawer').hidden = true; openSheet('poster'); }
+function shareApp() { posterKind = 'invite'; posterUrl = makePoster('invite'); openSheet('poster'); }
+function shareStats() { posterKind = 'stats'; posterUrl = makePoster('stats'); openSheet('poster'); }
 async function sendPoster() {
   const state = $('shareState');
   try {
@@ -2562,7 +2582,8 @@ $('btnDaily').onclick = () => { closeHub(); if (meta.loginStreak) openSheet('dai
 function openNews() { store.set('newsSeen', APP_NEWS); openSheet('news'); }
 $('btnNews').onclick = openNews;
 $('btnContact').onclick = () => openSheet('write');
-$('btnCloseSheet').onclick = closeSheet;
+$('btnCloseSheet').onclick = () => closeSheet();
+$('btnSheetBack').onclick = () => closeSheet(true);
 $('sheet').onclick = e => { if (e.target === $('sheet') && sheetKind !== 'write' && sheetKind !== 'backup') closeSheet(); };
 $('btnShare').onclick = shareScore;
 $('btnShareApp').onclick = shareApp;
@@ -2733,12 +2754,12 @@ async function maybeReview() {
 
 /* Yenilikler: her sürümde yalnızca bu listeler yenilenir */
 const NEWS = {
-  tr:{ done:[['✨','Yepyeni, sade ana ekran'],['👤','Profil tarzı yeni menü: İstatistik, Tema ve Ayarlar tek yerde'],['🎡','Yenilenen Şans Çarkı: daha az can, yeni ödüller (🔥 Ateş Başlangıcı, ⭐ Rütbe Puanı)'],['🐍','Yılan: NOS tuşu ok tuşlarından ayrıldı, büyük ve rahat'],['🚀','Açılışta Solis Stack logo animasyonu'],['📱','Tüm iPhone ve Android ekran boyutlarına uyum']],
+  tr:{ done:[['✨','Yepyeni, sade ana ekran'],['👤','Profil tarzı yeni menü: İstatistik, Tema ve Ayarlar tek yerde'],['🎡','Yenilenen Şans Çarkı: daha az can, yeni ödüller (🔥 Ateş Başlangıcı, ⭐ Rütbe Puanı)'],['🐍','Yılan: NOS tuşu ok tuşlarından ayrıldı, büyük ve rahat'],['🔊','iPhone’da ses kesilmesi düzeltildi'],['🚀','Açılışta Solis Stack logo animasyonu'],['↩️','Menüdeki sayfalara geri düğmesi: Tema, Yenilikler, Nasıl Oynanır ve diğerleri'],['📱','Tüm iPhone ve Android ekran boyutlarına uyum']],
        next:[['🧘','Zen modu: acelesiz kule dizme'],['🍎','App Store’da yayın'],['🏬','Google Play’de yayın']] },
-  en:{ done:[['✨','Brand-new, clean home screen'],['👤','Profile-style menu: Stats, Theme and Settings in one place'],['🎡','Reworked Lucky Wheel: fewer lives, new prizes (🔥 Fire Start, ⭐ Rank Points)'],['🐍','Snake: the NOS button is now separate from the arrows, big and easy'],['🚀','Solis Stack logo animation on launch'],['📱','Fits every iPhone and Android screen size']],
+  en:{ done:[['✨','Brand-new, clean home screen'],['👤','Profile-style menu: Stats, Theme and Settings in one place'],['🎡','Reworked Lucky Wheel: fewer lives, new prizes (🔥 Fire Start, ⭐ Rank Points)'],['🐍','Snake: the NOS button is now separate from the arrows, big and easy'],['🔊','Fixed sound cutting out on iPhone'],['🚀','Solis Stack logo animation on launch'],['↩️','Back button on menu pages: Theme, What’s New, How to Play and more'],['📱','Fits every iPhone and Android screen size']],
        next:[['🧘','Zen mode: relaxed stacking'],['🍎','Release on the App Store'],['🏬','Release on Google Play']] }
 };
-const APP_NEWS = '1.8.0';
+const APP_NEWS = '1.8.1';
 const newsUnseen = () => store.get('newsSeen', '') !== APP_NEWS;
 function renderNews() {
   const t = T[lang];
@@ -3149,9 +3170,9 @@ function handleBack() {
   if (!$('onb').hidden) { if (onbPage > 0) onbGo(-1); else closeOnb(false); }
   else if (!$('puz').hidden) closePuzzle();
   else if (!$('snake').hidden) { if (sn && sn.state === 'play') snakePause(); else closeSnake(); }
-  else if (!$('sheet').hidden) closeSheet();
+  else if (!$('sheet').hidden) closeSheet(true);
   else if (!$('hub').hidden) closeHub();
-  else if (!$('themeModal').hidden) closeThemes();
+  else if (!$('themeModal').hidden) closeThemes(true);
   else if (!$('drawer').hidden) { if ($('drawer').dataset.view !== 'main') setDView('main'); else closeDrawer(); }
   else if (state === 'play') openSheet('pause');
   else if (state === 'over') toMenu();
@@ -3175,8 +3196,8 @@ window.addEventListener('keydown', e => {
   if (!$('puz').hidden) { const m = {ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'D'}[e.code]; if (m) { e.preventDefault(); puzMove(m); } else if (e.code === 'Escape') closePuzzle(); return; }
   if (!$('snake').hidden) { snakeKey(e); return; }
   if (!$('hub').hidden) { if (e.code === 'Escape') closeHub(); return; }
-  if (!$('sheet').hidden) { if (e.code === 'Escape') closeSheet(); return; }
-  if (e.code === 'Escape' && !$('themeModal').hidden) { closeThemes(); return; }
+  if (!$('sheet').hidden) { if (e.code === 'Escape') closeSheet(true); return; }
+  if (e.code === 'Escape' && !$('themeModal').hidden) { closeThemes(true); return; }
   if (e.code === 'Escape' && !$('drawer').hidden) { if ($('drawer').dataset.view !== 'main') setDView('main'); else closeDrawer(); return; }
   if (paused || !$('drawer').hidden) return;
   if (e.code !== 'Space' && e.code !== 'Enter') return;
@@ -3194,7 +3215,7 @@ window.addEventListener('resize', resize);
 /* ---------- Otomatik güncelleme (yalnızca telefonda) ----------
    GitHub'daki guncelleme/version.json daha yeni bir sürüm gösterirse arka planda indirir;
    oyun bir sonraki açılışta (veya arka plana alınıp dönüldüğünde) yeni sürümle gelir. */
-const WEB_VERSION = 21;
+const WEB_VERSION = 22;
 const UPDATE_URL = 'https://raw.githubusercontent.com/mustafasahbaz/solis-stack/main/guncelleme/version.json';
 async function checkUpdate() {
   const updater = window.Capacitor?.Plugins?.CapacitorUpdater;
