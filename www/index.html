@@ -61,6 +61,7 @@
         </svg>
       </button>
     </div>
+    <div class="pill" id="themePill"><button id="btnThemes" aria-label="Tema" style="font-size:16px">🎨</button></div>
   </div>
   <div class="right-tools">
     <div class="best"><small data-t="best">En İyi</small><b id="best">0</b></div>
@@ -410,7 +411,16 @@
     <div><b id="stFloor">0</b><small data-t="bestFloor">En Yüksek Kat</small></div>
     <div><b id="stGames">0</b><small data-t="gamesPlayed">Oyun</small></div>
   </div>
-  <button class="theme-btn" id="btnThemes" aria-label="Tema">🎨 <span id="themeNow"></span> <i>›</i></button>
+  <div class="hero-game" aria-hidden="true">
+    <svg class="mini-tower" viewBox="0 0 80 64" width="72" height="58">
+      <g id="mtBase">
+        <path d="M14 50l26 9 26-9v-12l-26 9-26-9z" fill="#c9503f"/><path d="M40 47v12l26-9v-12z" fill="#e06a4a"/><path d="M14 38l26 9 26-9-26-9z" fill="#ff9b6b"/>
+        <path d="M14 38l26 9 26-9v-12l-26 9-26-9z" fill="#d9663f"/><path d="M40 35v12l26-9v-12z" fill="#f08a52"/><path d="M14 26l26 9 26-9-26-9z" fill="#ffc07d"/>
+      </g>
+      <g class="mt-swing"><path d="M14 26l26 9 26-9v-12l-26 9-26-9z" fill="#c8527f"/><path d="M40 23v12l26-9v-12z" fill="#e3709a"/><path d="M14 14l26 9 26-9-26-9z" fill="#ffa6c4"/></g>
+    </svg>
+    <div class="hg-text"><b data-t="heroTitle">Kule Oyunu</b><small data-t="heroSub">Blokları tam üst üste bırak, kuleni göğe çıkar</small></div>
+  </div>
   <button id="btnContinueSave" hidden></button>
   <button class="cta" id="btnStart" data-t="startGame">Oyuna Başla</button>
   <div class="lives-line" id="livesLine"></div>
@@ -495,7 +505,7 @@
       </div>
       <div class="signature">
       <div id="signatureText"><strong>YigAs Teknoloji</strong> tarafından 🧡 ile üretildi</div>
-      <span class="ver-tag" id="verText">Sürüm 1.9.1</span>
+      <span class="ver-tag" id="verText">Sürüm 1.9.3</span>
       </div>
     </section>
 
@@ -519,8 +529,8 @@
     </div>
 
     <div class="menu-row">
-      <span>🎵 <i data-t="music" style="font-style:normal">Sakin Müzik</i></span>
-      <button class="toggle-btn" id="drawerMusicBtn">Açık</button>
+      <span>🎵 <i data-t="music" style="font-style:normal">Müzik</i></span>
+      <button class="pick-btn" id="drawerMusicBtn">Sakin</button>
     </div>
 
     <div class="menu-row">
@@ -817,6 +827,13 @@
   /* ---- 1.8.0: sadeleşmiş ana ekran + profil tarzı menü ---- */
   #btnOpenDrawer{position:relative}
   .mdot{position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:99px;background:#ff5c7a;border:1.5px solid rgba(255,255,255,.85)}
+  .hero-game{flex:none;width:min(340px,100%);display:flex;align-items:center;gap:12px;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:8px 14px;text-align:left}
+  .hero-game .hg-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+  .hero-game b{font-size:15px;font-weight:900;letter-spacing:.04em}
+  .hero-game small{font-size:11.5px;opacity:.82;line-height:1.3}
+  .mini-tower{flex:none;overflow:visible}
+  .mini-tower .mt-swing{animation:mtSwing 2.2s ease-in-out infinite}
+  @keyframes mtSwing{0%,100%{transform:translateX(-9px)}50%{transform:translateX(9px)}}
   .theme-btn{flex:none;width:min(340px,100%);display:flex;align-items:center;justify-content:center;gap:8px;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;font-size:13.5px;font-weight:800;color:var(--ink);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
   .theme-btn i{font-style:normal;opacity:.7;font-size:18px;line-height:1}
   .theme-btn:active{transform:scale(.97)}
@@ -936,7 +953,7 @@ const T = {
     onb7:'Yılbaşı temasında kuleye kar yağar, sakin müzik eşlik eder, her gün sürpriz hediye var. Skorunu ve oyunu arkadaşlarınla paylaş!',
     posterTitle:'Skor Posterin',posterScore:'SKORUM',posterFloors:'kat',posterDare:'Sen kaç kat çıkabilirsin?',sharePick:'Paylaş',shareWhere:'Nerede paylaşmak istersin?',needNewApp:'Resim paylaşmak için uygulamanın yeni sürümünü yüklemen gerekiyor.',shareFail:'Paylaşılamadı, tekrar dene.',
     gShare:'Paylaş',shareApp:'Uygulamayı Paylaş',soon:'Yakında',inviteTop:'Gel, sen de oyna!',inviteBig1:'KAÇ KAT',inviteBig2:'ÇIKARSIN?',inviteSub:'Kule dizme · Yılan · Günlük ödüller',inviteText:'Solis Stack’i dene! Bakalım kaç kat çıkacaksın? Yakında Google Play ve App Store’da.',
-    music:'Sakin Müzik',privacy:'Gizlilik ve KVKK',faqTitle:'Sık Sorulan Sorular',padLabel:'Tuşlar',pad_mid:'Normal',pad_big:'Büyük',pad_off:'Kaydırma',
+    music:'Müzik',music_calm:'Sakin',music_dream:'Rüya',music_night:'Gece',music_bells:'Çan',music_off:'Kapalı',privacy:'Gizlilik ve KVKK',faqTitle:'Sık Sorulan Sorular',padLabel:'Tuşlar',pad_mid:'Normal',pad_big:'Büyük',pad_off:'Kaydırma',
     privacyText:'Veri sorumlusu: Mustafa ŞAHBAZ (YigAs Teknoloji), mustafa@mustafasahbaz.com\n\nSkorların ve ayarların yalnızca telefonunda tutulur. Üyelik, reklam ve takip yoktur.\n\n“Geliştiriciye Yaz” ile gönderirsen: mesajın, istersen yazdığın iletişim bilgisi, uygulama sürümü ve dil; geri bildirimini değerlendirmek ve yanıt vermek amacıyla, senin isteğinle, FormSubmit (yurt dışı) hizmeti üzerinden e-posta olarak iletilir.\n\nHatırlatma bildirimleri telefonunda oluşturulur; bunun için hiçbir veri gönderilmez.\n\nGüncelleme kontrolü sırasında GitHub IP adresini görebilir.\n\nKVKK 11. madde haklarını (bilgi alma, düzeltme, silme, itiraz) yukarıdaki adrese yazarak kullanabilirsin.',
     faqText:'• İnternet gerekir mi?\nHayır. Yalnızca güncelleme ve mesaj göndermek için gerekir.\n\n• Ücretli mi?\nHayır. Reklam ve satın alma yok; çark da ücretsiz.\n\n• Rekorlarım silinir mi?\nUygulamayı silersen evet. Önce “İlerlemeyi Yedekle” ile kod al.\n\n• Derin Okyanus nasıl açılır?\nTüm oyunlarda toplam 100 tam isabet yap. Üst üste olması gerekmez.',
     spinning:'Dönüyor…',onbT2:'Tam zamanında bırak',onbT3:'Altın blok ve Son Şans',onbT4:'Her gün yeni ödül',onbT5:'Yılan oyunu',onbT6:'Kış geldi!',onbT7:'Temanı seç',
@@ -945,7 +962,7 @@ const T = {
     replayIntro:'Tanıtımı Tekrar İzle',skip:'Geç',next:'İleri',startGame:'Oyuna Başla',shieldLocked:'🔒 Son Şans · 10. kat',
     onb1:'Işığa doğru kendi kuleni inşa et',onb2:'Blokları tam hizada bırak; üst üste 3 tam isabet bloğunu genişletir. Kule yükseldikçe ve seviye atladıkça hızlanır. 5 tam isabette alevler çıkar, 10’da maviye döner! ⏸ ile istediğin an duraklat.',
     onb3:'Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans seni 1 kez kurtarır; yandığında canınla devam edebilirsin!',
-    onb4:'Ana ekrandaki tema düğmesinden Galaksi, Çöl ve Şeker gibi temaları seç, ses paketini ayarla, Sayı Kulesi ile zekanı dene. Her gün Günün Kulesi’nde yeni bir görev seni bekliyor! Menüdeki Nasıl Oynanır’da her oyunun kısa rehberi var.',resumeGame:'Devam Et',version:'Sürüm 1.9.1',speedUp:'Hızlanıyor!',blueFire:'MAVİ ALEV ×2!',shareStats:'İstatistik Kartını Paylaş',statsTitle:'İstatistik Kartın',posterStats:'İSTATİSTİKLERİM',posterBest:'EN İYİ SKORUM',statRank:'Rütbe',statWeek:'Son 7 gün',statGamesWord:'oyun',statToNext:'sonraki rütbeye',statsShareText:'Solis Stack’te istatistiklerim bunlar! Sen de dene, bakalım beni geçebilecek misin? 🏗️',fmtSquare:'Kare',fmtStory:'Hikaye',featTower:'Kule',featSnake:'Yılan',featWheel:'Çark',featDaily:'Günlük',packLabel:'Ses Paketi',pack_bell:'Çan',pack_piano:'Piyano',pack_retro:'Retro',notifTimeLabel:'Bildirim Saati',themeTitle:'Tema',fxLabel:'Arka Plan Efekti',fx_snow:'❄️ Kar',fx_rain:'🌧️ Yağmur',fx_confetti:'🎊 Konfeti',fx_stars:'✨ Yıldız',fx_petals:'🌸 Çiçek',fx_off:'Kapalı',fireStart:'Ateş Başlangıcı',xp:'Rütbe Puanı',boostFire:'Ateş Başlangıcı aktif!',updTitle:'Yeni sürüm var! 🎉',updText:'Solis Stack’in yeni bir sürümü Google Play’de hazır. Güncelleyince en yeni özellikleri ve düzeltmeleri alırsın.',updBtn:'Google Play’de Güncelle',updLater:'Sonra'
+    onb4:'Ana ekrandaki tema düğmesinden Galaksi, Çöl ve Şeker gibi temaları seç, ses paketini ayarla, Sayı Kulesi ile zekanı dene. Her gün Günün Kulesi’nde yeni bir görev seni bekliyor! Menüdeki Nasıl Oynanır’da her oyunun kısa rehberi var.',resumeGame:'Devam Et',version:'Sürüm 1.9.3',speedUp:'Hızlanıyor!',blueFire:'MAVİ ALEV ×2!',shareStats:'İstatistik Kartını Paylaş',statsTitle:'İstatistik Kartın',posterStats:'İSTATİSTİKLERİM',posterBest:'EN İYİ SKORUM',statRank:'Rütbe',statWeek:'Son 7 gün',statGamesWord:'oyun',statToNext:'sonraki rütbeye',statsShareText:'Solis Stack’te istatistiklerim bunlar! Sen de dene, bakalım beni geçebilecek misin? 🏗️',fmtSquare:'Kare',fmtStory:'Hikaye',featTower:'Kule',featSnake:'Yılan',featWheel:'Çark',featDaily:'Günlük',packLabel:'Ses Paketi',pack_bell:'Çan',pack_piano:'Piyano',pack_retro:'Retro',notifTimeLabel:'Bildirim Saati',themeTitle:'Tema',heroTitle:'Kule Oyunu',heroSub:'Blokları tam üst üste bırak, kuleni göğe çıkar',fxLabel:'Arka Plan Efekti',fx_snow:'❄️ Kar',fx_rain:'🌧️ Yağmur',fx_confetti:'🎊 Konfeti',fx_stars:'✨ Yıldız',fx_petals:'🌸 Çiçek',fx_off:'Kapalı',fireStart:'Ateş Başlangıcı',xp:'Rütbe Puanı',boostFire:'Ateş Başlangıcı aktif!',updTitle:'Yeni sürüm var! 🎉',updText:'Solis Stack’in yeni bir sürümü Google Play’de hazır. Güncelleyince en yeni özellikleri ve düzeltmeleri alırsın.',updBtn:'Google Play’de Güncelle',updLater:'Sonra'
   },
   en:{
     dailyTower:"Tower of the Day",
@@ -1017,7 +1034,7 @@ const T = {
     onb7:'Snow falls on your tower, calm music plays and there is a gift every day. Share your score and the game with friends!',
     posterTitle:'Your Score Poster',posterScore:'MY SCORE',posterFloors:'floors',posterDare:'How high can you stack?',sharePick:'Share',shareWhere:'Where do you want to share?',needNewApp:'Install the new app version to share pictures.',shareFail:'Could not share, try again.',
     gShare:'Share',shareApp:'Share the App',soon:'Coming soon',inviteTop:'Come and play!',inviteBig1:'HOW HIGH',inviteBig2:'CAN YOU GO?',inviteSub:'Block stacking · Snake · Daily rewards',inviteText:'Try Solis Stack! How high can you stack? Coming soon to Google Play and the App Store.',
-    music:'Calm Music',privacy:'Privacy',faqTitle:'FAQ',padLabel:'Controls',pad_mid:'Normal',pad_big:'Large',pad_off:'Swipe only',
+    music:'Music',music_calm:'Calm',music_dream:'Dream',music_night:'Night',music_bells:'Bells',music_off:'Off',privacy:'Privacy',faqTitle:'FAQ',padLabel:'Controls',pad_mid:'Normal',pad_big:'Large',pad_off:'Swipe only',
     privacyText:'Controller: Mustafa ŞAHBAZ (YigAs Teknoloji), mustafa@mustafasahbaz.com\n\nYour scores and settings stay on your phone. No accounts, ads or tracking.\n\nIf you use “Contact Developer”, your message, the optional contact detail, app version and language are emailed through FormSubmit (outside Türkiye) so your feedback can be handled and answered.\n\nReminder notifications are created on your phone; no data is sent for them.\n\nGitHub can see your IP address when the app checks for updates.\n\nYou may ask for access, correction or deletion by writing to the address above.',
     faqText:'• Do I need internet?\nNo. Only for updates and sending messages.\n\n• Is it paid?\nNo. No ads or purchases; the wheel is free.\n\n• Will I lose my records?\nYes if you uninstall. Get a code with “Back Up Progress” first.\n\n• How do I unlock Deep Ocean?\nMake 100 perfect drops in total. They need not be in a row.',
     spinning:'Spinning…',onbT2:'Drop it just right',onbT3:'Gold block and Last Chance',onbT4:'A new reward every day',onbT5:'Snake',onbT6:'Winter is here!',onbT7:'Pick your theme',
@@ -1026,7 +1043,7 @@ const T = {
     replayIntro:'Watch Intro Again',skip:'Skip',next:'Next',startGame:'Start Game',shieldLocked:'🔒 Last Chance · floor 10',
     onb1:'Build your own tower toward the light',onb2:'Drop blocks in line; 3 perfect drops widen your block. The tower speeds up as it rises and as you level up. 5 perfect drops light flames, 10 turn them blue! Pause any time with ⏸.',
     onb3:'The Gold Block on every 7th floor gives +3. After floor 10 Last Chance saves you once, and you can use a life to continue when you fall!',
-    onb4:'Pick themes like Galaxy, Desert and Candy from the theme button on the home screen, set a sound pack, try Number Tower. Tower of the Day brings a new challenge every day! How to Play in the menu has a short guide for each game.',resumeGame:'Continue',version:'Version 1.9.1',speedUp:'Faster!',blueFire:'BLUE FLAME ×2!',shareStats:'Share Stats Card',statsTitle:'Your Stats Card',posterStats:'MY STATS',posterBest:'MY BEST SCORE',statRank:'Rank',statWeek:'Last 7 days',statGamesWord:'games',statToNext:'to next rank',statsShareText:'These are my Solis Stack stats! Try it and see if you can beat me 🏗️',fmtSquare:'Square',fmtStory:'Story',featTower:'Tower',featSnake:'Snake',featWheel:'Wheel',featDaily:'Daily',packLabel:'Sound Pack',pack_bell:'Bell',pack_piano:'Piano',pack_retro:'Retro',notifTimeLabel:'Reminder Time',themeTitle:'Theme',fxLabel:'Background Effect',fx_snow:'❄️ Snow',fx_rain:'🌧️ Rain',fx_confetti:'🎊 Confetti',fx_stars:'✨ Stars',fx_petals:'🌸 Petals',fx_off:'Off',fireStart:'Fire Start',xp:'Rank Points',boostFire:'Fire Start active!',updTitle:'A new version is out! 🎉',updText:'A new version of Solis Stack is ready on Google Play. Update to get the latest features and fixes.',updBtn:'Update on Google Play',updLater:'Later'
+    onb4:'Pick themes like Galaxy, Desert and Candy from the theme button on the home screen, set a sound pack, try Number Tower. Tower of the Day brings a new challenge every day! How to Play in the menu has a short guide for each game.',resumeGame:'Continue',version:'Version 1.9.3',speedUp:'Faster!',blueFire:'BLUE FLAME ×2!',shareStats:'Share Stats Card',statsTitle:'Your Stats Card',posterStats:'MY STATS',posterBest:'MY BEST SCORE',statRank:'Rank',statWeek:'Last 7 days',statGamesWord:'games',statToNext:'to next rank',statsShareText:'These are my Solis Stack stats! Try it and see if you can beat me 🏗️',fmtSquare:'Square',fmtStory:'Story',featTower:'Tower',featSnake:'Snake',featWheel:'Wheel',featDaily:'Daily',packLabel:'Sound Pack',pack_bell:'Bell',pack_piano:'Piano',pack_retro:'Retro',notifTimeLabel:'Reminder Time',themeTitle:'Theme',heroTitle:'Tower Game',heroSub:'Stack the blocks perfectly and reach the sky',fxLabel:'Background Effect',fx_snow:'❄️ Snow',fx_rain:'🌧️ Rain',fx_confetti:'🎊 Confetti',fx_stars:'✨ Stars',fx_petals:'🌸 Petals',fx_off:'Off',fireStart:'Fire Start',xp:'Rank Points',boostFire:'Fire Start active!',updTitle:'A new version is out! 🎉',updText:'A new version of Solis Stack is ready on Google Play. Update to get the latest features and fixes.',updBtn:'Update on Google Play',updLater:'Later'
   }
 };
 
@@ -1118,7 +1135,10 @@ function tone(freq, {type = 'sine', dur = .25, vol = .25, delay = 0, slide = 0} 
   voice(freq, type, dur, vol, t, slide);
 }
 /* Sakin fon müziği: yumuşak akorlar ve seyrek çan sesleri */
-let musicOn = store.get('music', '1') === '1', musicBus = null, musicTimer = 0, chordNo = 0;
+const MUSIC_LIST = ['calm', 'dream', 'night', 'bells', 'off'];
+let musicStyle = store.get('musicStyle', '') || (store.get('music', '1') === '0' ? 'off' : 'calm');
+if (!MUSIC_LIST.includes(musicStyle)) musicStyle = 'calm';
+let musicOn = musicStyle !== 'off', musicBus = null, musicTimer = 0, chordNo = 0;
 const CHORDS = [[196, 246.94, 293.66, 369.99], [220, 261.63, 329.63, 392], [174.61, 220, 261.63, 329.63], [146.83, 220, 293.66, 369.99]];
 const BELLS = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
 function softNote(freq, start, dur, vol, rise) {
@@ -1131,9 +1151,23 @@ function softNote(freq, start, dur, vol, rise) {
 }
 function musicStep() {
   if (!musicBus || audio.state !== 'running') return;
-  const t = audio.currentTime + .05;
-  CHORDS[chordNo++ % CHORDS.length].forEach(f => softNote(f, t, 9.5, .045, 2.8));
-  for (let i = 0; i < 3; i++) softNote(BELLS[Math.floor(Math.random() * BELLS.length)], t + 1 + i * 2.1 + Math.random(), 2.6, .03, .06);
+  const t = audio.currentTime + .05, ch = CHORDS[chordNo++ % CHORDS.length], bell = () => BELLS[Math.floor(Math.random() * BELLS.length)];
+  if (musicStyle === 'dream') {
+    /* Rüya: akor üstünde yavaş, yumuşak arpej */
+    ch.forEach(f => softNote(f, t, 9.5, .03, 3.2));
+    for (let i = 0; i < 8; i++) softNote(ch[i % 4] * (i < 4 ? 2 : 4), t + .5 + i * .9, 3.2, .028, .15);
+  } else if (musicStyle === 'night') {
+    /* Gece: derin, boş pad ve çok seyrek tek nota */
+    softNote(ch[0] / 2, t, 10.5, .06, 3.5); softNote(ch[2] / 2, t, 10.5, .035, 3.8);
+    softNote(bell() / 2, t + 2 + Math.random() * 3, 3.6, .025, .2);
+  } else if (musicStyle === 'bells') {
+    /* Çanlar: parlak, aralıklı çan sesleri */
+    for (let i = 0; i < 6; i++) softNote(bell(), t + i * 1.2 + Math.random() * .5, 2.4, .035, .04);
+    softNote(ch[0], t, 7, .02, 2);
+  } else {
+    ch.forEach(f => softNote(f, t, 9.5, .045, 2.8));
+    for (let i = 0; i < 3; i++) softNote(bell(), t + 1 + i * 2.1 + Math.random(), 2.6, .03, .06);
+  }
 }
 function syncMusic() {
   const want = audio && musicOn && !muted && !document.hidden;
@@ -1228,7 +1262,7 @@ function start(nextMode = mode) {
 function toMenu() {
   stopCountdown(); $('btnHome').textContent = '🏠';
   state = 'menu'; paused = false; baseTower(true); mode = 'normal'; updateHud();
-  $('menu').hidden = false; $('over').hidden = true; $('homeWrap').hidden = true;
+  $('menu').hidden = false; $('over').hidden = true; $('homeWrap').hidden = true; $('themePill').hidden = false;
   $('hud').hidden = true; $('hint').hidden = true;
   refreshMenu();
 }
@@ -1369,7 +1403,7 @@ function resumeSaved() {
   state = 'play'; spawn(); showPlayUi(); updateHud(); startCountdown();
 }
 function showPlayUi() {
-  $('menu').hidden = true; $('over').hidden = true; $('homeWrap').hidden = false;
+  $('menu').hidden = true; $('over').hidden = true; $('homeWrap').hidden = false; $('themePill').hidden = true;
   $('hud').hidden = false; $('hint').hidden = false; $('btnHome').textContent = '⏸';
   $('toast').className = 'toast'; $('toast').textContent = '';
 }
@@ -1838,13 +1872,12 @@ function updateDrawerUI() {
   renderStats();
   $('notifRow').style.display = Notif() ? '' : 'none';
   const notif = store.get('notif', '') === '1';
-  $('notifTimeRow').style.display = Notif() && notif ? '' : 'none';
-  $('drawerNotifTimeBtn').textContent = String(NOTIF_HOURS.includes(Number(store.get('notifHour', '18'))) ? store.get('notifHour', '18') : 18).padStart(2, '0') + ':00';
+  $('notifTimeRow').style.display = 'none';
+  const nh = String(NOTIF_HOURS.includes(Number(store.get('notifHour', '18'))) ? store.get('notifHour', '18') : 18).padStart(2, '0') + ':00';
   $('drawerPackBtn').textContent = T[lang]['pack_' + pack];
-  $('drawerNotifBtn').textContent = notif ? T[lang].on : T[lang].off;
-  $('drawerNotifBtn').className = notif ? 'toggle-btn' : 'toggle-btn off';
-  $('drawerMusicBtn').textContent = musicOn ? T[lang].on : T[lang].off;
-  $('drawerMusicBtn').className = musicOn ? 'toggle-btn' : 'toggle-btn off';
+  $('drawerNotifBtn').textContent = notif ? nh : T[lang].off;
+  $('drawerNotifBtn').className = 'pick-btn';
+  $('drawerMusicBtn').textContent = T[lang]['music_' + musicStyle];
   $('drawerSnowBtn').textContent = T[lang]['fx_' + fxKind];
   const sBtn = $('drawerSoundBtn');
   sBtn.textContent = muted ? T[lang].off : T[lang].on;
@@ -1917,9 +1950,13 @@ $('btnContinueSave').onclick = resumeSaved;
 $('btnDailyTower').onclick = () => { closeHub(); start('daily'); };
 $('btnSkins').onclick = () => { closeHub(); openSheet('skins'); };
 $('statTabs').onclick = e => { const b = e.target.closest('button'); if (b) { statTab = b.dataset.tab; renderStats(); } };
+/* Hatırlatma: Kapalı → saatler (sırayla) → Kapalı */
 $('drawerNotifBtn').onclick = () => {
-  if (store.get('notif', '') === '1') { store.set('notif', '0'); planReminders(); updateDrawerUI(); }
-  else enableReminders();
+  if (store.get('notif', '') !== '1') { enableReminders(); return; }
+  const cur = NOTIF_HOURS.indexOf(Number(store.get('notifHour', '18')));
+  if (cur >= NOTIF_HOURS.length - 1) { store.set('notif', '0'); store.set('notifHour', String(NOTIF_HOURS[0])); }
+  else store.set('notifHour', String(NOTIF_HOURS[cur + 1]));
+  planReminders(); updateDrawerUI();
 };
 $('drawerNotifTimeBtn').onclick = () => {
   const cur = NOTIF_HOURS.indexOf(Number(store.get('notifHour', '18')));
@@ -2363,7 +2400,13 @@ $('drawerPackBtn').onclick = () => {
   pack = PACKS[(PACKS.indexOf(pack) + 1) % PACKS.length];
   store.set('pack', pack); updateDrawerUI(); initAudio(); sfx.perfect(3); sfx.place();
 };
-$('drawerMusicBtn').onclick = () => { musicOn = !musicOn; store.set('music', musicOn ? '1' : '0'); updateDrawerUI(); wakeMusic(); syncMusic(); };
+$('drawerMusicBtn').onclick = () => {
+  musicStyle = MUSIC_LIST[(MUSIC_LIST.indexOf(musicStyle) + 1) % MUSIC_LIST.length];
+  musicOn = musicStyle !== 'off'; store.set('musicStyle', musicStyle); store.set('music', musicOn ? '1' : '0');
+  /* çalan müziği hemen yeni stile çevir */
+  if (musicTimer) { clearInterval(musicTimer); musicTimer = 0; try { musicBus.disconnect(); } catch (e) {} musicBus = null; }
+  updateDrawerUI(); wakeMusic(); syncMusic();
+};
 $('btnBackup').onclick = () => { openSheet('backup'); };
 
 /* Geliştiriciye mesaj: e-posta uygulaması açılmadan gönderilir */
@@ -2797,12 +2840,12 @@ async function maybeReview() {
 
 /* Yenilikler: her sürümde yalnızca bu listeler yenilenir */
 const NEWS = {
-  tr:{ done:[['🕹️','Ana ekranda “Retro Oyunlar” kartı'],['✨','Arka plan efekti seçici: Kar, Yağmur, Konfeti, Yıldız, Çiçek (Ayarlar’da)'],['↩️','Menü sayfalarına geri düğmesi'],['🔊','iPhone’da ses kesilmesi düzeltildi'],['🎡','Yenilenen Şans Çarkı: yeni ödüller'],['🐍','Yılan: ayrı ve büyük NOS tuşu']],
+  tr:{ done:[['🎵','Müzik seçici: Sakin, Rüya, Gece, Çan veya Kapalı'],['🔔','Hatırlatma tek satırda: saat seç ya da Kapalı'],['🏗️','Ana ekranda hareketli “Kule Oyunu” kartı; tema düğmesi sol üste 🎨 oldu'],['🕹️','Ana ekranda “Retro Oyunlar” kartı'],['✨','Arka plan efekti seçici: Kar, Yağmur, Konfeti, Yıldız, Çiçek (Ayarlar’da)'],['↩️','Menü sayfalarına geri düğmesi'],['🔊','iPhone’da ses kesilmesi düzeltildi'],['🎡','Yenilenen Şans Çarkı: yeni ödüller'],['🐍','Yılan: ayrı ve büyük NOS tuşu']],
        next:[['🍎','App Store’da yayın'],['🏬','Google Play’de yayın']] },
-  en:{ done:[['🕹️','“Retro Games” card on the home screen'],['✨','Background effect picker: Snow, Rain, Confetti, Stars, Petals (in Settings)'],['↩️','Back button on menu pages'],['🔊','Fixed sound cutting out on iPhone'],['🎡','Reworked Lucky Wheel: new prizes'],['🐍','Snake: separate, big NOS button']],
+  en:{ done:[['🎵','Music picker: Calm, Dream, Night, Bells or Off'],['🔔','Reminders in one row: pick a time or Off'],['🏗️','Animated “Tower Game” card on the home screen; theme button moved to 🎨 at the top'],['🕹️','“Retro Games” card on the home screen'],['✨','Background effect picker: Snow, Rain, Confetti, Stars, Petals (in Settings)'],['↩️','Back button on menu pages'],['🔊','Fixed sound cutting out on iPhone'],['🎡','Reworked Lucky Wheel: new prizes'],['🐍','Snake: separate, big NOS button']],
        next:[['🍎','Release on the App Store'],['🏬','Release on Google Play']] }
 };
-const APP_NEWS = '1.9.1';
+const APP_NEWS = '1.9.3';
 const newsUnseen = () => store.get('newsSeen', '') !== APP_NEWS;
 function renderNews() {
   const t = T[lang];
@@ -3258,7 +3301,7 @@ window.addEventListener('resize', resize);
 /* ---------- Otomatik güncelleme (yalnızca telefonda) ----------
    GitHub'daki guncelleme/version.json daha yeni bir sürüm gösterirse arka planda indirir;
    oyun bir sonraki açılışta (veya arka plana alınıp dönüldüğünde) yeni sürümle gelir. */
-const WEB_VERSION = 24;
+const WEB_VERSION = 26;
 const UPDATE_URL = 'https://raw.githubusercontent.com/mustafasahbaz/solis-stack/main/guncelleme/version.json';
 async function checkUpdate() {
   const updater = window.Capacitor?.Plugins?.CapacitorUpdater;
