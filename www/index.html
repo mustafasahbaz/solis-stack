@@ -406,11 +406,12 @@
   </svg>
   <h1>SOLIS <b>STACK</b></h1>
   <p class="tag" data-t="tag">Işığa doğru yüksel. Üst üste 3 tam isabet bloğu genişletir; Altın Bloklar +3 puan verir.</p>
-  <div class="stats-card">
+  <div class="stats-card" hidden>
     <div><b id="stBest">0</b><small data-t="best">En İyi</small></div>
     <div><b id="stFloor">0</b><small data-t="bestFloor">En Yüksek Kat</small></div>
     <div><b id="stGames">0</b><small data-t="gamesPlayed">Oyun</small></div>
   </div>
+  <div class="play-card">
   <div class="hero-game" aria-hidden="true">
     <svg class="mini-tower" viewBox="0 0 80 64" width="72" height="58">
       <g id="mtBase">
@@ -424,6 +425,7 @@
   <button id="btnContinueSave" hidden></button>
   <button class="cta" id="btnStart" data-t="startGame">Oyuna Başla</button>
   <div class="lives-line" id="livesLine"></div>
+  </div>
   <div class="hubs">
     <button class="feature" id="btnGames"><span>🎮</span><i data-t="gamesCard" style="font-style:normal">Retro Oyunlar</i><small id="gamesSub"></small></button>
     <button class="feature" id="btnRewards"><span>🎁</span><i data-t="rewards" style="font-style:normal">Ödüller</i><small id="rewardSub"></small><em id="rewardBadge" hidden></em></button>
@@ -505,7 +507,7 @@
       </div>
       <div class="signature">
       <div id="signatureText"><strong>YigAs Teknoloji</strong> tarafından 🧡 ile üretildi</div>
-      <span class="ver-tag" id="verText">Sürüm 1.9.3</span>
+      <span class="ver-tag" id="verText">Sürüm 1.9.4</span>
       </div>
     </section>
 
@@ -827,7 +829,12 @@
   /* ---- 1.8.0: sadeleşmiş ana ekran + profil tarzı menü ---- */
   #btnOpenDrawer{position:relative}
   .mdot{position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:99px;background:#ff5c7a;border:1.5px solid rgba(255,255,255,.85)}
-  .hero-game{flex:none;width:min(340px,100%);display:flex;align-items:center;gap:12px;background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:8px 14px;text-align:left}
+  .play-card{flex:none;width:min(340px,100%);display:flex;flex-direction:column;align-items:center;gap:10px;background:var(--panel);border:1.5px solid var(--line);border-radius:24px;padding:14px 14px 12px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .play-card .cta{width:100%}
+  .play-card .lives-line{min-height:0}
+  .play-card .lives-line:empty{display:none}
+  #menu{gap:20px}
+  .hero-game{flex:none;width:100%;display:flex;align-items:center;gap:12px;text-align:left}
   .hero-game .hg-text{display:flex;flex-direction:column;gap:2px;min-width:0}
   .hero-game b{font-size:15px;font-weight:900;letter-spacing:.04em}
   .hero-game small{font-size:11.5px;opacity:.82;line-height:1.3}
@@ -962,7 +969,7 @@ const T = {
     replayIntro:'Tanıtımı Tekrar İzle',skip:'Geç',next:'İleri',startGame:'Oyuna Başla',shieldLocked:'🔒 Son Şans · 10. kat',
     onb1:'Işığa doğru kendi kuleni inşa et',onb2:'Blokları tam hizada bırak; üst üste 3 tam isabet bloğunu genişletir. Kule yükseldikçe ve seviye atladıkça hızlanır. 5 tam isabette alevler çıkar, 10’da maviye döner! ⏸ ile istediğin an duraklat.',
     onb3:'Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans seni 1 kez kurtarır; yandığında canınla devam edebilirsin!',
-    onb4:'Ana ekrandaki tema düğmesinden Galaksi, Çöl ve Şeker gibi temaları seç, ses paketini ayarla, Sayı Kulesi ile zekanı dene. Her gün Günün Kulesi’nde yeni bir görev seni bekliyor! Menüdeki Nasıl Oynanır’da her oyunun kısa rehberi var.',resumeGame:'Devam Et',version:'Sürüm 1.9.3',speedUp:'Hızlanıyor!',blueFire:'MAVİ ALEV ×2!',shareStats:'İstatistik Kartını Paylaş',statsTitle:'İstatistik Kartın',posterStats:'İSTATİSTİKLERİM',posterBest:'EN İYİ SKORUM',statRank:'Rütbe',statWeek:'Son 7 gün',statGamesWord:'oyun',statToNext:'sonraki rütbeye',statsShareText:'Solis Stack’te istatistiklerim bunlar! Sen de dene, bakalım beni geçebilecek misin? 🏗️',fmtSquare:'Kare',fmtStory:'Hikaye',featTower:'Kule',featSnake:'Yılan',featWheel:'Çark',featDaily:'Günlük',packLabel:'Ses Paketi',pack_bell:'Çan',pack_piano:'Piyano',pack_retro:'Retro',notifTimeLabel:'Bildirim Saati',themeTitle:'Tema',heroTitle:'Kule Oyunu',heroSub:'Blokları tam üst üste bırak, kuleni göğe çıkar',fxLabel:'Arka Plan Efekti',fx_snow:'❄️ Kar',fx_rain:'🌧️ Yağmur',fx_confetti:'🎊 Konfeti',fx_stars:'✨ Yıldız',fx_petals:'🌸 Çiçek',fx_off:'Kapalı',fireStart:'Ateş Başlangıcı',xp:'Rütbe Puanı',boostFire:'Ateş Başlangıcı aktif!',updTitle:'Yeni sürüm var! 🎉',updText:'Solis Stack’in yeni bir sürümü Google Play’de hazır. Güncelleyince en yeni özellikleri ve düzeltmeleri alırsın.',updBtn:'Google Play’de Güncelle',updLater:'Sonra'
+    onb4:'Ana ekrandaki tema düğmesinden Galaksi, Çöl ve Şeker gibi temaları seç, ses paketini ayarla, Sayı Kulesi ile zekanı dene. Her gün Günün Kulesi’nde yeni bir görev seni bekliyor! Menüdeki Nasıl Oynanır’da her oyunun kısa rehberi var.',resumeGame:'Devam Et',version:'Sürüm 1.9.4',speedUp:'Hızlanıyor!',blueFire:'MAVİ ALEV ×2!',shareStats:'İstatistik Kartını Paylaş',statsTitle:'İstatistik Kartın',posterStats:'İSTATİSTİKLERİM',posterBest:'EN İYİ SKORUM',statRank:'Rütbe',statWeek:'Son 7 gün',statGamesWord:'oyun',statToNext:'sonraki rütbeye',statsShareText:'Solis Stack’te istatistiklerim bunlar! Sen de dene, bakalım beni geçebilecek misin? 🏗️',fmtSquare:'Kare',fmtStory:'Hikaye',featTower:'Kule',featSnake:'Yılan',featWheel:'Çark',featDaily:'Günlük',packLabel:'Ses Paketi',pack_bell:'Çan',pack_piano:'Piyano',pack_retro:'Retro',notifTimeLabel:'Bildirim Saati',themeTitle:'Tema',heroTitle:'Kule Oyunu',heroSub:'Blokları tam üst üste bırak, kuleni göğe çıkar',fxLabel:'Arka Plan Efekti',fx_snow:'❄️ Kar',fx_rain:'🌧️ Yağmur',fx_confetti:'🎊 Konfeti',fx_stars:'✨ Yıldız',fx_petals:'🌸 Çiçek',fx_off:'Kapalı',fireStart:'Ateş Başlangıcı',xp:'Rütbe Puanı',boostFire:'Ateş Başlangıcı aktif!',updTitle:'Yeni sürüm var! 🎉',updText:'Solis Stack’in yeni bir sürümü Google Play’de hazır. Güncelleyince en yeni özellikleri ve düzeltmeleri alırsın.',updBtn:'Google Play’de Güncelle',updLater:'Sonra'
   },
   en:{
     dailyTower:"Tower of the Day",
@@ -1043,7 +1050,7 @@ const T = {
     replayIntro:'Watch Intro Again',skip:'Skip',next:'Next',startGame:'Start Game',shieldLocked:'🔒 Last Chance · floor 10',
     onb1:'Build your own tower toward the light',onb2:'Drop blocks in line; 3 perfect drops widen your block. The tower speeds up as it rises and as you level up. 5 perfect drops light flames, 10 turn them blue! Pause any time with ⏸.',
     onb3:'The Gold Block on every 7th floor gives +3. After floor 10 Last Chance saves you once, and you can use a life to continue when you fall!',
-    onb4:'Pick themes like Galaxy, Desert and Candy from the theme button on the home screen, set a sound pack, try Number Tower. Tower of the Day brings a new challenge every day! How to Play in the menu has a short guide for each game.',resumeGame:'Continue',version:'Version 1.9.3',speedUp:'Faster!',blueFire:'BLUE FLAME ×2!',shareStats:'Share Stats Card',statsTitle:'Your Stats Card',posterStats:'MY STATS',posterBest:'MY BEST SCORE',statRank:'Rank',statWeek:'Last 7 days',statGamesWord:'games',statToNext:'to next rank',statsShareText:'These are my Solis Stack stats! Try it and see if you can beat me 🏗️',fmtSquare:'Square',fmtStory:'Story',featTower:'Tower',featSnake:'Snake',featWheel:'Wheel',featDaily:'Daily',packLabel:'Sound Pack',pack_bell:'Bell',pack_piano:'Piano',pack_retro:'Retro',notifTimeLabel:'Reminder Time',themeTitle:'Theme',heroTitle:'Tower Game',heroSub:'Stack the blocks perfectly and reach the sky',fxLabel:'Background Effect',fx_snow:'❄️ Snow',fx_rain:'🌧️ Rain',fx_confetti:'🎊 Confetti',fx_stars:'✨ Stars',fx_petals:'🌸 Petals',fx_off:'Off',fireStart:'Fire Start',xp:'Rank Points',boostFire:'Fire Start active!',updTitle:'A new version is out! 🎉',updText:'A new version of Solis Stack is ready on Google Play. Update to get the latest features and fixes.',updBtn:'Update on Google Play',updLater:'Later'
+    onb4:'Pick themes like Galaxy, Desert and Candy from the theme button on the home screen, set a sound pack, try Number Tower. Tower of the Day brings a new challenge every day! How to Play in the menu has a short guide for each game.',resumeGame:'Continue',version:'Version 1.9.4',speedUp:'Faster!',blueFire:'BLUE FLAME ×2!',shareStats:'Share Stats Card',statsTitle:'Your Stats Card',posterStats:'MY STATS',posterBest:'MY BEST SCORE',statRank:'Rank',statWeek:'Last 7 days',statGamesWord:'games',statToNext:'to next rank',statsShareText:'These are my Solis Stack stats! Try it and see if you can beat me 🏗️',fmtSquare:'Square',fmtStory:'Story',featTower:'Tower',featSnake:'Snake',featWheel:'Wheel',featDaily:'Daily',packLabel:'Sound Pack',pack_bell:'Bell',pack_piano:'Piano',pack_retro:'Retro',notifTimeLabel:'Reminder Time',themeTitle:'Theme',heroTitle:'Tower Game',heroSub:'Stack the blocks perfectly and reach the sky',fxLabel:'Background Effect',fx_snow:'❄️ Snow',fx_rain:'🌧️ Rain',fx_confetti:'🎊 Confetti',fx_stars:'✨ Stars',fx_petals:'🌸 Petals',fx_off:'Off',fireStart:'Fire Start',xp:'Rank Points',boostFire:'Fire Start active!',updTitle:'A new version is out! 🎉',updText:'A new version of Solis Stack is ready on Google Play. Update to get the latest features and fixes.',updBtn:'Update on Google Play',updLater:'Later'
   }
 };
 
@@ -2840,12 +2847,12 @@ async function maybeReview() {
 
 /* Yenilikler: her sürümde yalnızca bu listeler yenilenir */
 const NEWS = {
-  tr:{ done:[['🎵','Müzik seçici: Sakin, Rüya, Gece, Çan veya Kapalı'],['🔔','Hatırlatma tek satırda: saat seç ya da Kapalı'],['🏗️','Ana ekranda hareketli “Kule Oyunu” kartı; tema düğmesi sol üste 🎨 oldu'],['🕹️','Ana ekranda “Retro Oyunlar” kartı'],['✨','Arka plan efekti seçici: Kar, Yağmur, Konfeti, Yıldız, Çiçek (Ayarlar’da)'],['↩️','Menü sayfalarına geri düğmesi'],['🔊','iPhone’da ses kesilmesi düzeltildi'],['🎡','Yenilenen Şans Çarkı: yeni ödüller'],['🐍','Yılan: ayrı ve büyük NOS tuşu']],
+  tr:{ done:[['🏗️','Daha ferah ana ekran: Kule Oyunu kartı ve Oyuna Başla bir arada'],['🎵','Müzik seçici: Sakin, Rüya, Gece, Çan veya Kapalı'],['🔔','Hatırlatma tek satırda: saat seç ya da Kapalı'],['✨','Arka plan efekti: Kar, Yağmur, Konfeti, Yıldız, Çiçek'],['↩️','Menü sayfalarına geri düğmesi'],['🔊','iPhone’da ses kesilmesi düzeltildi']],
        next:[['🍎','App Store’da yayın'],['🏬','Google Play’de yayın']] },
-  en:{ done:[['🎵','Music picker: Calm, Dream, Night, Bells or Off'],['🔔','Reminders in one row: pick a time or Off'],['🏗️','Animated “Tower Game” card on the home screen; theme button moved to 🎨 at the top'],['🕹️','“Retro Games” card on the home screen'],['✨','Background effect picker: Snow, Rain, Confetti, Stars, Petals (in Settings)'],['↩️','Back button on menu pages'],['🔊','Fixed sound cutting out on iPhone'],['🎡','Reworked Lucky Wheel: new prizes'],['🐍','Snake: separate, big NOS button']],
+  en:{ done:[['🏗️','Calmer home screen: Tower Game card and Play together'],['🎵','Music picker: Calm, Dream, Night, Bells or Off'],['🔔','Reminders in one row: pick a time or Off'],['✨','Background effect: Snow, Rain, Confetti, Stars, Petals'],['↩️','Back button on menu pages'],['🔊','Fixed sound cutting out on iPhone']],
        next:[['🍎','Release on the App Store'],['🏬','Release on Google Play']] }
 };
-const APP_NEWS = '1.9.3';
+const APP_NEWS = '1.9.4';
 const newsUnseen = () => store.get('newsSeen', '') !== APP_NEWS;
 function renderNews() {
   const t = T[lang];
@@ -3301,7 +3308,7 @@ window.addEventListener('resize', resize);
 /* ---------- Otomatik güncelleme (yalnızca telefonda) ----------
    GitHub'daki guncelleme/version.json daha yeni bir sürüm gösterirse arka planda indirir;
    oyun bir sonraki açılışta (veya arka plana alınıp dönüldüğünde) yeni sürümle gelir. */
-const WEB_VERSION = 26;
+const WEB_VERSION = 27;
 const UPDATE_URL = 'https://raw.githubusercontent.com/mustafasahbaz/solis-stack/main/guncelleme/version.json';
 async function checkUpdate() {
   const updater = window.Capacitor?.Plugins?.CapacitorUpdater;
