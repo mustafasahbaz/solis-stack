@@ -41,6 +41,15 @@
   .pill{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
   .pill button{min-width:34px;height:30px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;display:grid;place-items:center}
   .pill button[aria-pressed="true"]{background:var(--ink);color:var(--accent-ink)}
+  .pill.ctl{align-items:center;gap:1px;padding:3px 4px;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06)),var(--panel);border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 6px 16px rgba(0,0,0,.2)}
+  .pill.ctl button{min-width:30px;height:30px;padding:0 5px}
+  .pill.ctl .sep{width:1px;height:16px;background:rgba(255,255,255,.28);margin:0 3px;flex:none}
+  #waves{animation:wavePulse 1.7s ease-in-out infinite}
+  @keyframes wavePulse{0%,100%{opacity:1}50%{opacity:.35}}
+  #btnTod .ti-n,#btnTod .ti-d,#btnTod .ti-m{display:none}
+  #btnTod[data-tod=""] .ti-n,#btnTod[data-tod="day"] .ti-d,#btnTod[data-tod="night"] .ti-m{display:block}
+  #btnTod[data-tod="day"]{color:#ffd23f}#btnTod[data-tod="night"]{color:#cfd8ff}
+  #btnTod svg{transition:transform .5s}#btnTod.spin svg{transform:rotate(360deg)}
   .best{text-align:right;text-shadow:0 1px 8px rgba(0,0,0,.25)}
   .best small{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);font-weight:700}
   .best b{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
@@ -48,16 +57,23 @@
 <div class="bar">
   <div class="tools">
     <div class="pill" id="homeWrap" hidden><button id="btnHome" aria-label="Ana menü">🏠</button></div>
-    <div class="pill" role="group" aria-label="Language / Dil">
+    <div class="pill ctl" role="group" aria-label="Language, sound, day and night">
       <button id="btnTR" aria-pressed="true">TR</button>
       <button id="btnEN" aria-pressed="false">EN</button>
-    </div>
-    <div class="pill">
+      <i class="sep"></i>
       <button id="btnSound" aria-label="Ses">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M4 9v6h4l5 4V5L8 9H4z"/>
           <path id="waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/>
           <path id="cross" d="M17 9l5 6M22 9l-5 6" hidden style="display:none"/>
+        </svg>
+      </button>
+      <i class="sep"></i>
+      <button id="btnTod" aria-label="Gündüz / Gece" data-tod="">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g class="ti-n"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></g>
+          <g class="ti-d"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>
+          <g class="ti-m"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="currentColor"/></g>
         </svg>
       </button>
     </div>
@@ -152,11 +168,21 @@
   .week .bars i{display:block;width:100%;max-width:26px;border-radius:7px 7px 3px 3px;background:rgba(255,255,255,.25);min-height:4px}
   .week .bars .today i{background:linear-gradient(180deg,#fff,var(--accent))}
   .week .bars em{font-style:normal;font-size:10px;color:var(--ink);font-weight:800;height:12px}
-  .pick-btn{background:var(--ink);color:var(--accent-ink);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:800;min-width:78px;text-align:center}
+  .pick-btn{background:var(--ink);color:var(--accent-ink);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:800;min-width:96px;text-align:center;white-space:nowrap}
   .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
   .stat-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:10px 6px;text-align:center}
   .stat-box small{display:block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin-bottom:4px}
   .stat-box b{font-size:20px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  .menu-row .mr-l{display:flex;align-items:center;gap:10px}
+  .mr-i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:17px;text-decoration:none;background:linear-gradient(135deg,#ffb36b,#ff7f8f)}
+  .dv[data-v="settings"] .menu-row:nth-child(2) .mr-i{background:linear-gradient(135deg,#6fd6a8,#3fa7d8)}
+  .dv[data-v="settings"] .menu-row:nth-child(3) .mr-i{background:linear-gradient(135deg,#a36bd9,#5f7fe8)}
+  .dv[data-v="settings"] .menu-row:nth-child(4) .mr-i{background:linear-gradient(135deg,#ffd86b,#f2a33d)}
+  .dv[data-v="settings"] .menu-row:nth-child(5) .mr-i{background:linear-gradient(135deg,#ff8fb0,#d9577a)}
+  .dv[data-v="settings"] .menu-row:nth-child(7) .mr-i{background:linear-gradient(135deg,#7fe0ff,#8d7aff)}
+  .dv[data-v="settings"] .menu-row:nth-child(8) .mr-i{background:linear-gradient(135deg,#ffd3a0,#c06a8a)}
+  .pick-btn.bump{animation:pickBump .28s ease}
+  @keyframes pickBump{40%{transform:scale(1.12)}}
   .menu-row{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:11px 14px;margin-bottom:9px;font-size:13.5px;font-weight:700}
   .toggle-btn{background:var(--ink);color:var(--accent-ink);padding:5px 14px;border-radius:999px;font-size:12px;font-weight:800;min-width:64px;text-align:center}
   .toggle-btn.off{background:rgba(255,255,255,.15);color:var(--ink)}
@@ -542,7 +568,7 @@
       </div>
       <div class="signature">
       <div id="signatureText"><strong>YigAs Teknoloji</strong> tarafından 🧡 ile üretildi</div>
-      <span class="ver-tag" id="verText">Sürüm 1.13.0</span>
+      <span class="ver-tag" id="verText">Sürüm 1.14.0</span>
       </div>
     </section>
 
@@ -556,42 +582,42 @@
 
     <section class="dv" data-v="settings">
     <div class="menu-row">
-      <span>🔊 <i data-t="soundLabel" style="font-style:normal">Ses Efektleri</i></span>
+      <span class="mr-l"><u class="mr-i">🔊</u><i data-t="soundLabel" style="font-style:normal">Ses Efektleri</i></span>
       <button class="toggle-btn" id="drawerSoundBtn">Açık</button>
     </div>
 
     <div class="menu-row">
-      <span>🎼 <i data-t="packLabel" style="font-style:normal">Ses Paketi</i></span>
+      <span class="mr-l"><u class="mr-i">🎼</u><i data-t="packLabel" style="font-style:normal">Ses Paketi</i></span>
       <button class="pick-btn" id="drawerPackBtn">Çan</button>
     </div>
 
     <div class="menu-row">
-      <span>🎵 <i data-t="music" style="font-style:normal">Müzik</i></span>
+      <span class="mr-l"><u class="mr-i">🎵</u><i data-t="music" style="font-style:normal">Müzik</i></span>
       <button class="pick-btn" id="drawerMusicBtn">Sakin</button>
     </div>
 
     <div class="menu-row">
-      <span>📳 <i data-t="vibLabel" style="font-style:normal">Titreşim</i></span>
+      <span class="mr-l"><u class="mr-i">📳</u><i data-t="vibLabel" style="font-style:normal">Titreşim</i></span>
       <button class="toggle-btn" id="drawerVibBtn">Açık</button>
     </div>
 
     <div class="menu-row" id="notifRow">
-      <span>🔔 <i data-t="notifLabel" style="font-style:normal">Hatırlatmalar</i></span>
+      <span class="mr-l"><u class="mr-i">🔔</u><i data-t="notifLabel" style="font-style:normal">Hatırlatmalar</i></span>
       <button class="toggle-btn off" id="drawerNotifBtn">Kapalı</button>
     </div>
 
     <div class="menu-row" id="notifTimeRow">
-      <span>⏰ <i data-t="notifTimeLabel" style="font-style:normal">Bildirim Saati</i></span>
+      <span class="mr-l"><u class="mr-i">⏰</u><i data-t="notifTimeLabel" style="font-style:normal">Bildirim Saati</i></span>
       <button class="pick-btn" id="drawerNotifTimeBtn">18:00</button>
     </div>
 
     <div class="menu-row">
-      <span>✨ <i data-t="fxLabel" style="font-style:normal">Arka Plan Efekti</i></span>
+      <span class="mr-l"><u class="mr-i">✨</u><i data-t="fxLabel" style="font-style:normal">Arka Plan Efekti</i></span>
       <button class="pick-btn" id="drawerSnowBtn">Kar</button>
     </div>
 
     <div class="menu-row">
-      <span>🧱 <i data-t="skins" style="font-style:normal">Blok Görünümü</i></span>
+      <span class="mr-l"><u class="mr-i">🧱</u><i data-t="skins" style="font-style:normal">Blok Görünümü</i></span>
       <button class="pick-btn" id="drawerSkinBtn">Klasik</button>
     </div>
 
@@ -1108,7 +1134,7 @@ const T = {
     replayIntro:'Tanıtımı Tekrar İzle',skip:'Geç',next:'İleri',startGame:'Oyuna Başla',shieldLocked:'🔒 Son Şans · 10. kat',
     onb1:'Işığa doğru kendi kuleni inşa et',onb2:'Blokları tam hizada bırak; üst üste 3 tam isabet bloğunu genişletir. Kule yükseldikçe ve seviye atladıkça hızlanır. 5 tam isabette alevler çıkar, 10’da maviye döner! ⏸ ile istediğin an duraklat.',
     onb3:'Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans seni 1 kez kurtarır; yandığında canınla devam edebilirsin!',
-    onb4:'Renklere dokun, temanın nasıl değiştiğini gör! Kule Oyunu kartından Temalar’ı aç; Günün Kulesi’nde her gün yeni görev var.',resumeGame:'Devam Et',version:'Sürüm 1.13.0',speedUp:'Hızlanıyor!',blueFire:'MAVİ ALEV ×2!',shareStats:'İstatistik Kartını Paylaş',statsTitle:'İstatistik Kartın',posterStats:'İSTATİSTİKLERİM',posterBest:'EN İYİ SKORUM',statRank:'Rütbe',statWeek:'Son 7 gün',statGamesWord:'oyun',statToNext:'sonraki rütbeye',statsShareText:'Solis Stack’te istatistiklerim bunlar! Sen de dene, bakalım beni geçebilecek misin? 🏗️',fmtSquare:'Kare',fmtStory:'Hikaye',featTower:'Kule',featSnake:'Yılan',featWheel:'Çark',featDaily:'Günlük',packLabel:'Ses Paketi',pack_bell:'Çan',pack_piano:'Piyano',pack_retro:'Retro',notifTimeLabel:'Bildirim Saati',themeTitle:'Tema',onbT8:'Arka plan efektleri',onb8:'Arka planda kar, yağmur, konfeti, yıldız, çiçek ya da havai fişek yağsın! ☰ Menü › Ayarlar’dan seç, istersen kapat.',onbT9:'Müzik ve sesler',onb9:'Arkada çalan müziğin tarzını ve oyun seslerinin paketini Ayarlar’dan değiştir. İstersen hepsini kapatabilirsin.',onbT10:'Rekor, rütbe, ödül',onb10:'Her oyunda rekor kırdıkça rütbe puanı ve çark hakkı kazanırsın. Başarımları aç, rütbeni yükselt! Her oyunun ilk açılışında kısa bir “Nasıl oynarım?” kartı çıkar.',onbT11:'Hatırlat, yedekle, paylaş',onb11:'Günlük hatırlatma kur, ilerlemeni yedekle, skorunu paylaş, Yenilikler’i takip et. Hepsi ☰ menüde!',fxn_snow:'Kar',fxn_rain:'Yağmur',fxn_confetti:'Konfeti',fxn_stars:'Yıldız',fxn_petals:'Çiçek',fxn_fireworks:'Havai fişek',onbF1:'Rekor',onbF2:'Ödül',onbF3:'Başarım',onbF4:'Rütbe',onbF5:'Çark',onbF6:'Görev',onbG1:'Hatırlatma',onbG2:'Yedek',onbG3:'Paylaş',onbG4:'Yenilikler',onbG5:'İstatistik',onbG6:'TR · EN',restart:'Yeniden başla',skor:'Skor',katW:'Kat',tip:'İpucu',tipTower:'Tam hizada bırakırsan blok kesilmez. 3 tam isabet bloğu genişletir!',tipGen:'Rekor kırdıkça rütbe puanı ve çark hakkı kazanırsın!',flap:'Zıpla Kule',maze:'Labirent',flapIntro:'Dokunarak zıpla, kulelerin arasındaki boşluktan geç. Altın bloklar +3 puan!',mazeIntro:'Parmağınla kaydırarak yön ver, tüm tozları topla. Bekçilerden kaç; ⚡ topu yersen onları yakalayabilirsin!',tabFlap:'Zıpla Kule',tabMaze:'Labirent',hFlap:'Zıpla Kule',hMaze:'Labirent',flTap:'Dokun: zıpla',flWon:'Bölüm tamam!',mzWon:'Labirent temiz!',mzHit:'Yakalandın!',helpFlap:'👆|Dokunarak zıpla, bırakınca düşersin.\n🏗️|Kule sütunlarının arasındaki boşluktan geç.\n🟡|Boşluktaki altın bloğu al: +3 puan.\n🎯|Her bölümde 8 sütun var; bölümler ilerledikçe hızlanır ve boşluk daralır.\n🏆|Rekor kırdıkça ödül kazanırsın.',helpMaze:'👆|Parmağını kaydırarak yön ver.\n✨|Tüm tozları toplayınca bölüm biter.\n👹|Bekçilerden kaç; 3 canın var.\n⚡|Parlak topu yersen bir süre bekçileri yakalayabilirsin (200, 400, 800 puan).\n🎯|Her bölümde yeni bir labirent ve daha fazla bekçi gelir.',newTag:'YENİ',shareGameText:'{g} oyununda {s} puan yaptım! Sen de dene: Solis Stack 🏗️',floorTitle:'{n}. KAT!',floorLine:'🎉 Harika gidiyorsun!',howGo:'Anladım, başla!',helpPuz:'👆|Ekranı kaydırarak tüm sayıları o yöne kaydır.\n➕|Aynı iki sayı çarpışınca toplanır.\n🎯|2048’e ulaşmaya çalış.\n🏆|Rekor kırdıkça ödül kazanırsın.',pgWide:'🔷 Geniş raket',pgSlow:'🐢 Yavaş top',pgShrink:'🔻 Rakip küçüldü',pgFast:'⚡ Hızlı rakip!',pgSharp:'🎯 Keskin nişancı rakip!',pong:'Pong',pgIntro:'Raketi sürükle, topu rakibin arkasına geçir. İlk 7 sayıya ulaşan maçı kazanır!',pgWon:'Maçı kazandın!',tabPong:'Pong',hPong:'Pong',helpPong:'🏓|Raketi parmağınla sürükle, topu rakibin arkasına geçir.\n👆|Topu fırlatmak için dokun.\n🎯|İlk 7 sayıyı yapan maçı kazanır.\n⚡|Her pasta top hızlanır (×1.6’ya kadar). Güçlendirmeleri raketinle yakala: 🔷 geniş, 🐢 yavaş, 🔻 rakip küçülür.\n🎯|Her 3. seviyede özel rakip gelir.\n🏆|Toplam sayın skorun olur, rekor kırdıkça ödül kazanırsın.',towerHub:'Kule Oyunları',towerHow:'Bloğu tam üstüne bırak; kaçırdığın kısım kesilir. Kule yükseldikçe hızlanır!',towerModes:'OYUN MODLARI',towerLook:'GÖRÜNÜMÜ DEĞİŞTİR · oyun değil, sadece görünüm',themesAll:'Temalar',themesDesc:'9 farklı tema var, hepsini dene!',skinsDesc:'Blokların şeklini ve tarzını değiştir',classicDesc:'Bitmeyen kule',towerClassic:'Klasik Kule',brick:'Tuğla Kırma',bkIntro:'Raketi sürükle, topla renkli blokları kır. Bölümler ilerledikçe zorlaşır!',bkLevel:'Bölüm',bkBonus:'bölüm bonusu',bkNext:'Sonraki bölüm ▶',bkWide:'Geniş raket',bkSlow:'Yavaş top',bkMulti:'Üç top',bkTap:'Dokun: fırlat',tabBrick:'Tuğla',hBrick:'Tuğla Kırma',spinWord:'çark hakkı',helpBrick:'⭐|Yıldızlar zorluk derecesidir: bölüm ilerledikçe top hızlanır, tuğla desenleri sıklaşır.\n🧱|Raketi parmağınla sürükle, topu düşürme.\n👆|Topu fırlatmak için dokun.\n🎨|Blokları kır; çift çizgili bloklar 2-3 vuruş ister.\n🔥|Raketine değmeden art arda kırdıkça puan çarpanı büyür.\n🎁|Düşen 🔷 geniş raket, 🐢 yavaş top, 🔱 üç top, ❤️ can getirir.',heroTitle:'Kule Oyunu',heroSub:'Klasik, Günün Kulesi · Temalar',fxLabel:'Arka Plan Efekti',fx_snow:'❄️ Kar',fx_rain:'🌧️ Yağmur',fx_confetti:'🎊 Konfeti',fx_stars:'✨ Yıldız',fx_petals:'🌸 Çiçek',fx_fireworks:'🎆 Havai Fişek',fx_off:'Kapalı',fireStart:'Ateş Başlangıcı',xp:'Rütbe Puanı',boostFire:'Ateş Başlangıcı aktif!',updTitle:'Yeni sürüm var! 🎉',updText:'Solis Stack’in yeni bir sürümü Google Play’de hazır. Güncelleyince en yeni özellikleri ve düzeltmeleri alırsın.',updBtn:'Google Play’de Güncelle',updLater:'Sonra'
+    onb4:'Renklere dokun, temanın nasıl değiştiğini gör! Kule Oyunu kartından Temalar’ı aç; Günün Kulesi’nde her gün yeni görev var.',resumeGame:'Devam Et',version:'Sürüm 1.14.0',speedUp:'Hızlanıyor!',blueFire:'MAVİ ALEV ×2!',shareStats:'İstatistik Kartını Paylaş',statsTitle:'İstatistik Kartın',posterStats:'İSTATİSTİKLERİM',posterBest:'EN İYİ SKORUM',statRank:'Rütbe',statWeek:'Son 7 gün',statGamesWord:'oyun',statToNext:'sonraki rütbeye',statsShareText:'Solis Stack’te istatistiklerim bunlar! Sen de dene, bakalım beni geçebilecek misin? 🏗️',fmtSquare:'Kare',fmtStory:'Hikaye',featTower:'Kule',featSnake:'Yılan',featWheel:'Çark',featDaily:'Günlük',packLabel:'Ses Paketi',pack_bell:'Çan',pack_piano:'Piyano',pack_retro:'Retro',notifTimeLabel:'Bildirim Saati',themeTitle:'Tema',tod_:'🌗 Normal görünüm',tod_day:'☀️ Gündüz',tod_night:'🌙 Gece',onbT8:'Arka plan efektleri',onb8:'Arka planda kar, yağmur, konfeti, yıldız, çiçek ya da havai fişek yağsın! ☰ Menü › Ayarlar’dan seç. Üstteki ☀️/🌙 düğmesiyle gündüz ya da gece görünümü ver.',onbT9:'Müzik ve sesler',onb9:'Arkada çalan müziğin tarzını ve oyun seslerinin paketini Ayarlar’dan değiştir. İstersen hepsini kapatabilirsin.',onbT10:'Rekor, rütbe, ödül',onb10:'Her oyunda rekor kırdıkça rütbe puanı ve çark hakkı kazanırsın. Başarımları aç, rütbeni yükselt! Her oyunun ilk açılışında kısa bir “Nasıl oynarım?” kartı çıkar.',onbT11:'Hatırlat, yedekle, paylaş',onb11:'Günlük hatırlatma kur, ilerlemeni yedekle, skorunu paylaş, Yenilikler’i takip et. Hepsi ☰ menüde!',fxn_snow:'Kar',fxn_rain:'Yağmur',fxn_confetti:'Konfeti',fxn_stars:'Yıldız',fxn_petals:'Çiçek',fxn_fireworks:'Havai fişek',onbF1:'Rekor',onbF2:'Ödül',onbF3:'Başarım',onbF4:'Rütbe',onbF5:'Çark',onbF6:'Görev',onbG1:'Hatırlatma',onbG2:'Yedek',onbG3:'Paylaş',onbG4:'Yenilikler',onbG5:'İstatistik',onbG6:'TR · EN',restart:'Yeniden başla',skor:'Skor',katW:'Kat',tip:'İpucu',tipTower:'Tam hizada bırakırsan blok kesilmez. 3 tam isabet bloğu genişletir!',tipGen:'Rekor kırdıkça rütbe puanı ve çark hakkı kazanırsın!',flap:'Zıpla Kule',maze:'Labirent',flapIntro:'Dokunarak zıpla, kulelerin arasındaki boşluktan geç. Altın bloklar +3 puan!',mazeIntro:'Parmağınla kaydırarak yön ver, tüm tozları topla. Bekçilerden kaç; ⚡ topu yersen onları yakalayabilirsin!',tabFlap:'Zıpla Kule',tabMaze:'Labirent',hFlap:'Zıpla Kule',hMaze:'Labirent',flTap:'Dokun: zıpla',flWon:'Bölüm tamam!',mzWon:'Labirent temiz!',mzHit:'Yakalandın!',helpFlap:'👆|Dokunarak zıpla, bırakınca düşersin.\n🏗️|Kule sütunlarının arasındaki boşluktan geç.\n🟡|Boşluktaki altın bloğu al: +3 puan.\n🎯|Her bölümde 8 sütun var; bölümler ilerledikçe hızlanır ve boşluk daralır.\n🏆|Rekor kırdıkça ödül kazanırsın.',helpMaze:'👆|Parmağını kaydırarak yön ver.\n✨|Tüm tozları toplayınca bölüm biter.\n👹|Bekçilerden kaç; 3 canın var.\n⚡|Parlak topu yersen bir süre bekçileri yakalayabilirsin (200, 400, 800 puan).\n🎯|Her bölümde yeni bir labirent ve daha fazla bekçi gelir.',newTag:'YENİ',shareGameText:'{g} oyununda {s} puan yaptım! Sen de dene: Solis Stack 🏗️',floorTitle:'{n}. KAT!',floorLine:'🎉 Harika gidiyorsun!',howGo:'Anladım, başla!',helpPuz:'👆|Ekranı kaydırarak tüm sayıları o yöne kaydır.\n➕|Aynı iki sayı çarpışınca toplanır.\n🎯|2048’e ulaşmaya çalış.\n🏆|Rekor kırdıkça ödül kazanırsın.',pgWide:'🔷 Geniş raket',pgSlow:'🐢 Yavaş top',pgShrink:'🔻 Rakip küçüldü',pgFast:'⚡ Hızlı rakip!',pgSharp:'🎯 Keskin nişancı rakip!',pong:'Pong',pgIntro:'Raketi sürükle, topu rakibin arkasına geçir. İlk 7 sayıya ulaşan maçı kazanır!',pgWon:'Maçı kazandın!',tabPong:'Pong',hPong:'Pong',helpPong:'🏓|Raketi parmağınla sürükle, topu rakibin arkasına geçir.\n👆|Topu fırlatmak için dokun.\n🎯|İlk 7 sayıyı yapan maçı kazanır.\n⚡|Her pasta top hızlanır (×1.6’ya kadar). Güçlendirmeleri raketinle yakala: 🔷 geniş, 🐢 yavaş, 🔻 rakip küçülür.\n🎯|Her 3. seviyede özel rakip gelir.\n🏆|Toplam sayın skorun olur, rekor kırdıkça ödül kazanırsın.',towerHub:'Kule Oyunları',towerHow:'Bloğu tam üstüne bırak; kaçırdığın kısım kesilir. Kule yükseldikçe hızlanır!',towerModes:'OYUN MODLARI',towerLook:'GÖRÜNÜMÜ DEĞİŞTİR · oyun değil, sadece görünüm',themesAll:'Temalar',themesDesc:'9 farklı tema var, hepsini dene!',skinsDesc:'Blokların şeklini ve tarzını değiştir',classicDesc:'Bitmeyen kule',towerClassic:'Klasik Kule',brick:'Tuğla Kırma',bkIntro:'Raketi sürükle, topla renkli blokları kır. Bölümler ilerledikçe zorlaşır!',bkLevel:'Bölüm',bkBonus:'bölüm bonusu',bkNext:'Sonraki bölüm ▶',bkWide:'Geniş raket',bkSlow:'Yavaş top',bkMulti:'Üç top',bkTap:'Dokun: fırlat',tabBrick:'Tuğla',hBrick:'Tuğla Kırma',spinWord:'çark hakkı',helpBrick:'⭐|Yıldızlar zorluk derecesidir: bölüm ilerledikçe top hızlanır, tuğla desenleri sıklaşır.\n🧱|Raketi parmağınla sürükle, topu düşürme.\n👆|Topu fırlatmak için dokun.\n🎨|Blokları kır; çift çizgili bloklar 2-3 vuruş ister.\n🔥|Raketine değmeden art arda kırdıkça puan çarpanı büyür.\n🎁|Düşen 🔷 geniş raket, 🐢 yavaş top, 🔱 üç top, ❤️ can getirir.',heroTitle:'Kule Oyunu',heroSub:'Klasik, Günün Kulesi · Temalar',fxLabel:'Arka Plan Efekti',fx_snow:'❄️ Kar',fx_rain:'🌧️ Yağmur',fx_confetti:'🎊 Konfeti',fx_stars:'✨ Yıldız',fx_petals:'🌸 Çiçek',fx_fireworks:'🎆 Havai Fişek',fx_off:'Kapalı',fireStart:'Ateş Başlangıcı',xp:'Rütbe Puanı',boostFire:'Ateş Başlangıcı aktif!',updTitle:'Yeni sürüm var! 🎉',updText:'Solis Stack’in yeni bir sürümü Google Play’de hazır. Güncelleyince en yeni özellikleri ve düzeltmeleri alırsın.',updBtn:'Google Play’de Güncelle',updLater:'Sonra'
   },
   en:{
     dailyTower:"Tower of the Day",
@@ -1189,7 +1215,7 @@ const T = {
     replayIntro:'Watch Intro Again',skip:'Skip',next:'Next',startGame:'Start Game',shieldLocked:'🔒 Last Chance · floor 10',
     onb1:'Build your own tower toward the light',onb2:'Drop blocks in line; 3 perfect drops widen your block. The tower speeds up as it rises and as you level up. 5 perfect drops light flames, 10 turn them blue! Pause any time with ⏸.',
     onb3:'The Gold Block on every 7th floor gives +3. After floor 10 Last Chance saves you once, and you can use a life to continue when you fall!',
-    onb4:'Tap the colors to see how the theme changes! Open Themes from the Tower Game card; Tower of the Day has a new challenge daily.',resumeGame:'Continue',version:'Version 1.10.0',speedUp:'Faster!',blueFire:'BLUE FLAME ×2!',shareStats:'Share Stats Card',statsTitle:'Your Stats Card',posterStats:'MY STATS',posterBest:'MY BEST SCORE',statRank:'Rank',statWeek:'Last 7 days',statGamesWord:'games',statToNext:'to next rank',statsShareText:'These are my Solis Stack stats! Try it and see if you can beat me 🏗️',fmtSquare:'Square',fmtStory:'Story',featTower:'Tower',featSnake:'Snake',featWheel:'Wheel',featDaily:'Daily',packLabel:'Sound Pack',pack_bell:'Bell',pack_piano:'Piano',pack_retro:'Retro',notifTimeLabel:'Reminder Time',themeTitle:'Theme',onbT8:'Background effects',onb8:'Let snow, rain, confetti, stars, petals or fireworks fall in the background! Pick it in ☰ Menu › Settings, or turn it off.',onbT9:'Music and sounds',onb9:'Change the style of the background music and the sound pack in Settings. You can turn everything off.',onbT10:'Records, ranks, rewards',onb10:'Break records in any game to earn rank points and spins. Unlock achievements and climb the ranks! A short “How to play” card shows the first time you open each game.',onbT11:'Remind, back up, share',onb11:'Set a daily reminder, back up your progress, share your score and follow What’s New. All in the ☰ menu!',fxn_snow:'Snow',fxn_rain:'Rain',fxn_confetti:'Confetti',fxn_stars:'Stars',fxn_petals:'Petals',fxn_fireworks:'Fireworks',onbF1:'Records',onbF2:'Rewards',onbF3:'Badges',onbF4:'Ranks',onbF5:'Wheel',onbF6:'Quests',onbG1:'Reminder',onbG2:'Backup',onbG3:'Share',onbG4:'What’s New',onbG5:'Stats',onbG6:'TR · EN',restart:'Restart',skor:'Score',katW:'Floor',tip:'Tip',tipTower:'Drop perfectly and the block is not cut. 3 perfect drops widen it!',tipGen:'Break records to earn rank points and spins!',flap:'Flap Tower',maze:'Maze',flapIntro:'Tap to flap and pass through the gaps between towers. Gold blocks give +3!',mazeIntro:'Swipe to steer and collect all the dust. Dodge the guards; eat a ⚡ orb to catch them!',tabFlap:'Flap Tower',tabMaze:'Maze',hFlap:'Flap Tower',hMaze:'Maze',flTap:'Tap: flap',flWon:'Level clear!',mzWon:'Maze clear!',mzHit:'Caught!',helpFlap:'👆|Tap to flap; you fall when you let go.\n🏗️|Pass through the gaps between tower columns.\n🟡|Grab the gold block in a gap: +3 points.\n🎯|Each level has 8 columns; later levels are faster with tighter gaps.\n🏆|Break records to earn rewards.',helpMaze:'👆|Swipe to steer.\n✨|Collect all the dust to clear the level.\n👹|Dodge the guards; you have 3 lives.\n⚡|Eat a glowing orb to catch guards for a while (200, 400, 800 points).\n🎯|Every level brings a new maze and more guards.',newTag:'NEW',shareGameText:'I scored {s} in {g}! Try it: Solis Stack 🏗️',floorTitle:'FLOOR {n}!',floorLine:'🎉 You are on fire!',howGo:'Got it, let’s go!',helpPuz:'👆|Swipe to slide all numbers that way.\n➕|Two equal numbers merge and add up.\n🎯|Try to reach 2048.\n🏆|Break records to earn rewards.',pgWide:'🔷 Wide paddle',pgSlow:'🐢 Slow ball',pgShrink:'🔻 Opponent shrunk',pgFast:'⚡ Fast opponent!',pgSharp:'🎯 Sharpshooter opponent!',pong:'Pong',pgIntro:'Drag the paddle and send the ball past your opponent. First to 7 wins the match!',pgWon:'Match won!',tabPong:'Pong',hPong:'Pong',helpPong:'🏓|Drag the paddle with your finger and send the ball past your opponent.\n👆|Tap to launch the ball.\n🎯|First to 7 points wins the match.\n⚡|The ball speeds up with every rally (up to ×1.6). Catch power-ups: 🔷 wide, 🐢 slow, 🔻 shrink opponent.\n🎯|A special opponent shows up every 3rd level.\n🏆|Your total points are your score; break records to win rewards.',towerHub:'Tower Games',towerHow:'Drop the block right on top; the overhang gets cut off. The tower speeds up as it rises!',towerModes:'GAME MODES',towerLook:'CHANGE THE LOOK · not a game, just looks',themesAll:'Themes',themesDesc:'9 different themes, try them all!',skinsDesc:'Change the shape and style of your blocks',classicDesc:'Endless tower',towerClassic:'Classic Tower',brick:'Brick Breaker',bkIntro:'Drag the paddle and smash the colorful bricks with the ball. Levels get harder!',bkLevel:'Level',bkBonus:'level bonus',bkNext:'Next level ▶',bkWide:'Wide paddle',bkSlow:'Slow ball',bkMulti:'Triple ball',bkTap:'Tap to launch',tabBrick:'Brick',hBrick:'Brick Breaker',spinWord:'spin',helpBrick:'⭐|Stars show difficulty: the ball gets faster and brick patterns denser as levels rise.\n🧱|Drag the paddle with your finger and keep the ball alive.\n👆|Tap to launch the ball.\n🎨|Smash the bricks; outlined bricks take 2-3 hits.\n🔥|Break bricks without touching the paddle to grow your multiplier.\n🎁|Falling 🔷 wide paddle, 🐢 slow ball, 🔱 triple ball and ❤️ life help you.',heroTitle:'Tower Game',heroSub:'Classic, Tower of the Day · Themes',fxLabel:'Background Effect',fx_snow:'❄️ Snow',fx_rain:'🌧️ Rain',fx_confetti:'🎊 Confetti',fx_stars:'✨ Stars',fx_petals:'🌸 Petals',fx_fireworks:'🎆 Fireworks',fx_off:'Off',fireStart:'Fire Start',xp:'Rank Points',boostFire:'Fire Start active!',updTitle:'A new version is out! 🎉',updText:'A new version of Solis Stack is ready on Google Play. Update to get the latest features and fixes.',updBtn:'Update on Google Play',updLater:'Later'
+    onb4:'Tap the colors to see how the theme changes! Open Themes from the Tower Game card; Tower of the Day has a new challenge daily.',resumeGame:'Continue',version:'Version 1.10.0',speedUp:'Faster!',blueFire:'BLUE FLAME ×2!',shareStats:'Share Stats Card',statsTitle:'Your Stats Card',posterStats:'MY STATS',posterBest:'MY BEST SCORE',statRank:'Rank',statWeek:'Last 7 days',statGamesWord:'games',statToNext:'to next rank',statsShareText:'These are my Solis Stack stats! Try it and see if you can beat me 🏗️',fmtSquare:'Square',fmtStory:'Story',featTower:'Tower',featSnake:'Snake',featWheel:'Wheel',featDaily:'Daily',packLabel:'Sound Pack',pack_bell:'Bell',pack_piano:'Piano',pack_retro:'Retro',notifTimeLabel:'Reminder Time',themeTitle:'Theme',tod_:'🌗 Normal look',tod_day:'☀️ Day',tod_night:'🌙 Night',onbT8:'Background effects',onb8:'Let snow, rain, confetti, stars, petals or fireworks fall in the background! Pick it in ☰ Menu › Settings. Use the ☀️/🌙 button on top for a day or night look.',onbT9:'Music and sounds',onb9:'Change the style of the background music and the sound pack in Settings. You can turn everything off.',onbT10:'Records, ranks, rewards',onb10:'Break records in any game to earn rank points and spins. Unlock achievements and climb the ranks! A short “How to play” card shows the first time you open each game.',onbT11:'Remind, back up, share',onb11:'Set a daily reminder, back up your progress, share your score and follow What’s New. All in the ☰ menu!',fxn_snow:'Snow',fxn_rain:'Rain',fxn_confetti:'Confetti',fxn_stars:'Stars',fxn_petals:'Petals',fxn_fireworks:'Fireworks',onbF1:'Records',onbF2:'Rewards',onbF3:'Badges',onbF4:'Ranks',onbF5:'Wheel',onbF6:'Quests',onbG1:'Reminder',onbG2:'Backup',onbG3:'Share',onbG4:'What’s New',onbG5:'Stats',onbG6:'TR · EN',restart:'Restart',skor:'Score',katW:'Floor',tip:'Tip',tipTower:'Drop perfectly and the block is not cut. 3 perfect drops widen it!',tipGen:'Break records to earn rank points and spins!',flap:'Flap Tower',maze:'Maze',flapIntro:'Tap to flap and pass through the gaps between towers. Gold blocks give +3!',mazeIntro:'Swipe to steer and collect all the dust. Dodge the guards; eat a ⚡ orb to catch them!',tabFlap:'Flap Tower',tabMaze:'Maze',hFlap:'Flap Tower',hMaze:'Maze',flTap:'Tap: flap',flWon:'Level clear!',mzWon:'Maze clear!',mzHit:'Caught!',helpFlap:'👆|Tap to flap; you fall when you let go.\n🏗️|Pass through the gaps between tower columns.\n🟡|Grab the gold block in a gap: +3 points.\n🎯|Each level has 8 columns; later levels are faster with tighter gaps.\n🏆|Break records to earn rewards.',helpMaze:'👆|Swipe to steer.\n✨|Collect all the dust to clear the level.\n👹|Dodge the guards; you have 3 lives.\n⚡|Eat a glowing orb to catch guards for a while (200, 400, 800 points).\n🎯|Every level brings a new maze and more guards.',newTag:'NEW',shareGameText:'I scored {s} in {g}! Try it: Solis Stack 🏗️',floorTitle:'FLOOR {n}!',floorLine:'🎉 You are on fire!',howGo:'Got it, let’s go!',helpPuz:'👆|Swipe to slide all numbers that way.\n➕|Two equal numbers merge and add up.\n🎯|Try to reach 2048.\n🏆|Break records to earn rewards.',pgWide:'🔷 Wide paddle',pgSlow:'🐢 Slow ball',pgShrink:'🔻 Opponent shrunk',pgFast:'⚡ Fast opponent!',pgSharp:'🎯 Sharpshooter opponent!',pong:'Pong',pgIntro:'Drag the paddle and send the ball past your opponent. First to 7 wins the match!',pgWon:'Match won!',tabPong:'Pong',hPong:'Pong',helpPong:'🏓|Drag the paddle with your finger and send the ball past your opponent.\n👆|Tap to launch the ball.\n🎯|First to 7 points wins the match.\n⚡|The ball speeds up with every rally (up to ×1.6). Catch power-ups: 🔷 wide, 🐢 slow, 🔻 shrink opponent.\n🎯|A special opponent shows up every 3rd level.\n🏆|Your total points are your score; break records to win rewards.',towerHub:'Tower Games',towerHow:'Drop the block right on top; the overhang gets cut off. The tower speeds up as it rises!',towerModes:'GAME MODES',towerLook:'CHANGE THE LOOK · not a game, just looks',themesAll:'Themes',themesDesc:'9 different themes, try them all!',skinsDesc:'Change the shape and style of your blocks',classicDesc:'Endless tower',towerClassic:'Classic Tower',brick:'Brick Breaker',bkIntro:'Drag the paddle and smash the colorful bricks with the ball. Levels get harder!',bkLevel:'Level',bkBonus:'level bonus',bkNext:'Next level ▶',bkWide:'Wide paddle',bkSlow:'Slow ball',bkMulti:'Triple ball',bkTap:'Tap to launch',tabBrick:'Brick',hBrick:'Brick Breaker',spinWord:'spin',helpBrick:'⭐|Stars show difficulty: the ball gets faster and brick patterns denser as levels rise.\n🧱|Drag the paddle with your finger and keep the ball alive.\n👆|Tap to launch the ball.\n🎨|Smash the bricks; outlined bricks take 2-3 hits.\n🔥|Break bricks without touching the paddle to grow your multiplier.\n🎁|Falling 🔷 wide paddle, 🐢 slow ball, 🔱 triple ball and ❤️ life help you.',heroTitle:'Tower Game',heroSub:'Classic, Tower of the Day · Themes',fxLabel:'Background Effect',fx_snow:'❄️ Snow',fx_rain:'🌧️ Rain',fx_confetti:'🎊 Confetti',fx_stars:'✨ Stars',fx_petals:'🌸 Petals',fx_fireworks:'🎆 Fireworks',fx_off:'Off',fireStart:'Fire Start',xp:'Rank Points',boostFire:'Fire Start active!',updTitle:'A new version is out! 🎉',updText:'A new version of Solis Stack is ready on Google Play. Update to get the latest features and fixes.',updBtn:'Update on Google Play',updLater:'Later'
   }
 };
 
@@ -1238,6 +1264,7 @@ const theme = () => THEMES[themeName];
 // Kış dönemi (aralık ve ocak): yılbaşı teması görünür, kar varsayılan olarak açıktır
 const WINTER = [11, 0].includes(new Date().getMonth());
 const FX_LIST = ['snow', 'rain', 'confetti', 'stars', 'petals', 'fireworks', 'off'];
+let tod = ['day', 'night'].includes(store.get('tod', '')) ? store.get('tod', '') : '';
 let fxKind = store.get('fx', '') || (store.get('snow', '1') === '0' ? 'off' : (WINTER ? 'snow' : 'off'));
 if (!FX_LIST.includes(fxKind)) fxKind = 'snow';
 
@@ -1895,9 +1922,33 @@ function drawFloaters() {
 }
 
 let currentSkin = 'classic';
+function drawTod() {
+  if (!tod) return;
+  if (tod === 'day') {
+    ctx.fillStyle = 'rgba(255,248,226,.18)'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,255,255,.62)';
+    for (let i = 0; i < 6; i++) {
+      const sc = (.7 + ((i * 7) % 5) / 6) * Math.max(.8, W / 400), x = ((i * .21 + clock * (.006 + i * .0013)) % 1.4 - .2) * W, y = H * (.06 + ((i * 37) % 9) / 40);
+      ctx.beginPath();
+      ctx.arc(x, y, 15 * sc, 0, 7); ctx.arc(x + 17 * sc, y - 9 * sc, 19 * sc, 0, 7); ctx.arc(x + 38 * sc, y, 16 * sc, 0, 7); ctx.arc(x + 19 * sc, y + 5 * sc, 17 * sc, 0, 7);
+      ctx.fill();
+    }
+    return;
+  }
+  ctx.fillStyle = 'rgba(8,10,44,.4)'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#fff6d8';
+  for (let i = 0; i < 44; i++) {
+    const f = flakes[i % flakes.length], x = ((f.x * 1.7 + i * .113) % 1) * W, y = ((f.y * 1.3 + i * .071) % 1) * H * .8;
+    ctx.globalAlpha = .25 + .7 * Math.abs(Math.sin(clock * 1.4 + f.p * 4 + i)); ctx.fillRect(x, y, f.r > 2 ? 2.6 : 1.8, f.r > 2 ? 2.6 : 1.8);
+  }
+  ctx.globalAlpha = 1;
+  const mx = W * .82, my = H * .14, mr = Math.max(18, W / 18);
+  ctx.save(); ctx.shadowColor = 'rgba(255,246,216,.9)'; ctx.shadowBlur = 28; ctx.fillStyle = '#fff6d8'; ctx.beginPath(); ctx.arc(mx, my, mr, 0, 7); ctx.fill(); ctx.restore();
+  ctx.fillStyle = 'rgba(190,176,150,.45)'; for (const [dx, dy, r] of [[-.35, -.2, .22], [.25, .15, .28], [-.1, .4, .16]]) { ctx.beginPath(); ctx.arc(mx + dx * mr, my + dy * mr, r * mr, 0, 7); ctx.fill(); }
+}
 function render() {
   currentSkin = blockSkin().id;
-  drawSky();
+  drawSky(); drawTod();
   const drawDebris = p => drawBlock(p, p.y);
   debris.filter(p => p.side < 0).forEach(drawDebris);
   drawBlock(blocks[0], -700, 700 + BH);
@@ -2045,12 +2096,12 @@ function updateDrawerUI() {
   const notif = store.get('notif', '') === '1';
   $('notifTimeRow').style.display = 'none';
   const nh = String(NOTIF_HOURS.includes(Number(store.get('notifHour', '18'))) ? store.get('notifHour', '18') : 18).padStart(2, '0') + ':00';
-  $('drawerPackBtn').textContent = T[lang]['pack_' + pack];
-  $('drawerNotifBtn').textContent = notif ? nh : T[lang].off;
+  $('drawerPackBtn').textContent = ({bell:'🔔', piano:'🎹', retro:'🕹️'}[pack]) + ' ' + T[lang]['pack_' + pack];
+  $('drawerNotifBtn').textContent = notif ? '⏰ ' + nh : '🔕 ' + T[lang].off;
   $('drawerNotifBtn').className = 'pick-btn';
-  $('drawerMusicBtn').textContent = T[lang]['music_' + musicStyle];
+  $('drawerMusicBtn').textContent = ({calm:'🌙', dream:'💭', night:'🌃', bells:'🔔', off:'🔕'}[musicStyle] || '🎵') + ' ' + T[lang]['music_' + musicStyle];
   $('drawerSnowBtn').textContent = T[lang]['fx_' + fxKind];
-  $('drawerSkinBtn').textContent = T[lang]['bskin_' + blockSkin().id] + ' ›';
+  $('drawerSkinBtn').textContent = '🧱 ' + T[lang]['bskin_' + blockSkin().id] + ' ›';
   const sBtn = $('drawerSoundBtn');
   sBtn.textContent = muted ? T[lang].off : T[lang].on;
   sBtn.className = muted ? 'toggle-btn off' : 'toggle-btn';
@@ -2124,6 +2175,14 @@ $('btnContinueSave').onclick = resumeSaved;
 $('btnDailyTower').onclick = () => { closeHub(); howGate('tower', T[lang].heroTitle, 'helpTower', () => start('daily')); };
 $('btnSkins').onclick = () => { closeHub(); openSheet('skins'); };
 $('drawerSkinBtn').onclick = () => openSheet('skins');
+function applyTod() { $('btnTod').dataset.tod = tod; $('btnTod').setAttribute('aria-label', T[lang]['tod_' + tod]); }
+$('btnTod').onclick = () => {
+  tod = tod === '' ? 'day' : tod === 'day' ? 'night' : '';
+  store.set('tod', tod); applyTod(); initAudio();
+  $('btnTod').classList.add('spin'); setTimeout(() => $('btnTod').classList.remove('spin'), 520);
+  toast(T[lang]['tod_' + tod]); tone(tod === 'night' ? 330 : 520, {type:'triangle', dur:.12, vol:.1});
+};
+applyTod();
 $('statTabs').onclick = e => { const b = e.target.closest('button'); if (b) { statTab = b.dataset.tab; renderStats(); } };
 /* Hatırlatma: Kapalı → saatler (sırayla) → Kapalı */
 $('drawerNotifBtn').onclick = () => {
@@ -2669,20 +2728,35 @@ function makePoster(kind) {
     }
   };
   if (kind === 'invite') {
-    g.font = font(46, 700); g.fillText(t.inviteTop, 540, 250);
-    g.font = font(120, 900); g.fillStyle = '#ffe9a8'; g.fillText(t.inviteBig1, 540, 395); g.fillText(t.inviteBig2, 540, 520);
-    g.fillStyle = '#fff'; g.font = font(40); g.fillText(t.inviteSub, 540, 620);
-    // oyun türleri: dört küçük hap
-    [['🏗️', t.featTower], ['🐍', t.featSnake], ['🎡', t.featWheel], ['📅', t.featDaily]].forEach(([ic, name], i) => {
-      const x = 49 + i * 249;
-      g.shadowBlur = 0; g.fillStyle = 'rgba(30,8,45,.5)'; rr(x, 665, 235, 64, 32); g.fill();
-      g.fillStyle = '#fff'; g.font = font(32, 800); g.fillText(`${ic} ${name}`, x + 117, 698);
+    g.font = font(44, 700); g.fillText(t.inviteTop, 540, 235);
+    g.font = font(112, 900); g.fillStyle = '#ffe9a8'; g.fillText(t.inviteBig1, 540, 360); g.fillText(t.inviteBig2, 540, 475);
+    g.shadowBlur = 0;
+    const tiles = [[t.brick, 0], [t.pong, 1], [t.flap, 4], [t.maze, 5], [t.snake, 2], [t.puzzle, 3]];
+    tiles.forEach(([name, art], i) => {
+      const w = 300, h = 154, x = 50 + (i % 3) * 320, y = 560 + Math.floor(i / 3) * 172;
+      const bg = g.createLinearGradient(x, y, x, y + h); bg.addColorStop(0, 'rgba(255,255,255,.26)'); bg.addColorStop(1, 'rgba(255,255,255,.08)');
+      g.fillStyle = bg; rr(x, y, w, h, 30); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 2; rr(x + 1, y + 1, w - 2, h - 2, 30); g.stroke();
+      g.fillStyle = 'rgba(20,8,40,.55)'; rr(x + 16, y + 12, w - 32, 90, 18); g.fill();
+      const ax = x + 16, ay = y + 12, aw = w - 32;
+      const R = (px, py, pw, ph, col, r = 6) => { g.fillStyle = col; rr(ax + px, ay + py, pw, ph, r); g.fill(); };
+      const C = (px, py, r, col) => { g.fillStyle = col; g.beginPath(); g.arc(ax + px, ay + py, r, 0, 7); g.fill(); };
+      if (art === 0) { ['#ff7f8f', '#ffb36b', '#ffd86b', '#6fd6a8', '#a36bd9'].forEach((c, k) => R(14 + k * 50, 12, 44, 14, c, 5)); ['#5fb8e8', '#ff9ad0', '#ffd86b'].forEach((c, k) => R(40 + k * 50, 30, 44, 14, c, 5)); C(130, 62, 7, '#fff'); R(98, 76, 70, 10, '#ffe0a8', 5); }
+      else if (art === 1) { g.strokeStyle = 'rgba(255,255,255,.3)'; g.lineWidth = 3; g.setLineDash([10, 10]); g.beginPath(); g.moveTo(ax + 10, ay + 45); g.lineTo(ax + aw - 10, ay + 45); g.stroke(); g.setLineDash([]); R(95, 10, 80, 10, '#ff9ab0', 5); R(140, 70, 80, 10, '#5ff6ff', 5); C(190, 40, 8, '#fff'); g.strokeStyle = '#19f0ff'; g.lineWidth = 3; rr(ax + 2, ay + 2, aw - 4, 86, 14); g.stroke(); }
+      else if (art === 2) { ['#e06a70', '#f4877a', '#f9a37a', '#ffc07a'].forEach((c, k) => R(20 + k * 46, 30, 40, 40, c, 12)); C(aw - 40, 50, 12, '#ffd23f'); }
+      else if (art === 3) { [['2048', '#ffd86b', '#6a4a00', 0, 0], ['512', '#ffb36b', '#fff', 1, 0], ['64', '#ff8f6b', '#fff', 0, 1], ['8', '#f4667a', '#fff', 1, 1]].forEach(([n, c, tc, cx, cy]) => { R(40 + cx * 110, 8 + cy * 42, 104, 38, c, 8); g.fillStyle = tc; g.font = font(26, 900); g.textAlign = 'center'; g.fillText(n, ax + 92 + cx * 110, ay + 28 + cy * 42); }); }
+      else if (art === 4) { R(60, 0, 36, 34, '#ff7f8f', 8); R(60, 62, 36, 28, '#ffb36b', 8); R(180, 0, 36, 22, '#6fd6a8', 8); R(180, 54, 36, 36, '#5fb8e8', 8); R(112, 36, 28, 28, '#ffd86b', 8); }
+      else { g.strokeStyle = '#7a8cff'; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(ax + 20, ay + 20); g.lineTo(ax + aw - 20, ay + 20); g.moveTo(ax + 70, ay + 50); g.lineTo(ax + aw - 20, ay + 50); g.moveTo(ax + 20, ay + 78); g.lineTo(ax + 180, ay + 78); g.moveTo(ax + 120, ay + 20); g.lineTo(ax + 120, ay + 50); g.stroke(); C(50, 48, 11, '#ffd86b'); C(aw - 52, 78, 12, '#ff5a6e'); }
+      g.textAlign = 'center'; g.fillStyle = '#fff'; g.font = font(30, 800); g.fillText(name, x + w / 2, y + 129);
     });
-    tower(5, 1040);
-    [['▶ Google Play', 110], ['📱 App Store', 560]].forEach(([name, x]) => {
-      g.fillStyle = '#14091f'; rr(x, 1190, 410, 130, 30); g.fill();
-      g.fillStyle = '#fff'; g.font = font(42, 900); g.fillText(name, x + 205, 1235);
-      g.fillStyle = '#ffe9a8'; g.font = font(32, 700); g.fillText(t.soon, x + 205, 1288);
+    g.shadowColor = 'rgba(255,230,160,.8)'; g.shadowBlur = 40;
+    tower(3, 1095);
+    g.shadowBlur = 0;
+    [['▶ Google Play', 90], ['📱 App Store', 560]].forEach(([name, x]) => {
+      g.fillStyle = '#14091f'; rr(x, 1232, 430, 96, 26); g.fill();
+      g.strokeStyle = 'rgba(255,255,255,.35)'; g.lineWidth = 2; rr(x + 1, 1233, 428, 94, 26); g.stroke();
+      g.fillStyle = '#fff'; g.font = font(36, 900); g.fillText(name, x + 215, 1266);
+      g.fillStyle = '#ffe9a8'; g.font = font(26, 700); g.fillText(t.soon, x + 215, 1306);
     });
   } else if (kind === 'stats') {
     g.font = font(44, 700); g.fillText(t.posterStats, 540, 235);
@@ -2831,7 +2905,7 @@ function renderHelp() {
   const t = T[lang], tabs = {tower:t.hTower, daily:t.hDaily, snake:t.hSnake, brick:t.hBrick, pong:t.hPong, flap:t.hFlap, maze:t.hMaze};
   $('sheetTitle').textContent = t.howTitle;
   const key = 'help' + helpTab[0].toUpperCase() + helpTab.slice(1);
-  $('sheetBody').innerHTML = `<div class="tabs" id="helpTabs">${Object.entries(tabs).map(([id, n]) => `<button data-tab="${id}" aria-pressed="${helpTab === id}">${n}</button>`).join('')}</div>
+  $('sheetBody').innerHTML = `<div class="tabs" id="helpTabs">${Object.entries(tabs).map(([id, n]) => `<button data-tab="${id}" aria-pressed="${helpTab === id}">${TAB_IC[id] || ''} ${n}</button>`).join('')}</div>
     <div class="help-list">${t[key].split('\n').map(l => { const [e, x] = l.split('|'); return `<div class="help-row"><span>${e}</span><p>${x}</p></div>`; }).join('')}</div>`;
   $('helpTabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; helpTab = b.dataset.tab; renderHelp(); };
 }
@@ -2857,6 +2931,7 @@ function renderPoster() {
   };
 }
 
+const TAB_IC = {tower:'🏗️', daily:'📅', snake:'🐍', brick:'🧱', pong:'🏓', flap:'🐦', maze:'🧭', time:'⏱️', puzzle:'🔢', puz:'🔢'};
 function renderPause() {
   const t = T[lang];
   $('sheetTitle').textContent = t.paused;
@@ -3000,7 +3075,7 @@ function renderStats() {
   const rn = rankNo(meta.xp), lo = 30 * (rn - 1) * (rn - 1), hi = 30 * rn * rn, pct = Math.min(100, Math.round((meta.xp - lo) / (hi - lo) * 100));
   $('statHero').innerHTML = `<div class="rk">${rn}</div><div class="txt"><b>${t.statRank} ${rn} · ${rankName(rn)}</b><small>${meta.xp - lo} / ${hi - lo} ${t.statToNext}</small><div class="xpbar"><i style="width:${pct}%"></i></div></div>`;
   $('profCard').innerHTML = `<div class="stat-hero"><div class="rk">${rn}</div><div class="txt"><b>${t.statRank} ${rn} · ${rankName(rn)}</b><small>${meta.xp - lo} / ${hi - lo} ${t.statToNext}</small><div class="xpbar"><i style="width:${pct}%"></i></div></div></div><div class="pr-stats"><div><b>${best}</b><small>${t.best}</small></div><div><b>${meta.floor}</b><small>${t.bestFloor}</small></div><div><b>${gamesPlayed}</b><small>${t.gamesPlayed}</small></div></div>`;
-  $('statTabs').innerHTML = Object.entries(tabs).map(([id, name]) => `<button data-tab="${id}" aria-pressed="${statTab === id}">${name}</button>`).join('');
+  $('statTabs').innerHTML = Object.entries(tabs).map(([id, name]) => `<button data-tab="${id}" aria-pressed="${statTab === id}">${TAB_IC[id] || ''} ${name}</button>`).join('');
   $('statGrid').innerHTML = rows[statTab].map(([ic, name, value, big]) => big
     ? `<div class="stat-box big"><small>${ic} ${name}</small><b>${value}</b></div>`
     : `<div class="stat-box"><span class="ic">${ic}</span><small>${name}</small><b>${value}</b></div>`).join('');
@@ -3085,12 +3160,12 @@ async function maybeReview() {
 
 /* Yenilikler: her sürümde yalnızca bu listeler yenilenir */
 const NEWS = {
-  tr:{ done:[['🐦','Yeni Retro Oyun: Zıpla Kule, kule sütunlarının arasından zıpla, altın blokları topla'],['🧭','Yeni Retro Oyun: Labirent, tozları topla, bekçilerden kaç'],['🏅','4 yeni başarım: Zıpla Kule ve Labirent'],['🎓','Yeni oyunlarda da ilk girişte "Nasıl oynarım?" kartı'],['🌈','Yeni tanıtım ekranları: efektler, müzik, rekorlar ve tema önizlemesi'],['🎆','Yeni arka plan efekti: Havai Fişek'],['⏸️','Daha güzel duraklatma ekranları'],['✨','Ana ekranda cam efektli Yenilikler düğmesi']],
-       next:[['🍎','App Store’da yayın'],['🏬','Google Play’de yayın']] },
-  en:{ done:[['🐦','New Retro Game: Flap Tower, flap between tower columns and grab gold blocks'],['🧭','New Retro Game: Maze, collect the dust and dodge the guards'],['🏅','4 new achievements: Flap Tower and Maze'],['🎓','"How to play" card for the new games too'],['🌈','New intro screens: effects, music, records and a theme preview'],['🎆','New background effect: Fireworks'],['⏸️','Nicer pause screens'],['✨','Glass-effect What’s New button on the home screen']],
-       next:[['🍎','Release on the App Store'],['🏬','Release on Google Play']] }
+  tr:{ done:[['🌗','Gündüz / Gece: bulutlu gündüz ve yıldızlı, aylı gece (üst çubuktaki düğme)'],['🎛️','Yeni cam üst çubuk: dil, ses ve gündüz/gece bir arada'],['🎨','Ayarlar yenilendi: renkli ikonlar, seçili ses paketi ve müzik emojileri'],['🏷️','İstatistik ve Nasıl Oynanır sekmelerinde oyun ikonları'],['📲','Uygulamayı Paylaş görseli baştan tasarlandı: 6 oyun kutusu ve kule'],['🎆','Havai Fişek arka plan efekti']],
+       next:[['🎚️','Retro oyunlarda Kolay / Normal / Zor modları'],['🧭','Labirent için düğme kontrolü'],['🍎','App Store’da yayın'],['🏬','Google Play’de yayın']] },
+  en:{ done:[['🌗','Day / Night: cloudy day and starry moonlit night (button in the top bar)'],['🎛️','New glass top bar: language, sound and day/night together'],['🎨','Settings revamped: colored icons, emojis for the selected sound pack and music'],['🏷️','Game icons on the Stats and How to Play tabs'],['📲','Share the App image redesigned: 6 game tiles and a tower'],['🎆','Fireworks background effect']],
+       next:[['🎚️','Easy / Normal / Hard modes in retro games'],['🧭','Button controls for Maze'],['🍎','Release on the App Store'],['🏬','Release on Google Play']] }
 };
-const APP_NEWS = '1.13.0';
+const APP_NEWS = '1.14.0';
 const newsUnseen = () => store.get('newsSeen', '') !== APP_NEWS;
 function renderNews() {
   const t = T[lang];
@@ -4106,6 +4181,7 @@ $('btnFlap').onclick = () => { closeHub(); gameFromHub = true; howGate('flap', T
 $('flBack').onclick = () => { if (fl && fl.state === 'play') flPause(); else closeFlap(); };
 $('flPause').onclick = flPause;
 $('flArea').addEventListener('pointerdown', e => { if (e.target.closest('#flPanel button')) return; flFlap(); });
+document.addEventListener('click', e => { const b = e.target.closest('.pick-btn'); if (b) { b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); } });
 document.addEventListener('visibilitychange', () => { if (document.hidden && fl && fl.state === 'play') flPause(); });
 window.addEventListener('resize', () => { if (!$('fl').hidden && flCv) { flSize(); flDraw(); } });
 
@@ -4402,7 +4478,7 @@ window.addEventListener('resize', resize);
 /* ---------- Otomatik güncelleme (yalnızca telefonda) ----------
    GitHub'daki guncelleme/version.json daha yeni bir sürüm gösterirse arka planda indirir;
    oyun bir sonraki açılışta (veya arka plana alınıp dönüldüğünde) yeni sürümle gelir. */
-const WEB_VERSION = 35;
+const WEB_VERSION = 36;
 const UPDATE_URL = 'https://raw.githubusercontent.com/mustafasahbaz/solis-stack/main/guncelleme/version.json';
 async function checkUpdate() {
   const updater = window.Capacitor?.Plugins?.CapacitorUpdater;
