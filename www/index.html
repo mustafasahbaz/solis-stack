@@ -61,7 +61,6 @@
         </svg>
       </button>
     </div>
-    <div class="pill" id="themePill"><button id="btnThemes" aria-label="Tema" style="font-size:12.5px;letter-spacing:.04em;gap:5px;display:flex;align-items:center;padding:0 12px">🎨<span class="tp-txt" data-t="themeTitle">Tema</span></button></div>
   </div>
   <div class="right-tools">
     <div class="best"><small data-t="best">En İyi</small><b id="best">0</b></div>
@@ -412,7 +411,7 @@
     <div><b id="stGames">0</b><small data-t="gamesPlayed">Oyun</small></div>
   </div>
   <div class="play-card">
-  <div class="hero-game" aria-hidden="true">
+  <button class="hero-game" id="btnTowerHub" aria-label="Kule Oyunları">
     <svg class="mini-tower" viewBox="0 0 80 64" width="72" height="58">
       <g id="mtBase">
         <path d="M14 50l26 9 26-9v-12l-26 9-26-9z" fill="#c9503f"/><path d="M40 47v12l26-9v-12z" fill="#e06a4a"/><path d="M14 38l26 9 26-9-26-9z" fill="#ff9b6b"/>
@@ -420,8 +419,9 @@
       </g>
       <g class="mt-swing"><path d="M14 26l26 9 26-9v-12l-26 9-26-9z" fill="#c8527f"/><path d="M40 23v12l26-9v-12z" fill="#e3709a"/><path d="M14 14l26 9 26-9-26-9z" fill="#ffa6c4"/></g>
     </svg>
-    <div class="hg-text"><b data-t="heroTitle">Kule Oyunu</b><small data-t="heroSub">Blokları tam üst üste bırak, kuleni göğe çıkar</small></div>
-  </div>
+    <div class="hg-text"><b data-t="heroTitle">Kule Oyunu</b><small data-t="heroSub">Modlar · Tema · Blok görünümü</small></div>
+    <i class="hg-go">›</i>
+  </button>
   <button id="btnContinueSave" hidden></button>
   <button class="cta" id="btnStart" data-t="startGame">Oyuna Başla</button>
   <div class="lives-line" id="livesLine"></div>
@@ -468,7 +468,7 @@
     <button class="theme" data-theme="solis" aria-pressed="true"><span style="background:linear-gradient(135deg,#ffd3a0,#f47c7c 55%,#6d4a8e)"></span><em style="font-style:normal" data-t="solis">Solis Gün Batımı</em></button>
     <button class="theme" data-theme="pastel" aria-pressed="false"><span style="background:linear-gradient(135deg,#bfe6d8,#c9d2f5 50%,#f7c8d8)"></span><em style="font-style:normal" data-t="pastel">Pastel</em></button>
     <button class="theme" data-theme="neon" aria-pressed="false"><span style="background:linear-gradient(135deg,#0d0b2b,#7a2cff 55%,#19f0ff)"></span><em style="font-style:normal" data-t="neon">Neon Gece</em></button>
-    <button class="theme" data-theme="xmas" aria-pressed="false" hidden><span></span><em style="font-style:normal" data-t="xmas">Yılbaşı</em></button>
+    <button class="theme" data-theme="xmas" aria-pressed="false" hidden><span style="background:linear-gradient(135deg,#0b1f3f,#1f4a7a 55%,#dbeaf6)"></span><em style="font-style:normal" data-t="xmas">Yılbaşı</em></button>
     <button class="theme" data-theme="aurora" aria-pressed="false"><span style="background:linear-gradient(135deg,#071a2e,#146b6a 55%,#8dffb0)"></span><em style="font-style:normal" data-t="aurora">Kutup Işığı</em><small></small></button>
     <button class="theme" data-theme="ocean" aria-pressed="false"><span style="background:linear-gradient(135deg,#bdf3ff,#2f9fd0 50%,#123a6b)"></span><em style="font-style:normal" data-t="ocean">Derin Okyanus</em><small></small></button>
     <button class="theme" data-theme="galaxy" aria-pressed="false"><span style="background:linear-gradient(135deg,#07051f,#7a3c9c 55%,#ffd6ff)"></span><em style="font-style:normal" data-t="galaxy">Galaksi</em><small></small></button>
@@ -507,7 +507,7 @@
       </div>
       <div class="signature">
       <div id="signatureText"><strong>YigAs Teknoloji</strong> tarafından 🧡 ile üretildi</div>
-      <span class="ver-tag" id="verText">Sürüm 1.10.0</span>
+      <span class="ver-tag" id="verText">Sürüm 1.11.0</span>
       </div>
     </section>
 
@@ -650,6 +650,18 @@
     <div class="snake-panel" id="brkPanel"></div>
   </div>
 </div>
+<div class="snake brk" id="pg" hidden>
+  <div class="snake-head">
+    <button id="pgBack" aria-label="Geri">←</button>
+    <div><b id="pgScore">0</b><small id="pgInfo"></small></div>
+    <button id="pgPause" aria-label="Duraklat">⏸</button>
+  </div>
+  <div class="snake-badges" id="pgBadges"></div>
+  <div class="snake-area" id="pgArea">
+    <canvas id="pgCv"></canvas>
+    <div class="snake-panel" id="pgPanel"></div>
+  </div>
+</div>
 <div class="rec-pop" id="recPop" hidden></div>
 <div class="snake" id="snake" hidden>
   <div class="snake-head">
@@ -674,10 +686,16 @@
 <div class="modal-bg" id="hub" hidden>
   <div class="modal" role="dialog" aria-modal="true">
     <div class="modal-head"><h3 id="hubTitle"></h3><button class="close-btn" id="btnCloseHub" aria-label="Kapat">✕</button></div>
+    <div id="hubTower">
+      <button class="hub-item" id="btnTowerPlay"><span>🏗️</span><div><b data-t="towerClassic">Klasik Kule</b><small id="btnTowerPlaySub"></small></div></button>
+      <button class="hub-item" id="btnDailyTower"><span>📅</span><div><b data-t="dailyTower">Günün Kulesi</b><small id="btnDailyTowerSub"></small></div></button>
+      <button class="hub-item" id="btnThemesHub"><span>🎨</span><div><b data-t="themeTitle">Tema</b><small id="btnThemesSub"></small></div></button>
+      <button class="hub-item" id="btnSkinsHub"><span>🧱</span><div><b data-t="skins">Blok Görünümü</b><small id="btnSkinsHubSub"></small></div></button>
+    </div>
     <div id="hubGames">
       <button class="hub-item" id="btnTime" hidden style="display:none"><span>⏱️</span><div><b data-t="timeMode">60 Saniye Modu</b><small id="btnTimeSub"></small></div></button>
-      <button class="hub-item" id="btnDailyTower"><span>📅</span><div><b data-t="dailyTower">Günün Kulesi</b><small id="btnDailyTowerSub"></small></div></button>
       <button class="hub-item" id="btnBrick"><span>🧱</span><div><b data-t="brick">Tuğla Kırma</b><small id="btnBrickSub"></small></div></button>
+      <button class="hub-item" id="btnPong"><span>🏓</span><div><b data-t="pong">Pong</b><small id="btnPongSub"></small></div></button>
       <button class="hub-item" id="btnPuzzle"><span>🔢</span><div><b data-t="puzzle">Sayı Kulesi</b><small id="btnPuzzleSub"></small></div></button>
       <button class="hub-item" id="btnSnake"><span>🐍</span><div><b data-t="snake">Yılan Oyunu</b><small id="btnSnakeSub"></small></div></button>
     </div>
@@ -865,6 +883,9 @@
   #menu{gap:20px}
   @media (max-width:345px){.tp-txt{display:none}}
   .hero-game{flex:none;width:100%;display:flex;align-items:center;gap:12px;text-align:left}
+  .hero-game{background:none;color:inherit;font:inherit;cursor:pointer;padding:0;border:0}
+  .hero-game:active{transform:scale(.98)}
+  .hero-game .hg-go{margin-left:auto;font-style:normal;font-size:26px;opacity:.7;line-height:1}
   .hero-game .hg-text{display:flex;flex-direction:column;gap:2px;min-width:0}
   .hero-game b{font-size:15px;font-weight:900;letter-spacing:.04em}
   .hero-game small{font-size:11.5px;opacity:.82;line-height:1.3}
@@ -979,12 +1000,12 @@ const T = {
     timeMode:'60 Saniye Modu',timeOver:'Süre doldu',timeMiss:'-3 SANİYE',fire:'ATEŞ MODU ×2',daily:'Giriş Serisi',day:'Gün',dailyGot:'Bugünün ödülü: ',dailyNote:'Her gün gir, ödül büyüsün. Bir gün kaçırırsan seri baştan başlar.',ok:'Harika!',spinWord:'Çevirme',
     onb5:'Her gün çarkı çevir, görevi ve haftalık meydan okumayı tamamla, ödülleri topla. Menüdeki profil kartında rütbeni ve son 7 günü gör, skor kartını paylaş. Rekor kırdıkça ödül kazan! İstersen hazır olunca haber verelim; saatini sen seç!',chipFire:'Ateş Modu',
     timeShort:'60 Saniye',snake:'Yılan Oyunu',puzzle:'Sayı Kulesi',puzHelp:'Kaydırarak sayıları birleştir. Aynı iki sayı toplanır. 2048’e ulaş!',puzOver:'Hamle kalmadı!',puzAgain:'Yeniden dene',easy:'Kolay',hard:'Zor',extreme:'Çok Zor',snakeHelp:'Kaydır veya oklara dokun. Yemden sonra çıkan sürprizleri kaçırma!',noteEasy:'Kolay: yavaş, duvarlardan geçersin.',noteHard:'Zor: hızlı, duvar öldürür.',noteExtreme:'Çok Zor: çok hızlı, ortada engeller var.',paused:'Duraklatıldı',resume:'Devam Et',snakeOver:'Oyun bitti',levels:'Zorluk seç',newGame:'Zorluk değiştir',
-    onb6:'Retro Oyunlar’da Yılan, Sayı Kulesi ve Tuğla Kırma seni bekliyor. Yılanda 3 yem ye, soldaki 🚀 NOS dolsun. Her yeni rekor sana rütbe puanı ve çark hakkı kazandırır!',
+    onb6:'Retro Oyunlar’da Yılan, Sayı Kulesi, Tuğla Kırma ve Pong seni bekliyor. Yılanda 3 yem ye, soldaki 🚀 NOS dolsun. Her yeni rekor sana rütbe puanı ve çark hakkı kazandırır!',
     games:'Oyunlar',gamesCard:'Retro Oyunlar',rewards:'Ödüller',news:'Yenilikler',newsDone:'Bu sürümde yeni',newsNext:'Sırada ne var',rank:'Rütbe',rankUp:'Yeni rütbe: ',
     boardSize:'Alan boyutu',size_small:'Küçük',size_mid:'Orta',size_big:'Büyük',wallLabel:'Duvar',wallHit:'Çarpar',wallPass:'İçinden geçer',arenaLabel:'Arena teması',
     arena_grass:'Çimen',arena_desert:'Çöl',arena_ice:'Buz',arena_space:'Uzay',arena_neon:'Neon',item_life:'+1 Can',item_slow:'Yavaşladı',item_cut:'Kısaldı',item_double:'Çift puan',combo:'Seri',snakeSpin:'+1 çark hakkı',
     mainMenu:'Ana Menü',onbHome:'Çıkmak istersen 🏠 düğmesine ya da geri tuşuna dokun.',
-    xmas:'Yılbaşı',arena_xmas:'Yılbaşı',playSnake:'BAŞLAT',snow:'Kar Yağışı',gamesSub:'Yılan · Sayı Kulesi · Tuğla Kırma',spinReady:'çark hakkın var',rewardSubIdle:'Görev · Başarım',
+    xmas:'Yılbaşı',arena_xmas:'Yılbaşı',playSnake:'BAŞLAT',snow:'Kar Yağışı',gamesSub:'Tuğla Kırma · Pong · Yılan · Sayı Kulesi',spinReady:'çark hakkın var',rewardSubIdle:'Görev · Başarım',
     openGift:'Hediyeni aç',daysLeft:'gün kaldı',towerSpeed:'Kule Hızı',speed_calm:'Rahat',speed_normal:'Normal',speed_fast:'Hızlı',snakeOpts:'Görünüm ve seçenekler',skinLabel:'Yılan deseni',skin_plain:'Düz',skin_stripes:'Çizgili',skin_dots:'Benekli',skin_blocks:'Kare',dayLeft:'gün kaldı',giftNext:'Yarın yeni bir hediye seni bekliyor.',giftLast:'Yılın son hediyesini aldın.',giftOver:'Hediyeler aralık ayında geri dönecek.',newYear:'Mutlu yıllar!',giftTitle:'Yılbaşı Hediyesi',
     backup:'İlerlemeyi Yedekle',backupHelp:'Kodu kopyalayıp sakla. Uygulamayı yeniden yüklersen kodu aşağıya yapıştırıp rekorlarını ve ödüllerini geri al.',copyCode:'Yedek Kodunu Kopyala',sendCode:'Kodu Gönder',pasteHere:'Geri yüklemek için kodu buraya yapıştır',restore:'Geri Yükle',copied:'Kopyalandı ✔',copyByHand:'Kodu seçip elle kopyala.',badCode:'Kod geçersiz.',restoreConfirm:'Şu anki kayıtların silinip koddakiler gelecek. Onaylamak için tekrar dokun.',
     onb7:'Yılbaşı temasında kuleye kar yağar. Ayarlar’dan yağmur, konfeti, yıldız ya da çiçek efektini seç, müziğin tarzını değiştir; hepsini kapatabilirsin. Her gün sürpriz hediye var!',
@@ -992,14 +1013,14 @@ const T = {
     gShare:'Paylaş',shareApp:'Uygulamayı Paylaş',soon:'Yakında',inviteTop:'Gel, sen de oyna!',inviteBig1:'KAÇ KAT',inviteBig2:'ÇIKARSIN?',inviteSub:'Kule dizme · Yılan · Günlük ödüller',inviteText:'Solis Stack’i dene! Bakalım kaç kat çıkacaksın? Yakında Google Play ve App Store’da.',
     music:'Müzik',music_calm:'Sakin',music_dream:'Rüya',music_night:'Gece',music_bells:'Çan',music_off:'Kapalı',privacy:'Gizlilik ve KVKK',faqTitle:'Sık Sorulan Sorular',padLabel:'Tuşlar',pad_mid:'Normal',pad_big:'Büyük',pad_off:'Kaydırma',
     privacyText:'Veri sorumlusu: Mustafa ŞAHBAZ (YigAs Teknoloji), mustafa@mustafasahbaz.com\n\nSkorların ve ayarların yalnızca telefonunda tutulur. Üyelik, reklam ve takip yoktur.\n\n“Geliştiriciye Yaz” ile gönderirsen: mesajın, istersen yazdığın iletişim bilgisi, uygulama sürümü ve dil; geri bildirimini değerlendirmek ve yanıt vermek amacıyla, senin isteğinle, FormSubmit (yurt dışı) hizmeti üzerinden e-posta olarak iletilir.\n\nHatırlatma bildirimleri telefonunda oluşturulur; bunun için hiçbir veri gönderilmez.\n\nGüncelleme kontrolü sırasında GitHub IP adresini görebilir.\n\nKVKK 11. madde haklarını (bilgi alma, düzeltme, silme, itiraz) yukarıdaki adrese yazarak kullanabilirsin.',
-    faqText:'• İnternet gerekir mi?\nHayır. Yalnızca güncelleme ve mesaj göndermek için gerekir.\n\n• Ücretli mi?\nHayır. Reklam ve satın alma yok; çark da ücretsiz.\n\n• Rekorlarım silinir mi?\nUygulamayı silersen evet. Önce “İlerlemeyi Yedekle” ile kod al.\n\n• Derin Okyanus nasıl açılır?\nTüm oyunlarda toplam 100 tam isabet yap. Üst üste olması gerekmez.\n\n• Temayı, müziği ve efekti nasıl değiştiririm?\nTema için sol üstteki 🎨 düğmesine dokun. ☰ menüsünde Ayarlar’dan müzik tarzını, arka plan efektini ve hatırlatma saatini seç; her birini kapatabilirsin.\n\n• Rekor kırınca ne olur?\nHer oyunda yeni rekor +15 rütbe puanı verir. Ayrıca her oyun için günde bir kez +1 çark hakkı kazanırsın.\n\n• Çarktan ne çıkar?\nCan, Geniş Başlangıç, Altın Yağmuru, Ateş Başlangıcı ve rütbe puanı. Günde 1 çevirme hakkın var, görevler ekstra hak verir.',
+    faqText:'• İnternet gerekir mi?\nHayır. Yalnızca güncelleme ve mesaj göndermek için gerekir.\n\n• Ücretli mi?\nHayır. Reklam ve satın alma yok; çark da ücretsiz.\n\n• Rekorlarım silinir mi?\nUygulamayı silersen evet. Önce “İlerlemeyi Yedekle” ile kod al.\n\n• Derin Okyanus nasıl açılır?\nTüm oyunlarda toplam 100 tam isabet yap. Üst üste olması gerekmez.\n\n• Temayı, müziği ve efekti nasıl değiştiririm?\nTema için ana ekranda Kule Oyunu kartına dokun, sonra Tema’yı seç. ☰ menüsünde Ayarlar’dan müzik tarzını, arka plan efektini ve hatırlatma saatini seç; her birini kapatabilirsin.\n\n• Rekor kırınca ne olur?\nHer oyunda yeni rekor +15 rütbe puanı verir. Ayrıca her oyun için günde bir kez +1 çark hakkı kazanırsın.\n\n• Çarktan ne çıkar?\nCan, Geniş Başlangıç, Altın Yağmuru, Ateş Başlangıcı ve rütbe puanı. Günde 1 çevirme hakkın var, görevler ekstra hak verir.',
     spinning:'Dönüyor…',onbT2:'Tam zamanında bırak',onbT3:'Altın blok ve Son Şans',onbT4:'Her gün yeni ödül',onbT5:'Retro oyunlar',onbT6:'Kış geldi!',onbT7:'Temanı seç',
     writeTitle:'Geliştiriciye Yaz',writeAsk:'Ne yazmak istiyorsun?',writeHint:'Öneri, hata veya görüşünü yaz...',replyHint:'Cevap istersen e-posta veya telefon (isteğe bağlı)',send:'Gönder',sending:'Gönderiliyor...',
     sent:'Mesajın geliştiriciye ulaştı. Teşekkürler! 🧡',sendFail:'Gönderilemedi. İnternetini kontrol edip tekrar dene.',notActive:'Mesaj servisi henüz etkinleştirilmedi. Lütfen daha sonra tekrar dene.',tooShort:'Lütfen bir mesaj yaz.',
     replayIntro:'Tanıtımı Tekrar İzle',skip:'Geç',next:'İleri',startGame:'Oyuna Başla',shieldLocked:'🔒 Son Şans · 10. kat',
     onb1:'Işığa doğru kendi kuleni inşa et',onb2:'Blokları tam hizada bırak; üst üste 3 tam isabet bloğunu genişletir. Kule yükseldikçe ve seviye atladıkça hızlanır. 5 tam isabette alevler çıkar, 10’da maviye döner! ⏸ ile istediğin an duraklat.',
     onb3:'Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans seni 1 kez kurtarır; yandığında canınla devam edebilirsin!',
-    onb4:'Sol üstteki 🎨 düğmesinden Galaksi, Çöl ve Şeker gibi temaları seç, Ayarlar’dan ses paketini ve müziği değiştir, Retro Oyunlar’da Sayı Kulesi ile zekanı dene. Her gün Günün Kulesi’nde yeni bir görev seni bekliyor! Menüdeki Nasıl Oynanır’da her oyunun kısa rehberi var.',resumeGame:'Devam Et',version:'Sürüm 1.10.0',speedUp:'Hızlanıyor!',blueFire:'MAVİ ALEV ×2!',shareStats:'İstatistik Kartını Paylaş',statsTitle:'İstatistik Kartın',posterStats:'İSTATİSTİKLERİM',posterBest:'EN İYİ SKORUM',statRank:'Rütbe',statWeek:'Son 7 gün',statGamesWord:'oyun',statToNext:'sonraki rütbeye',statsShareText:'Solis Stack’te istatistiklerim bunlar! Sen de dene, bakalım beni geçebilecek misin? 🏗️',fmtSquare:'Kare',fmtStory:'Hikaye',featTower:'Kule',featSnake:'Yılan',featWheel:'Çark',featDaily:'Günlük',packLabel:'Ses Paketi',pack_bell:'Çan',pack_piano:'Piyano',pack_retro:'Retro',notifTimeLabel:'Bildirim Saati',themeTitle:'Tema',brick:'Tuğla Kırma',bkIntro:'Raketi sürükle, topla renkli blokları kır. Bölümler ilerledikçe zorlaşır!',bkLevel:'Bölüm',bkBonus:'bölüm bonusu',bkNext:'Sonraki bölüm ▶',bkWide:'Geniş raket',bkSlow:'Yavaş top',bkMulti:'Üç top',bkTap:'Dokun: fırlat',tabBrick:'Tuğla',hBrick:'Tuğla Kırma',spinWord:'çark hakkı',helpBrick:'🧱|Raketi parmağınla sürükle, topu düşürme.\n👆|Topu fırlatmak için dokun.\n🎨|Blokları kır; çift çizgili bloklar 2-3 vuruş ister.\n🔥|Raketine değmeden art arda kırdıkça puan çarpanı büyür.\n🎁|Düşen 🔷 geniş raket, 🐢 yavaş top, 🔱 üç top, ❤️ can getirir.',heroTitle:'Kule Oyunu',heroSub:'Blokları tam üst üste bırak, kuleni göğe çıkar',fxLabel:'Arka Plan Efekti',fx_snow:'❄️ Kar',fx_rain:'🌧️ Yağmur',fx_confetti:'🎊 Konfeti',fx_stars:'✨ Yıldız',fx_petals:'🌸 Çiçek',fx_off:'Kapalı',fireStart:'Ateş Başlangıcı',xp:'Rütbe Puanı',boostFire:'Ateş Başlangıcı aktif!',updTitle:'Yeni sürüm var! 🎉',updText:'Solis Stack’in yeni bir sürümü Google Play’de hazır. Güncelleyince en yeni özellikleri ve düzeltmeleri alırsın.',updBtn:'Google Play’de Güncelle',updLater:'Sonra'
+    onb4:'Kule Oyunu kartına basıp Tema’dan Galaksi, Çöl ve Şeker gibi temaları seç, Ayarlar’dan ses paketini ve müziği değiştir, Retro Oyunlar’da Sayı Kulesi ile zekanı dene. Her gün Günün Kulesi’nde yeni bir görev seni bekliyor! Menüdeki Nasıl Oynanır’da her oyunun kısa rehberi var.',resumeGame:'Devam Et',version:'Sürüm 1.11.0',speedUp:'Hızlanıyor!',blueFire:'MAVİ ALEV ×2!',shareStats:'İstatistik Kartını Paylaş',statsTitle:'İstatistik Kartın',posterStats:'İSTATİSTİKLERİM',posterBest:'EN İYİ SKORUM',statRank:'Rütbe',statWeek:'Son 7 gün',statGamesWord:'oyun',statToNext:'sonraki rütbeye',statsShareText:'Solis Stack’te istatistiklerim bunlar! Sen de dene, bakalım beni geçebilecek misin? 🏗️',fmtSquare:'Kare',fmtStory:'Hikaye',featTower:'Kule',featSnake:'Yılan',featWheel:'Çark',featDaily:'Günlük',packLabel:'Ses Paketi',pack_bell:'Çan',pack_piano:'Piyano',pack_retro:'Retro',notifTimeLabel:'Bildirim Saati',themeTitle:'Tema',pong:'Pong',pgIntro:'Raketi sürükle, topu rakibin arkasına geçir. İlk 7 sayıya ulaşan maçı kazanır!',pgWon:'Maçı kazandın!',tabPong:'Pong',hPong:'Pong',helpPong:'🏓|Raketi parmağınla sürükle, topu rakibin arkasına geçir.\n👆|Topu fırlatmak için dokun.\n🎯|İlk 7 sayıyı yapan maçı kazanır.\n⚡|Pas sayısı arttıkça top hızlanır; sonraki seviyede rakip güçlenir.\n🏆|Toplam sayın skorun olur, rekor kırdıkça ödül kazanırsın.',towerHub:'Kule Oyunları',towerClassic:'Klasik Kule',brick:'Tuğla Kırma',bkIntro:'Raketi sürükle, topla renkli blokları kır. Bölümler ilerledikçe zorlaşır!',bkLevel:'Bölüm',bkBonus:'bölüm bonusu',bkNext:'Sonraki bölüm ▶',bkWide:'Geniş raket',bkSlow:'Yavaş top',bkMulti:'Üç top',bkTap:'Dokun: fırlat',tabBrick:'Tuğla',hBrick:'Tuğla Kırma',spinWord:'çark hakkı',helpBrick:'🧱|Raketi parmağınla sürükle, topu düşürme.\n👆|Topu fırlatmak için dokun.\n🎨|Blokları kır; çift çizgili bloklar 2-3 vuruş ister.\n🔥|Raketine değmeden art arda kırdıkça puan çarpanı büyür.\n🎁|Düşen 🔷 geniş raket, 🐢 yavaş top, 🔱 üç top, ❤️ can getirir.',heroTitle:'Kule Oyunu',heroSub:'Modlar · Tema · Blok görünümü',fxLabel:'Arka Plan Efekti',fx_snow:'❄️ Kar',fx_rain:'🌧️ Yağmur',fx_confetti:'🎊 Konfeti',fx_stars:'✨ Yıldız',fx_petals:'🌸 Çiçek',fx_off:'Kapalı',fireStart:'Ateş Başlangıcı',xp:'Rütbe Puanı',boostFire:'Ateş Başlangıcı aktif!',updTitle:'Yeni sürüm var! 🎉',updText:'Solis Stack’in yeni bir sürümü Google Play’de hazır. Güncelleyince en yeni özellikleri ve düzeltmeleri alırsın.',updBtn:'Google Play’de Güncelle',updLater:'Sonra'
   },
   en:{
     dailyTower:"Tower of the Day",
@@ -1060,12 +1081,12 @@ const T = {
     timeMode:'60 Second Mode',timeOver:'Time is up',timeMiss:'-3 SECONDS',fire:'FIRE MODE ×2',daily:'Login Streak',day:'Day',dailyGot:'Today\'s reward: ',dailyNote:'Come back every day for bigger rewards. Miss a day and the streak restarts.',ok:'Great!',spinWord:'Spin',
     onb5:'Spin the wheel daily, finish the quest and the weekly challenge, and collect rewards. See your rank and last 7 days on the profile card in the menu, and share your score card. Break records to win rewards! We can remind you when it is ready; you pick the time!',chipFire:'Fire Mode',
     timeShort:'60 Seconds',snake:'Snake',puzzle:'Number Tower',puzHelp:'Swipe to merge numbers. Two equal numbers add up. Reach 2048!',puzOver:'No moves left!',puzAgain:'Try again',easy:'Easy',hard:'Hard',extreme:'Very Hard',snakeHelp:'Swipe or tap the arrows. Grab the surprises that pop up!',noteEasy:'Easy: slow, walls wrap around.',noteHard:'Hard: fast, walls are deadly.',noteExtreme:'Very Hard: very fast, with obstacles.',paused:'Paused',resume:'Resume',snakeOver:'Game over',levels:'Choose difficulty',newGame:'Change difficulty',
-    onb6:'Retro Games has Snake, Number Tower and Brick Breaker. In Snake, eat 3 to fill the 🚀 NOS on the left. Every new record earns rank points and a spin!',
+    onb6:'Retro Games has Snake, Number Tower, Brick Breaker and Pong. In Snake, eat 3 to fill the 🚀 NOS on the left. Every new record earns rank points and a spin!',
     games:'Games',gamesCard:'Retro Games',rewards:'Rewards',news:'What\'s New',newsDone:'New in this version',newsNext:'Coming next',rank:'Rank',rankUp:'New rank: ',
     boardSize:'Board size',size_small:'Small',size_mid:'Medium',size_big:'Large',wallLabel:'Walls',wallHit:'Deadly',wallPass:'Pass through',arenaLabel:'Arena theme',
     arena_grass:'Grass',arena_desert:'Desert',arena_ice:'Ice',arena_space:'Space',arena_neon:'Neon',item_life:'+1 Life',item_slow:'Slowed',item_cut:'Shortened',item_double:'Double points',combo:'Combo',snakeSpin:'+1 wheel spin',
     mainMenu:'Main Menu',onbHome:'To leave a game, tap 🏠 or the back button.',
-    xmas:'Holiday',arena_xmas:'Holiday',playSnake:'START',snow:'Snowfall',gamesSub:'Snake · Number Tower · Bricks',spinReady:'spins ready',rewardSubIdle:'Quest · Badges',
+    xmas:'Holiday',arena_xmas:'Holiday',playSnake:'START',snow:'Snowfall',gamesSub:'Bricks · Pong · Snake · Number Tower',spinReady:'spins ready',rewardSubIdle:'Quest · Badges',
     openGift:'Open your gift',daysLeft:'days left',towerSpeed:'Tower Speed',speed_calm:'Calm',speed_normal:'Normal',speed_fast:'Fast',snakeOpts:'Look and options',skinLabel:'Snake pattern',skin_plain:'Plain',skin_stripes:'Stripes',skin_dots:'Dots',skin_blocks:'Blocks',dayLeft:'day left',giftNext:'A new gift is waiting tomorrow.',giftLast:'You got the last gift of the year.',giftOver:'Gifts come back in December.',newYear:'Happy New Year!',giftTitle:'Holiday Gift',
     backup:'Back Up Progress',backupHelp:'Copy and keep this code. After reinstalling, paste it below to get your records and rewards back.',copyCode:'Copy Backup Code',sendCode:'Send the Code',pasteHere:'Paste a code here to restore',restore:'Restore',copied:'Copied ✔',copyByHand:'Select and copy the code.',badCode:'Invalid code.',restoreConfirm:'Your current records will be replaced. Tap again to confirm.',
     onb7:'Snow falls on your tower in the holiday theme. In Settings pick rain, confetti, stars or petals, change the music style, or turn them all off. There is a surprise gift every day!',
@@ -1073,14 +1094,14 @@ const T = {
     gShare:'Share',shareApp:'Share the App',soon:'Coming soon',inviteTop:'Come and play!',inviteBig1:'HOW HIGH',inviteBig2:'CAN YOU GO?',inviteSub:'Block stacking · Snake · Daily rewards',inviteText:'Try Solis Stack! How high can you stack? Coming soon to Google Play and the App Store.',
     music:'Music',music_calm:'Calm',music_dream:'Dream',music_night:'Night',music_bells:'Bells',music_off:'Off',privacy:'Privacy',faqTitle:'FAQ',padLabel:'Controls',pad_mid:'Normal',pad_big:'Large',pad_off:'Swipe only',
     privacyText:'Controller: Mustafa ŞAHBAZ (YigAs Teknoloji), mustafa@mustafasahbaz.com\n\nYour scores and settings stay on your phone. No accounts, ads or tracking.\n\nIf you use “Contact Developer”, your message, the optional contact detail, app version and language are emailed through FormSubmit (outside Türkiye) so your feedback can be handled and answered.\n\nReminder notifications are created on your phone; no data is sent for them.\n\nGitHub can see your IP address when the app checks for updates.\n\nYou may ask for access, correction or deletion by writing to the address above.',
-    faqText:'• Do I need internet?\nNo. Only for updates and sending messages.\n\n• Is it paid?\nNo. No ads or purchases; the wheel is free.\n\n• Will I lose my records?\nYes if you uninstall. Get a code with “Back Up Progress” first.\n\n• How do I unlock Deep Ocean?\nMake 100 perfect drops in total. They need not be in a row.\n\n• How do I change the theme, music and effect?\nTap the 🎨 button at the top for themes. In the ☰ menu, Settings lets you pick the music style, background effect and reminder time; each can be turned off.\n\n• What happens when I break a record?\nEvery new record gives +15 rank points, plus +1 spin once a day per game.\n\n• What can the wheel give?\nLives, Wide Start, Gold Rain, Fire Start and rank points. You get 1 spin a day, and quests give extra spins.',
+    faqText:'• Do I need internet?\nNo. Only for updates and sending messages.\n\n• Is it paid?\nNo. No ads or purchases; the wheel is free.\n\n• Will I lose my records?\nYes if you uninstall. Get a code with “Back Up Progress” first.\n\n• How do I unlock Deep Ocean?\nMake 100 perfect drops in total. They need not be in a row.\n\n• How do I change the theme, music and effect?\nFor themes, tap the Tower Game card on the home screen, then Theme. In the ☰ menu, Settings lets you pick the music style, background effect and reminder time; each can be turned off.\n\n• What happens when I break a record?\nEvery new record gives +15 rank points, plus +1 spin once a day per game.\n\n• What can the wheel give?\nLives, Wide Start, Gold Rain, Fire Start and rank points. You get 1 spin a day, and quests give extra spins.',
     spinning:'Spinning…',onbT2:'Drop it just right',onbT3:'Gold block and Last Chance',onbT4:'A new reward every day',onbT5:'Retro games',onbT6:'Winter is here!',onbT7:'Pick your theme',
     writeTitle:'Contact Developer',writeAsk:'What would you like to say?',writeHint:'Your idea, bug or feedback...',replyHint:'Email or phone if you want a reply (optional)',send:'Send',sending:'Sending...',
     sent:'Your message reached the developer. Thank you! 🧡',sendFail:'Could not send. Check your connection and try again.',notActive:'The message service is not active yet. Please try again later.',tooShort:'Please write a message.',
     replayIntro:'Watch Intro Again',skip:'Skip',next:'Next',startGame:'Start Game',shieldLocked:'🔒 Last Chance · floor 10',
     onb1:'Build your own tower toward the light',onb2:'Drop blocks in line; 3 perfect drops widen your block. The tower speeds up as it rises and as you level up. 5 perfect drops light flames, 10 turn them blue! Pause any time with ⏸.',
     onb3:'The Gold Block on every 7th floor gives +3. After floor 10 Last Chance saves you once, and you can use a life to continue when you fall!',
-    onb4:'Pick themes like Galaxy, Desert and Candy with the 🎨 button at the top, change the sound pack and music in Settings, try Number Tower in Retro Games. Tower of the Day brings a new challenge every day! How to Play in the menu has a short guide for each game.',resumeGame:'Continue',version:'Version 1.10.0',speedUp:'Faster!',blueFire:'BLUE FLAME ×2!',shareStats:'Share Stats Card',statsTitle:'Your Stats Card',posterStats:'MY STATS',posterBest:'MY BEST SCORE',statRank:'Rank',statWeek:'Last 7 days',statGamesWord:'games',statToNext:'to next rank',statsShareText:'These are my Solis Stack stats! Try it and see if you can beat me 🏗️',fmtSquare:'Square',fmtStory:'Story',featTower:'Tower',featSnake:'Snake',featWheel:'Wheel',featDaily:'Daily',packLabel:'Sound Pack',pack_bell:'Bell',pack_piano:'Piano',pack_retro:'Retro',notifTimeLabel:'Reminder Time',themeTitle:'Theme',brick:'Brick Breaker',bkIntro:'Drag the paddle and smash the colorful bricks with the ball. Levels get harder!',bkLevel:'Level',bkBonus:'level bonus',bkNext:'Next level ▶',bkWide:'Wide paddle',bkSlow:'Slow ball',bkMulti:'Triple ball',bkTap:'Tap to launch',tabBrick:'Brick',hBrick:'Brick Breaker',spinWord:'spin',helpBrick:'🧱|Drag the paddle with your finger and keep the ball alive.\n👆|Tap to launch the ball.\n🎨|Smash the bricks; outlined bricks take 2-3 hits.\n🔥|Break bricks without touching the paddle to grow your multiplier.\n🎁|Falling 🔷 wide paddle, 🐢 slow ball, 🔱 triple ball and ❤️ life help you.',heroTitle:'Tower Game',heroSub:'Stack the blocks perfectly and reach the sky',fxLabel:'Background Effect',fx_snow:'❄️ Snow',fx_rain:'🌧️ Rain',fx_confetti:'🎊 Confetti',fx_stars:'✨ Stars',fx_petals:'🌸 Petals',fx_off:'Off',fireStart:'Fire Start',xp:'Rank Points',boostFire:'Fire Start active!',updTitle:'A new version is out! 🎉',updText:'A new version of Solis Stack is ready on Google Play. Update to get the latest features and fixes.',updBtn:'Update on Google Play',updLater:'Later'
+    onb4:'Pick themes like Galaxy, Desert and Candy from the Tower Game card, change the sound pack and music in Settings, try Number Tower in Retro Games. Tower of the Day brings a new challenge every day! How to Play in the menu has a short guide for each game.',resumeGame:'Continue',version:'Version 1.10.0',speedUp:'Faster!',blueFire:'BLUE FLAME ×2!',shareStats:'Share Stats Card',statsTitle:'Your Stats Card',posterStats:'MY STATS',posterBest:'MY BEST SCORE',statRank:'Rank',statWeek:'Last 7 days',statGamesWord:'games',statToNext:'to next rank',statsShareText:'These are my Solis Stack stats! Try it and see if you can beat me 🏗️',fmtSquare:'Square',fmtStory:'Story',featTower:'Tower',featSnake:'Snake',featWheel:'Wheel',featDaily:'Daily',packLabel:'Sound Pack',pack_bell:'Bell',pack_piano:'Piano',pack_retro:'Retro',notifTimeLabel:'Reminder Time',themeTitle:'Theme',pong:'Pong',pgIntro:'Drag the paddle and send the ball past your opponent. First to 7 wins the match!',pgWon:'Match won!',tabPong:'Pong',hPong:'Pong',helpPong:'🏓|Drag the paddle with your finger and send the ball past your opponent.\n👆|Tap to launch the ball.\n🎯|First to 7 points wins the match.\n⚡|The ball speeds up with each rally; the opponent gets tougher each level.\n🏆|Your total points are your score; break records to win rewards.',towerHub:'Tower Games',towerClassic:'Classic Tower',brick:'Brick Breaker',bkIntro:'Drag the paddle and smash the colorful bricks with the ball. Levels get harder!',bkLevel:'Level',bkBonus:'level bonus',bkNext:'Next level ▶',bkWide:'Wide paddle',bkSlow:'Slow ball',bkMulti:'Triple ball',bkTap:'Tap to launch',tabBrick:'Brick',hBrick:'Brick Breaker',spinWord:'spin',helpBrick:'🧱|Drag the paddle with your finger and keep the ball alive.\n👆|Tap to launch the ball.\n🎨|Smash the bricks; outlined bricks take 2-3 hits.\n🔥|Break bricks without touching the paddle to grow your multiplier.\n🎁|Falling 🔷 wide paddle, 🐢 slow ball, 🔱 triple ball and ❤️ life help you.',heroTitle:'Tower Game',heroSub:'Modes · Theme · Block look',fxLabel:'Background Effect',fx_snow:'❄️ Snow',fx_rain:'🌧️ Rain',fx_confetti:'🎊 Confetti',fx_stars:'✨ Stars',fx_petals:'🌸 Petals',fx_off:'Off',fireStart:'Fire Start',xp:'Rank Points',boostFire:'Fire Start active!',updTitle:'A new version is out! 🎉',updText:'A new version of Solis Stack is ready on Google Play. Update to get the latest features and fixes.',updBtn:'Update on Google Play',updLater:'Later'
   }
 };
 
@@ -1299,7 +1320,7 @@ function start(nextMode = mode) {
 function toMenu() {
   stopCountdown(); $('btnHome').textContent = '🏠';
   state = 'menu'; paused = false; baseTower(true); mode = 'normal'; updateHud();
-  $('menu').hidden = false; $('over').hidden = true; $('homeWrap').hidden = true; $('themePill').hidden = false;
+  $('menu').hidden = false; $('over').hidden = true; $('homeWrap').hidden = true;
   $('hud').hidden = true; $('hint').hidden = true;
   refreshMenu();
 }
@@ -1440,7 +1461,7 @@ function resumeSaved() {
   state = 'play'; spawn(); showPlayUi(); updateHud(); startCountdown();
 }
 function showPlayUi() {
-  $('menu').hidden = true; $('over').hidden = true; $('homeWrap').hidden = false; $('themePill').hidden = true;
+  $('menu').hidden = true; $('over').hidden = true; $('homeWrap').hidden = false;
   $('hud').hidden = false; $('hint').hidden = false; $('btnHome').textContent = '⏸';
   $('toast').className = 'toast'; $('toast').textContent = '';
 }
@@ -1869,7 +1890,7 @@ function loop(now) {
   if (state !== 'play' && now - last < 30) { requestAnimationFrame(loop); return; }
   const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
   // Yılan açıkken arkadaki kuleyi çizmeye gerek yok
-  if ($('snake').hidden && $('puz').hidden && $('brk').hidden) { update(dt); render(); }
+  if ($('snake').hidden && $('puz').hidden && $('brk').hidden && $('pg').hidden) { update(dt); render(); }
   requestAnimationFrame(loop);
 }
 
@@ -1942,11 +1963,13 @@ function setDView(v) {
   $('drawerTitle').textContent = titles[v] || t.drawerTitle;
   const m = $('drawer').querySelector('.modal'); if (m) m.scrollTop = 0;
 }
-function openThemes() { themeFromDrawer = !$('drawer').hidden; $('btnThemeBack').hidden = !themeFromDrawer; $('drawer').hidden = true; $('themeModal').hidden = false; }
+let themeHub = null;
+function openThemes() { themeHub = lastHubKind; lastHubKind = null; themeFromDrawer = !$('drawer').hidden; $('btnThemeBack').hidden = !(themeFromDrawer || themeHub); $('drawer').hidden = true; $('themeModal').hidden = false; }
 function closeThemes(back) {
   $('themeModal').hidden = true;
-  const was = themeFromDrawer; themeFromDrawer = false;
+  const was = themeFromDrawer, hb = themeHub; themeFromDrawer = false; themeHub = null;
   if (back === true && was) openDrawer();
+  else if (back === true && hb) openHub(hb);
 }
 function closeDrawer() {
   $('drawer').hidden = true;
@@ -1968,7 +1991,7 @@ $('rowStats').onclick = () => setDView('stats');
 $('rowSettings').onclick = () => setDView('settings');
 $('rowFaq').onclick = () => setDView('faq');
 $('rowThemes').onclick = openThemes;
-$('btnThemes').onclick = openThemes;
+$('btnThemesHub').onclick = () => { closeHub(); openThemes(); };
 $('btnCloseThemes').onclick = () => closeThemes();
 $('btnThemeBack').onclick = () => closeThemes(true);
 $('themeModal').onclick = e => { if (e.target === $('themeModal')) closeThemes(); };
@@ -2005,7 +2028,7 @@ $('drawerNotifTimeBtn').onclick = () => {
 $('btnMenu').onclick = toMenu;
 
 /* ---------- Kayıtlı ilerleme: can, çark, görev, başarımlar ---------- */
-const DEFAULT_META = {brickBest:0, brickLevel:1, brickGames:0, records:0, recTower:'', recSnake:'', recPuzzle:'', recBrick:'', lives:0, wide:0, rain:0, fireStart:0, perfects:0, floor:0, spins:0, bestTime:0, loginDay:'', loginStreak:0, xp:0, snakeSize:'mid', snakeWrap:false, snakeArena:'grass', snakeSpinDay:'', spinDay:'', quest:null, quests:0, ach:[], log:null, wk:null};
+const DEFAULT_META = {pongBest:0, pongLevel:1, pongGames:0, recPong:'', brickBest:0, brickLevel:1, brickGames:0, records:0, recTower:'', recSnake:'', recPuzzle:'', recBrick:'', lives:0, wide:0, rain:0, fireStart:0, perfects:0, floor:0, spins:0, bestTime:0, loginDay:'', loginStreak:0, xp:0, snakeSize:'mid', snakeWrap:false, snakeArena:'grass', snakeSpinDay:'', spinDay:'', quest:null, quests:0, ach:[], log:null, wk:null};
 let meta = {...DEFAULT_META};
 try { Object.assign(meta, JSON.parse(store.get('meta', '{}'))); } catch (e) {}
 // Bozuk ya da elle değiştirilmiş kayıt oyunu çökertmesin: her alan beklenen türe zorlanır
@@ -2084,6 +2107,8 @@ const ACHS = [
   {id:'bk1', icon:'🧱', tr:['Tuğla kırıcı','Tuğla Kırma’da ilk bölümü bitir'], en:['Brick breaker','Clear the first Brick Breaker level'], ok:() => meta.brickLevel >= 2},
   {id:'bk5', icon:'🔨', tr:['Yıkım ekibi','Tuğla Kırma’da 5. bölüme ulaş'], en:['Demolition crew','Reach level 5 in Brick Breaker'], ok:() => meta.brickLevel >= 5},
   {id:'bk10', icon:'💥', tr:['Duvar ustası','Tuğla Kırma’da 10. bölüme ulaş'], en:['Wall master','Reach level 10 in Brick Breaker'], ok:() => meta.brickLevel >= 10},
+  {id:'pg1', icon:'🏓', tr:['Raket ustası','Pong’da ilk maçı kazan'], en:['Paddle master','Win your first Pong match'], ok:() => meta.pongLevel >= 2},
+  {id:'pg5', icon:'🤖', tr:['Yapay zekâ avcısı','Pong’da 5. seviyeye ulaş'], en:['AI hunter','Reach level 5 in Pong'], ok:() => meta.pongLevel >= 5},
   {id:'quest', icon:'📅', tr:['Görev adamı','Bir günlük görevi bitir'], en:['On a mission','Finish a daily quest'], ok:() => meta.quests >= 1}
 ];
 const LOCKS = { aurora:() => meta.floor >= 20, ocean:() => meta.perfects >= 100, galaxy:() => meta.floor >= 40, desert:() => meta.perfects >= 300, candy:() => meta.quests >= 5 };
@@ -2336,7 +2361,7 @@ const DAILY = [
   {icon:'🎡', give:{spins:1}}, {icon:'❤️', give:{lives:1}}, {icon:'🎁', give:{lives:2, spins:1}}
 ];
 function claimDaily() {
-  if (meta.loginDay === today() || !$('snake').hidden || !$('puz').hidden || !$('brk').hidden) return;
+  if (meta.loginDay === today() || !$('snake').hidden || !$('puz').hidden || !$('brk').hidden || !$('pg').hidden) return;
   const y = new Date(); y.setDate(y.getDate() - 1);
   const yesterday = y.getFullYear() + '-' + (y.getMonth() + 1) + '-' + y.getDate();
   meta.loginStreak = meta.loginDay === yesterday ? meta.loginStreak + 1 : 1;
@@ -2667,11 +2692,11 @@ $('puzNew').onclick = puzNew;
 
 let helpTab = 'tower';
 function openHelp() {
-  helpTab = !$('brk').hidden ? 'brick' : !$('snake').hidden ? 'snake' : mode === 'time' ? 'time' : mode === 'daily' ? 'daily' : 'tower';
+  helpTab = !$('pg').hidden ? 'pong' : !$('brk').hidden ? 'brick' : !$('snake').hidden ? 'snake' : mode === 'time' ? 'time' : mode === 'daily' ? 'daily' : 'tower';
   openSheet('help');
 }
 function renderHelp() {
-  const t = T[lang], tabs = {tower:t.hTower, daily:t.hDaily, snake:t.hSnake, brick:t.hBrick};
+  const t = T[lang], tabs = {tower:t.hTower, daily:t.hDaily, snake:t.hSnake, brick:t.hBrick, pong:t.hPong};
   $('sheetTitle').textContent = t.howTitle;
   const key = 'help' + helpTab[0].toUpperCase() + helpTab.slice(1);
   $('sheetBody').innerHTML = `<div class="tabs" id="helpTabs">${Object.entries(tabs).map(([id, n]) => `<button data-tab="${id}" aria-pressed="${helpTab === id}">${n}</button>`).join('')}</div>
@@ -2760,14 +2785,19 @@ let lastHubKind = null, sheetHub = null;
 function closeHub() { $('hub').hidden = true; lastHubKind = hubKind; hubKind = null; setTimeout(() => { lastHubKind = null; }, 0); }
 function renderHub() {
   const t = T[lang];
-  $('hubTitle').textContent = t[hubKind === 'games' ? 'games' : 'rewards'];
+  $('hubTitle').textContent = t[hubKind === 'games' ? 'games' : hubKind === 'tower' ? 'towerHub' : 'rewards'];
+  $('hubTower').hidden = hubKind !== 'tower';
   $('hubGames').hidden = hubKind !== 'games';
   $('hubRewards').hidden = hubKind !== 'rewards';
   $('btnTimeSub').textContent = t.best + ' ' + meta.bestTime;
+  $('btnTowerPlaySub').textContent = t.best + ' ' + best;
+  $('btnThemesSub').textContent = T[lang][themeName] || '';
+  $('btnSkinsHubSub').textContent = t['bskin_' + blockSkin().id];
   $('btnDailyTowerSub').textContent = dailyState().done ? t.dailyDone : t['rule_' + dailyRule().id];
   $('btnSkinsSub').textContent = t['bskin_' + blockSkin().id];
   $('btnPuzzleSub').textContent = t.best + ' ' + puzBest();
   $('btnBrickSub').textContent = t.best + ' ' + meta.brickBest;
+  $('btnPongSub').textContent = t.best + ' ' + meta.pongBest;
   $('btnSnakeSub').textContent = t.best + ' ' + Math.max(0, ...Object.values(meta.snake || {}));
   $('btnWheelSub').textContent = t.spinsLeft + spinsLeft();
   $('btnQuestSub').textContent = questDef()[lang];
@@ -2775,6 +2805,9 @@ function renderHub() {
   $('btnAchSub').textContent = meta.ach.length + ' / ' + ACHS.length;
 }
 $('btnGames').onclick = () => openHub('games');
+$('btnTowerHub').onclick = () => openHub('tower');
+$('btnTowerPlay').onclick = () => { closeHub(); newRecord = false; start('normal'); };
+$('btnSkinsHub').onclick = () => { closeHub(); openSheet('skins'); };
 $('btnRewards').onclick = () => openHub('rewards');
 $('btnCloseHub').onclick = closeHub;
 $('hub').onclick = e => { if (e.target === $('hub')) closeHub(); };
@@ -2812,12 +2845,13 @@ function renderSkins() {
 let statTab = 'tower';
 function renderStats() {
   const t = T[lang];
-  const tabs = {tower:t.tabTower, snake:t.tabSnake, brick:t.tabBrick, daily:t.tabDaily};
+  const tabs = {tower:t.tabTower, snake:t.tabSnake, brick:t.tabBrick, pong:t.tabPong, daily:t.tabDaily};
   const rows = {
     tower:[['🏆', t.best, best, true], ['🏗️', t.bestFloor, meta.floor], ['⚡', t.maxLevel, maxLevel], ['🎮', t.gamesPlayed, gamesPlayed], ['🎯', t.perfectWord, meta.perfects], ['🏅', t.badgeWord, meta.ach.length]],
     time:[['🏆', t.best, meta.bestTime, true], ['🎮', t.gamesPlayed, meta.timeGames || 0]],
     snake:[['🐍', t.hard, snakeBest('hard'), true], ['🌱', t.easy, snakeBest('easy')], ['🔥', t.extreme, snakeBest('extreme')], ['🎮', t.gamesPlayed, meta.snakeGames || 0]],
     brick:[['🏆', t.best, meta.brickBest, true], ['🧱', t.bkLevel, meta.brickLevel], ['🎮', t.gamesPlayed, meta.brickGames || 0]],
+    pong:[['🏆', t.best, meta.pongBest, true], ['🏓', t.bkLevel, meta.pongLevel], ['🎮', t.gamesPlayed, meta.pongGames || 0]],
     daily:[['📅', t.todayBest, dailyState().best, true], ['✅', t.daysDone, meta.towerWins || 0]]
   };
   // Üstte rütbe kartı: rütbe, puan çubuğu
@@ -2909,12 +2943,12 @@ async function maybeReview() {
 
 /* Yenilikler: her sürümde yalnızca bu listeler yenilenir */
 const NEWS = {
-  tr:{ done:[['🧱','Yeni Retro Oyun: Tuğla Kırma, bölüm bölüm zorlaşan blok kırma'],['🏆','Rekor ödülleri: her yeni rekor rütbe puanı ve çark hakkı kazandırır'],['🏅','5 yeni başarım: rekorlar ve Tuğla Kırma'],['↩️','Ödüller ve Retro Oyunlar içinde geri düğmesi'],['🧱','Blok Görünümü artık Ayarlar’da'],['🧹','60 Saniye modu kaldırıldı']],
+  tr:{ done:[['🏓','Yeni Retro Oyun: Pong, yapay zekâya karşı maç, her seviyede daha zor rakip'],['🏗️','Kule Oyunu kartına bas: Klasik Kule, Günün Kulesi, Tema ve Blok Görünümü tek yerde'],['🎨','Üstteki Tema düğmesi kaldırıldı, tema artık Kule Oyunları içinde'],['🎄','Yılbaşı teması kutusu diğerleriyle uyumlu'],['🏅','2 yeni başarım: Pong'],['📅','Günün Kulesi, Kule Oyunları’na taşındı']],
        next:[['🍎','App Store’da yayın'],['🏬','Google Play’de yayın']] },
-  en:{ done:[['🧱','New Retro Game: Brick Breaker, levels that get tougher'],['🏆','Record rewards: every new record gives rank points and a spin'],['🏅','5 new achievements: records and Brick Breaker'],['↩️','Back button inside Rewards and Retro Games'],['🧱','Block Look is now in Settings'],['🧹','60 Second mode removed']],
+  en:{ done:[['🏓','New Retro Game: Pong, play matches against an AI that gets tougher each level'],['🏗️','Tap the Tower Game card: Classic Tower, Tower of the Day, Theme and Block Look in one place'],['🎨','The top Theme button is gone, themes now live in Tower Games'],['🎄','Christmas theme tile now matches the others'],['🏅','2 new achievements: Pong'],['📅','Tower of the Day moved to Tower Games']],
        next:[['🍎','Release on the App Store'],['🏬','Release on Google Play']] }
 };
-const APP_NEWS = '1.10.0';
+const APP_NEWS = '1.11.0';
 const newsUnseen = () => store.get('newsSeen', '') !== APP_NEWS;
 function renderNews() {
   const t = T[lang];
@@ -3555,12 +3589,172 @@ $('brkArea').addEventListener('pointermove', bkPointer);
 document.addEventListener('visibilitychange', () => { if (document.hidden && bk && bk.state === 'play') bkPause(); });
 window.addEventListener('resize', () => { if (!$('brk').hidden && bkCv) { bkSize(); bkDraw(); } });
 
+/* ---------- Pong (Retro Oyun) ---------- */
+const PG_W = 360, PG_H = 520, PG_PW = 72, PG_PH = 12, PG_YP = 488, PG_YA = 20, PG_R = 7, PG_WIN = 7;
+let pg = null, pgFrame = 0, pgCv = null, pgCtx = null, pgScale = 1, pgKeys = {};
+const pgSpeed = lv => Math.min(470, 260 + lv * 16);
+const pgAiSpeed = lv => Math.min(400, 130 + lv * 30);
+function pgServe() {
+  pg.ball = {x:pg.pad.x, y:PG_YP - PG_R - 1, vx:0, vy:0, stuck:true}; pg.rally = 0; pg.aiPad.x = PG_W / 2; pg.aiPad.err = 0;
+}
+function pgLevelStart(lv) {
+  pg.level = lv; pg.me = 0; pg.ai = 0; pg.state = 'play'; pgServe();
+  meta.pongLevel = Math.max(meta.pongLevel, lv); saveMeta();
+}
+function pgStart() {
+  pg = {state:'play', level:1, score:0, me:0, ai:0, pad:{x:PG_W / 2}, aiPad:{x:PG_W / 2, err:0}, ball:null, rally:0, t:0, parts:[], msg:'', msgUntil:0, startBest:meta.pongBest, record:false, prev:performance.now()};
+  meta.pongGames++; logDay(); pgLevelStart(1); sfx.start(); pgHud(); pgPanel(null);
+  cancelAnimationFrame(pgFrame); pgFrame = requestAnimationFrame(pgLoop);
+}
+function pgSay(m) { pg.msg = m; pg.msgUntil = pg.t + 1.2; }
+function pgSize() {
+  const area = $('pgArea'), aw = area.clientWidth || 340, ah = area.clientHeight || 480, dpr = Math.min(2, window.devicePixelRatio || 1);
+  pgScale = Math.max(.3, Math.min(aw / PG_W, ah / PG_H));
+  pgCv.style.width = Math.floor(PG_W * pgScale) + 'px'; pgCv.style.height = Math.floor(PG_H * pgScale) + 'px';
+  pgCv.width = Math.floor(PG_W * pgScale * dpr); pgCv.height = Math.floor(PG_H * pgScale * dpr);
+  pgCtx.setTransform(pgCv.width / PG_W, 0, 0, pgCv.height / PG_H, 0, 0);
+}
+function openPong() {
+  initAudio(); pgCv = $('pgCv'); pgCtx = pgCv.getContext('2d');
+  $('pg').hidden = false; pg = null; pgSize(); pgHud(); pgPanel('start'); pgDraw();
+}
+function closePong() {
+  saveMeta(); cancelAnimationFrame(pgFrame); pg = null; pgKeys = {};
+  $('pg').hidden = true; last = performance.now(); refreshMenu();
+  if (gameFromHub) { gameFromHub = false; openHub('games'); }
+}
+function pgPause() {
+  if (!pg || (pg.state !== 'play' && pg.state !== 'pause')) return;
+  if (pg.state === 'play') { pg.state = 'pause'; saveMeta(); pgPanel('paused'); }
+  else { pg.state = 'play'; pg.prev = performance.now(); pgPanel(null); }
+}
+function pgPoint(me) {
+  if (me) { pg.me++; pg.score++; if (pg.score > meta.pongBest) meta.pongBest = pg.score; sfx.gold();
+    if (!pg.record && pg.startBest > 0 && pg.score > pg.startBest) { pg.record = true; recordReward('Pong'); } }
+  else { pg.ai++; sfx.over(); vibrate(30); }
+  for (let i = 0; i < 8; i++) pg.parts.push({x:pg.ball.x, y:me ? 8 : PG_H - 8, vx:(Math.random() - .5) * 200, vy:(me ? 1 : -1) * Math.random() * 120, life:.5, hue:me ? 45 : 350});
+  if (pg.me >= PG_WIN) { pgWin(); return; }
+  if (pg.ai >= PG_WIN) { pgEnd(); return; }
+  pgServe(); pgSay(me ? '+1' : '−1');
+}
+function pgWin() {
+  pg.state = 'clear'; pg.bonus = 20 + pg.level * 10; pg.score += pg.bonus; if (pg.score > meta.pongBest) meta.pongBest = pg.score;
+  meta.pongLevel = Math.max(meta.pongLevel, pg.level + 1); pgAch(); saveMeta(); pgHud(); pgPanel('clear');
+}
+function pgEnd() {
+  pg.state = 'over'; vibrate(60);
+  if (pg.score > pg.startBest) pg.record = true;
+  addXp(Math.floor(pg.score / 2)); pgAch(); saveMeta(); pgHud(); pgPanel('over');
+}
+function pgAch() { const got = newAchLines(); if (got.length) showPop(T[lang].achNew.replace(/[:：]\s*$/, ''), got); }
+function pgBounce(ball, padX, up, spd) {
+  const rel = Math.max(-1, Math.min(1, (ball.x - padX) / (PG_PW / 2))), a = rel * 1.05;
+  ball.vx = spd * Math.sin(a); ball.vy = (up ? -1 : 1) * spd * Math.cos(a);
+}
+function pgStep(dt) {
+  const b = pg.ball, base = pgSpeed(pg.level), spd = base * (1 + Math.min(.35, pg.rally * .025));
+  if (pgKeys.l) pg.pad.x -= 360 * dt; if (pgKeys.r) pg.pad.x += 360 * dt;
+  pg.pad.x = Math.max(PG_PW / 2, Math.min(PG_W - PG_PW / 2, pg.pad.x));
+  /* Rakip yapay zekâ: topa doğru, sınırlı hızla ve küçük bir hata payıyla gider */
+  const ai = pg.aiPad, target = b.stuck || b.vy > 0 ? PG_W / 2 : b.x + ai.err, mv = pgAiSpeed(pg.level) * dt, dx = target - ai.x;
+  ai.x += Math.max(-mv, Math.min(mv, dx)); ai.x = Math.max(PG_PW / 2, Math.min(PG_W - PG_PW / 2, ai.x));
+  if (b.stuck) { b.x = pg.pad.x; b.y = PG_YP - PG_R - 1; }
+  else {
+    const sp = Math.hypot(b.vx, b.vy) || spd, k = spd / sp; b.vx *= k; b.vy *= k;
+    if (Math.abs(b.vy) < spd * .25) { b.vy = (b.vy < 0 ? -1 : 1) * spd * .25; b.vx *= Math.sqrt(1 - .0625) * spd / (Math.abs(b.vx) || 1) ; }
+    const n = Math.max(1, Math.ceil(spd * dt / 3)), h = dt / n;
+    for (let i = 0; i < n; i++) {
+      b.x += b.vx * h; b.y += b.vy * h;
+      if (b.x < PG_R) { b.x = PG_R; b.vx = Math.abs(b.vx); tone(260, {type:'triangle', dur:.05, vol:.08}); }
+      else if (b.x > PG_W - PG_R) { b.x = PG_W - PG_R; b.vx = -Math.abs(b.vx); tone(260, {type:'triangle', dur:.05, vol:.08}); }
+      if (b.vy > 0 && b.y + PG_R >= PG_YP && b.y - PG_R <= PG_YP + PG_PH && Math.abs(b.x - pg.pad.x) <= PG_PW / 2 + PG_R) {
+        pg.rally++; pgBounce(b, pg.pad.x, true, base * (1 + Math.min(.35, pg.rally * .025))); b.y = PG_YP - PG_R;
+        ai.err = (Math.random() - .5) * 2 * Math.max(6, 40 - pg.level * 3); tone(220, {type:'triangle', dur:.08, vol:.14}); vibrate(8);
+      } else if (b.vy < 0 && b.y - PG_R <= PG_YA + PG_PH && b.y + PG_R >= PG_YA && Math.abs(b.x - ai.x) <= PG_PW / 2 + PG_R) {
+        pg.rally++; pgBounce(b, ai.x, false, base * (1 + Math.min(.35, pg.rally * .025))); b.y = PG_YA + PG_PH + PG_R;
+        tone(330, {type:'triangle', dur:.08, vol:.12});
+      }
+      if (b.y > PG_H + 14) { pgPoint(false); return; }
+      if (b.y < -14) { pgPoint(true); return; }
+    }
+  }
+  for (const p of pg.parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt; }
+  pg.parts = pg.parts.filter(p => p.life > 0);
+}
+function pgLoop(now) {
+  pgFrame = requestAnimationFrame(pgLoop);
+  if (!pg) return;
+  const dt = Math.min(.033, (now - pg.prev) / 1000); pg.prev = now;
+  if (pg.state === 'play') { pg.t += dt; pgStep(dt); }
+  pgDraw(); if (pg && pg.state === 'play') pgHud();
+}
+function pgDraw() {
+  const g = pgCtx; if (!g) return;
+  g.clearRect(0, 0, PG_W, PG_H);
+  g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 2; g.setLineDash([8, 8]); g.beginPath(); g.moveTo(0, PG_H / 2); g.lineTo(PG_W, PG_H / 2); g.stroke(); g.setLineDash([]);
+  if (!pg) { g.fillStyle = '#ffe0a8'; bkRR(g, PG_W / 2 - PG_PW / 2, PG_YP, PG_PW, PG_PH, 6); g.fill(); g.fillStyle = '#ff9ab0'; bkRR(g, PG_W / 2 - PG_PW / 2, PG_YA, PG_PW, PG_PH, 6); g.fill(); return; }
+  g.font = '900 64px system-ui'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(255,255,255,.1)';
+  g.fillText(pg.ai, PG_W / 2, PG_H / 2 - 56); g.fillText(pg.me, PG_W / 2, PG_H / 2 + 56);
+  for (const p of pg.parts) { g.globalAlpha = Math.max(0, p.life * 2); g.fillStyle = `hsl(${p.hue},80%,65%)`; g.fillRect(p.x, p.y, 3, 3); }
+  g.globalAlpha = 1;
+  g.fillStyle = '#ff9ab0'; bkRR(g, pg.aiPad.x - PG_PW / 2, PG_YA, PG_PW, PG_PH, 6); g.fill();
+  g.fillStyle = '#ffe0a8'; bkRR(g, pg.pad.x - PG_PW / 2, PG_YP, PG_PW, PG_PH, 6); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.5)'; bkRR(g, pg.pad.x - PG_PW / 2 + 4, PG_YP + 2, PG_PW - 8, 3, 1.5); g.fill();
+  const b = pg.ball; g.shadowColor = 'rgba(255,240,200,.9)'; g.shadowBlur = 10; g.fillStyle = '#fff'; g.beginPath(); g.arc(b.x, b.y, PG_R, 0, Math.PI * 2); g.fill(); g.shadowBlur = 0;
+  g.font = '800 13px system-ui';
+  if (pg.state === 'play' && b.stuck) { g.fillStyle = 'rgba(255,255,255,.85)'; g.fillText(T[lang].bkTap, PG_W / 2, PG_YP - 40); }
+  if (pg.t < pg.msgUntil) { g.fillStyle = '#fff3d6'; g.font = '800 22px system-ui'; g.fillText(pg.msg, PG_W / 2, PG_H / 2); }
+}
+function pgHud() {
+  const t = T[lang];
+  $('pgScore').textContent = pg ? pg.score : 0;
+  $('pgInfo').textContent = pg ? `${t.bkLevel} ${pg.level} · ${t.best} ${Math.max(meta.pongBest, pg.score)}` : `${t.best} ${meta.pongBest}`;
+  const html = pg ? `<span class="badge">👤 ${pg.me} — ${pg.ai} 🤖</span>` : '';
+  if ($('pgBadges').dataset.h !== html) { $('pgBadges').innerHTML = html; $('pgBadges').dataset.h = html; }
+}
+function pgPanel(kind) {
+  const t = T[lang], p = $('pgPanel');
+  p.hidden = !kind;
+  if (!kind) { p.innerHTML = ''; return; }
+  const home = `<button data-act="home" style="justify-content:center">🏠 ${t.mainMenu}</button>`;
+  if (kind === 'start') p.innerHTML = `<div class="snake-card"><h3>🏓 ${t.pong}</h3><p>${t.pgIntro}</p><p>${t.best} ${meta.pongBest} · ${t.bkLevel} ${meta.pongLevel}</p><button class="start" data-act="start">▶ ${t.playSnake}</button>${home}</div>`;
+  else if (kind === 'paused') p.innerHTML = `<div class="snake-card"><h3>${t.paused}</h3><button class="main" data-act="resume">${t.resume}</button><button class="main" data-act="again">${t.newGame}</button>${home}</div>`;
+  else if (kind === 'clear') p.innerHTML = `<div class="snake-card"><h3>🎉 ${t.pgWon}</h3><p style="font-size:30px;margin:0">${pg.score}</p><p>+${pg.bonus} ${t.bkBonus}</p><button class="start" data-act="next">${t.bkNext}</button>${home}</div>`;
+  else p.innerHTML = `<div class="snake-card"><h3>${t.snakeOver}</h3><p style="font-size:34px;margin:0">${pg.score}</p><p>${pg.record ? t.record : t.bestIs + meta.pongBest} · ${t.bkLevel} ${pg.level}</p><button class="main" data-act="again">${t.again}</button>${home}</div>`;
+}
+$('pgPanel').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const a = b.dataset.act;
+  if (a === 'start' || a === 'again') pgStart();
+  else if (a === 'resume') pgPause();
+  else if (a === 'next') { pgLevelStart(pg.level + 1); pg.prev = performance.now(); pgPanel(null); pgHud(); }
+  else if (a === 'home') closePong();
+};
+$('btnPong').onclick = () => { closeHub(); gameFromHub = true; openPong(); };
+$('pgBack').onclick = () => { if (pg && pg.state === 'play') pgPause(); else closePong(); };
+$('pgPause').onclick = pgPause;
+function pgPointer(e) {
+  if (!pg || pg.state !== 'play') return;
+  const r = pgCv.getBoundingClientRect();
+  pg.pad.x = Math.max(PG_PW / 2, Math.min(PG_W - PG_PW / 2, (e.clientX - r.left) / pgScale));
+}
+function pgLaunch() {
+  if (!pg || pg.state !== 'play' || !pg.ball.stuck) return;
+  const b = pg.ball, a = (Math.random() - .5) * .5, s = pgSpeed(pg.level);
+  b.stuck = false; b.vx = s * Math.sin(a); b.vy = -s * Math.cos(a); tone(520, {dur:.08, vol:.12});
+}
+$('pgArea').addEventListener('pointerdown', e => { if (e.target.closest('#pgPanel button')) return; pgPointer(e); pgLaunch(); });
+$('pgArea').addEventListener('pointermove', pgPointer);
+document.addEventListener('visibilitychange', () => { if (document.hidden && pg && pg.state === 'play') pgPause(); });
+window.addEventListener('resize', () => { if (!$('pg').hidden && pgCv) { pgSize(); pgDraw(); } });
+
 function handleBack() {
   const app = window.Capacitor?.Plugins?.App;
   if (!$('onb').hidden) { if (onbPage > 0) onbGo(-1); else closeOnb(false); }
   else if (!$('puz').hidden) closePuzzle();
   else if (!$('snake').hidden) { if (sn && sn.state === 'play') snakePause(); else closeSnake(); }
   else if (!$('brk').hidden) { if (bk && bk.state === 'play') bkPause(); else closeBrick(); }
+  else if (!$('pg').hidden) { if (pg && pg.state === 'play') pgPause(); else closePong(); }
   else if (!$('sheet').hidden) closeSheet(true);
   else if (!$('hub').hidden) closeHub();
   else if (!$('themeModal').hidden) closeThemes(true);
@@ -3577,12 +3771,18 @@ canvas.addEventListener('pointerdown', e => {
   e.preventDefault(); drop();
 });
 window.addEventListener('pointerup', () => { if (audio) initAudio(); });
-window.addEventListener('keyup', e => { if (e.code === 'ArrowLeft') bkKeys.l = false; else if (e.code === 'ArrowRight') bkKeys.r = false; });
+window.addEventListener('keyup', e => { if (e.code === 'ArrowLeft') { bkKeys.l = false; pgKeys.l = false; } else if (e.code === 'ArrowRight') { bkKeys.r = false; pgKeys.r = false; } });
 window.addEventListener('keydown', e => {
   if (!$('onb').hidden) {
     if (e.code === 'Escape') closeOnb(false);
     else if (e.code === 'ArrowRight' && onbPage < onbPages.length - 1) onbGo(1);
     else if (e.code === 'ArrowLeft') onbGo(-1);
+    return;
+  }
+  if (!$('pg').hidden) {
+    if (e.code === 'ArrowLeft') pgKeys.l = true; else if (e.code === 'ArrowRight') pgKeys.r = true;
+    else if (e.code === 'Space' || e.code === 'ArrowUp') { e.preventDefault(); pgLaunch(); }
+    else if (e.code === 'Escape') { if (pg && pg.state === 'play') pgPause(); else closePong(); }
     return;
   }
   if (!$('brk').hidden) {
@@ -3613,7 +3813,7 @@ window.addEventListener('resize', resize);
 /* ---------- Otomatik güncelleme (yalnızca telefonda) ----------
    GitHub'daki guncelleme/version.json daha yeni bir sürüm gösterirse arka planda indirir;
    oyun bir sonraki açılışta (veya arka plana alınıp dönüldüğünde) yeni sürümle gelir. */
-const WEB_VERSION = 32;
+const WEB_VERSION = 33;
 const UPDATE_URL = 'https://raw.githubusercontent.com/mustafasahbaz/solis-stack/main/guncelleme/version.json';
 async function checkUpdate() {
   const updater = window.Capacitor?.Plugins?.CapacitorUpdater;
