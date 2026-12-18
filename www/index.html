@@ -21,6 +21,17 @@
 </style>
 </head>
 <body>
+<style>
+#intro{position:fixed;inset:0;z-index:99999;background:#3b2458;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .45s ease;pointer-events:all}
+#intro.out{opacity:0;pointer-events:none}
+#intro img{width:132px;height:auto;animation:introPop .9s cubic-bezier(.2,.9,.3,1.2) both}
+#intro b{font:300 22px/1 system-ui,-apple-system,sans-serif;letter-spacing:.42em;color:#fff;padding-left:.42em;animation:introFade .8s .25s ease both}
+#intro b i{font-style:normal;font-weight:900}
+@keyframes introPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes introFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+</style>
+<div id="intro" aria-hidden="true"><img alt="" src="data:image/png;base64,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"><b>SOLIS <i>STACK</i></b></div>
+<script>setTimeout(function(){var e=document.getElementById('intro');if(e){e.classList.add('out');setTimeout(function(){e.remove()},500)}},1500)</script>
 <canvas id="game" aria-label="Solis Stack"></canvas>
 
 <style>
@@ -58,6 +69,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16"/>
         </svg>
+        <em class="mdot" id="menuDot" hidden></em>
       </button>
     </div>
   </div>
@@ -304,12 +316,14 @@
   details.how-box[open] p{margin-top:8px}
   details.set-box[open] summary{margin-bottom:10px}
   details.set-box .resume-btn{margin-bottom:0}
-  #snake.pad-big .dpad{grid-template-columns:repeat(3,88px);grid-template-rows:repeat(2,64px)}
+  #snake.pad-big .dpad{gap:16px}
+  #snake.pad-big .dpad .arrows{grid-template-columns:repeat(3,minmax(0,80px));grid-template-rows:repeat(2,64px)}
+  #snake.pad-big .dpad #btnNos{width:92px;height:92px}
   #snake.pad-big .snake-panel{inset:0 0 -145px 0}
   #snake.pad-off .dpad{display:none}
   #snake.pad-off .snake-panel{inset:0}
   @media (max-height:600px){#menu{gap:5px}#menu .logo{display:none}#menu .hubs .feature{padding:8px 4px}#menu .hubs .feature span{font-size:24px}#menu .hubs .feature small{display:none}#btnStart{padding-top:11px;padding-bottom:11px}}
-  @media (max-height:660px){#snake.pad-big .dpad{grid-template-rows:repeat(2,54px)}#snake.pad-big .snake-panel{inset:0 0 -125px 0}}
+  @media (max-height:660px){#snake.pad-big .dpad .arrows{grid-template-rows:repeat(2,54px)}#snake.pad-big .snake-panel{inset:0 0 -125px 0}}
 </style>
 <style>
   .wheel-wrap{width:min(300px,100%,46vh);margin:6px auto 12px}
@@ -358,10 +372,10 @@
   .dpad #btnNos{font-size:11.5px;font-weight:800;line-height:1.25}
   .dpad #btnNos.ready{background:linear-gradient(135deg,#ff9a3c,#ef4f7f);color:#fff;border-color:#fff;animation:giftPulse 1s ease-in-out infinite}
   .dpad #btnNos.on{background:#2fb6d8;color:#fff}
-  #snake.pad-off .dpad{display:grid!important}
-  #snake.pad-off .dpad button[data-d]{display:none}
-  #snake.pad-off .dpad{grid-template-rows:50px;grid-template-columns:160px}
-  #snake.pad-off .dpad span{display:none}
+  #snake.pad-off .dpad{display:flex!important}
+  #snake.pad-off .dpad .arrows{display:none}
+  #snake.pad-off .dpad{justify-content:center}
+  #snake.pad-off .dpad #btnNos{width:160px;height:56px;border-radius:16px}
   #snake.pad-off .snake-panel{inset:0 0 -60px 0!important}
   #menu.has-save{gap:8px}
   #menu.has-save .logo{width:clamp(56px,10vh,110px)}
@@ -396,17 +410,7 @@
     <div><b id="stFloor">0</b><small data-t="bestFloor">En Yüksek Kat</small></div>
     <div><b id="stGames">0</b><small data-t="gamesPlayed">Oyun</small></div>
   </div>
-  <div class="themes" role="group" aria-label="Tema">
-    <button class="theme" data-theme="solis" aria-pressed="true"><span style="background:linear-gradient(135deg,#ffd3a0,#f47c7c 55%,#6d4a8e)"></span><em style="font-style:normal" data-t="solis">Solis Gün Batımı</em></button>
-    <button class="theme" data-theme="pastel" aria-pressed="false"><span style="background:linear-gradient(135deg,#bfe6d8,#c9d2f5 50%,#f7c8d8)"></span><em style="font-style:normal" data-t="pastel">Pastel</em></button>
-    <button class="theme" data-theme="neon" aria-pressed="false"><span style="background:linear-gradient(135deg,#0d0b2b,#7a2cff 55%,#19f0ff)"></span><em style="font-style:normal" data-t="neon">Neon Gece</em></button>
-    <button class="theme" data-theme="xmas" aria-pressed="false" hidden><span></span><em style="font-style:normal" data-t="xmas">Yılbaşı</em></button>
-    <button class="theme" data-theme="aurora" aria-pressed="false"><span style="background:linear-gradient(135deg,#071a2e,#146b6a 55%,#8dffb0)"></span><em style="font-style:normal" data-t="aurora">Kutup Işığı</em><small></small></button>
-    <button class="theme" data-theme="ocean" aria-pressed="false"><span style="background:linear-gradient(135deg,#bdf3ff,#2f9fd0 50%,#123a6b)"></span><em style="font-style:normal" data-t="ocean">Derin Okyanus</em><small></small></button>
-    <button class="theme" data-theme="galaxy" aria-pressed="false"><span style="background:linear-gradient(135deg,#07051f,#7a3c9c 55%,#ffd6ff)"></span><em style="font-style:normal" data-t="galaxy">Galaksi</em><small></small></button>
-    <button class="theme" data-theme="desert" aria-pressed="false"><span style="background:linear-gradient(135deg,#fbe1a8,#e9a15a 50%,#5a2d1a)"></span><em style="font-style:normal" data-t="desert">Çöl</em><small></small></button>
-    <button class="theme" data-theme="candy" aria-pressed="false"><span style="background:linear-gradient(135deg,#fff1f7,#ff9ad0 55%,#8a2a64)"></span><em style="font-style:normal" data-t="candy">Şeker</em><small></small></button>
-  </div>
+  <button class="theme-btn" id="btnThemes" aria-label="Tema">🎨 <span id="themeNow"></span> <i>›</i></button>
   <button id="btnContinueSave" hidden></button>
   <button class="cta" id="btnStart" data-t="startGame">Oyuna Başla</button>
   <div class="lives-line" id="livesLine"></div>
@@ -417,7 +421,6 @@
   <div class="rank"><div><span id="rankName"></span><span id="rankXp"></span></div><div class="progress" style="display:block"><i id="rankBar"></i></div></div>
   <div class="season-row">
     <button class="news-btn gift" id="btnGift" hidden></button>
-    <button class="news-btn shine" id="btnNews">✨ <i data-t="news" style="font-style:normal">Yenilikler</i><em id="newsDot" hidden></em></button>
   </div>
 </div>
 
@@ -442,9 +445,30 @@
   <button class="menu-big" id="btnMenu"><span>🏠</span><b data-t="menu">Ana Menü</b><small>🎨 <i data-t="menuSub" style="font-style:normal">Temalar, oyunlar ve ödüller</i></small></button>
 </div>
 
-<div class="modal-bg" id="drawer" hidden>
+<div class="modal-bg" id="themeModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="themeTitle">
+    <div class="modal-head">
+      <h3 id="themeTitle" data-t="themeTitle">Tema</h3>
+      <button class="close-btn" id="btnCloseThemes" aria-label="Kapat">✕</button>
+    </div>
+  <div class="themes" role="group" aria-label="Tema" id="themeGrid">
+    <button class="theme" data-theme="solis" aria-pressed="true"><span style="background:linear-gradient(135deg,#ffd3a0,#f47c7c 55%,#6d4a8e)"></span><em style="font-style:normal" data-t="solis">Solis Gün Batımı</em></button>
+    <button class="theme" data-theme="pastel" aria-pressed="false"><span style="background:linear-gradient(135deg,#bfe6d8,#c9d2f5 50%,#f7c8d8)"></span><em style="font-style:normal" data-t="pastel">Pastel</em></button>
+    <button class="theme" data-theme="neon" aria-pressed="false"><span style="background:linear-gradient(135deg,#0d0b2b,#7a2cff 55%,#19f0ff)"></span><em style="font-style:normal" data-t="neon">Neon Gece</em></button>
+    <button class="theme" data-theme="xmas" aria-pressed="false" hidden><span></span><em style="font-style:normal" data-t="xmas">Yılbaşı</em></button>
+    <button class="theme" data-theme="aurora" aria-pressed="false"><span style="background:linear-gradient(135deg,#071a2e,#146b6a 55%,#8dffb0)"></span><em style="font-style:normal" data-t="aurora">Kutup Işığı</em><small></small></button>
+    <button class="theme" data-theme="ocean" aria-pressed="false"><span style="background:linear-gradient(135deg,#bdf3ff,#2f9fd0 50%,#123a6b)"></span><em style="font-style:normal" data-t="ocean">Derin Okyanus</em><small></small></button>
+    <button class="theme" data-theme="galaxy" aria-pressed="false"><span style="background:linear-gradient(135deg,#07051f,#7a3c9c 55%,#ffd6ff)"></span><em style="font-style:normal" data-t="galaxy">Galaksi</em><small></small></button>
+    <button class="theme" data-theme="desert" aria-pressed="false"><span style="background:linear-gradient(135deg,#fbe1a8,#e9a15a 50%,#5a2d1a)"></span><em style="font-style:normal" data-t="desert">Çöl</em><small></small></button>
+    <button class="theme" data-theme="candy" aria-pressed="false"><span style="background:linear-gradient(135deg,#fff1f7,#ff9ad0 55%,#8a2a64)"></span><em style="font-style:normal" data-t="candy">Şeker</em><small></small></button>
+  </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="drawer" hidden data-view="main">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
     <div class="modal-head">
+      <button class="close-btn back-btn" id="btnDrawerBack" aria-label="Geri" hidden>‹</button>
       <h3 id="drawerTitle" data-t="drawerTitle">Menü</h3>
       <button class="close-btn" id="btnCloseDrawer" aria-label="Kapat">✕</button>
     </div>
@@ -452,8 +476,37 @@
     <button class="resume-btn" id="btnResume" data-t="resumeGame">Devam Et</button>
     <button class="resume-btn" id="btnDrawerHome" data-t="mainMenu" hidden>Ana Menü</button>
 
-    <details class="how-box set-box">
-      <summary>⚙️ <i data-t="gSettings" style="font-style:normal;margin-right:auto;margin-left:6px">Ayarlar</i></summary>
+    <section class="dv" data-v="main">
+      <div class="prof" id="profCard"></div>
+      <div class="mlist">
+        <button class="mrow" id="rowStats"><span class="mi">📊</span><b data-t="gStats">İstatistik</b><i>›</i></button>
+        <button class="mrow" id="rowThemes"><span class="mi">🎨</span><b data-t="themeTitle">Tema</b><i>›</i></button>
+        <button class="mrow" id="rowSettings"><span class="mi">⚙️</span><b data-t="gSettings">Ayarlar</b><i>›</i></button>
+        <button class="mrow" id="btnHelp"><span class="mi">📖</span><b data-t="howTitle">Nasıl Oynanır?</b><i>›</i></button>
+        <button class="mrow" id="btnNews"><span class="mi">✨</span><b data-t="news">Yenilikler</b><em id="newsDot" hidden></em><i>›</i></button>
+        <button class="mrow" id="rowFaq"><span class="mi">❓</span><b data-t="faqTitle">Sık Sorulan Sorular</b><i>›</i></button>
+      </div>
+      <div class="mlist">
+        <button class="mrow" id="btnContact"><span class="mi">✉️</span><b data-t="contactDev">Görüş / Öneri Yaz</b><i>›</i></button>
+        <button class="mrow" id="btnShareApp"><span class="mi">📲</span><b data-t="shareApp">Uygulamayı Paylaş</b><i>›</i></button>
+        <button class="mrow" id="btnReplayIntro"><span class="mi">🎬</span><b data-t="replayIntro">Tanıtımı Tekrar İzle</b><i>›</i></button>
+        <button class="mrow" id="btnPrivacy"><span class="mi">🔒</span><b data-t="privacy">Gizlilik ve KVKK</b><i>›</i></button>
+      </div>
+      <div class="signature">
+      <div id="signatureText"><strong>YigAs Teknoloji</strong> tarafından 🧡 ile üretildi</div>
+      <span class="ver-tag" id="verText">Sürüm 1.8.0</span>
+      </div>
+    </section>
+
+    <section class="dv" data-v="stats">
+      <div class="stat-hero" id="statHero"></div>
+      <div class="tabs" id="statTabs"></div>
+      <div class="stats-grid" id="statGrid"></div>
+      <div class="week" id="statWeek"></div>
+      <button class="resume-btn" id="btnShareStats">📊 <i data-t="shareStats" style="font-style:normal">İstatistik Kartını Paylaş</i></button>
+    </section>
+
+    <section class="dv" data-v="settings">
     <div class="menu-row">
       <span>🔊 <i data-t="soundLabel" style="font-style:normal">Ses Efektleri</i></span>
       <button class="toggle-btn" id="drawerSoundBtn">Açık</button>
@@ -490,42 +543,11 @@
     </div>
 
     <button class="resume-btn" id="btnBackup">💾 <i data-t="backup" style="font-style:normal">İlerlemeyi Yedekle</i></button>
-    </details>
+    </section>
 
-    <div class="group-title" data-t="gStats">İstatistik</div>
-    <div class="stat-hero" id="statHero"></div>
-    <div class="tabs" id="statTabs"></div>
-    <div class="stats-grid" id="statGrid"></div>
-    <div class="week" id="statWeek"></div>
-    <button class="resume-btn" id="btnShareStats">📊 <i data-t="shareStats" style="font-style:normal">İstatistik Kartını Paylaş</i></button>
-
-    <div class="group-title" data-t="gHelp">Yardım</div>
-    <button class="resume-btn" id="btnHelp">📖 <i data-t="howTitle" style="font-style:normal">Nasıl Oynanır?</i></button>
-    <details class="how-box">
-      <summary data-t="faqTitle">Sık Sorulan Sorular</summary>
-      <p data-t="faqText"></p>
-    </details>
-    <button class="resume-btn" id="btnPrivacy" style="margin-bottom:9px">🔒 <i data-t="privacy" style="font-style:normal">Gizlilik ve KVKK</i></button>
-
-    <button class="contact-btn" id="btnContact">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="2" y="4" width="20" height="16" rx="2"/>
-        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-      </svg>
-      <span data-t="contactDev">Görüş / Öneri Yaz</span>
-    </button>
-
-    <button class="resume-btn" id="btnReplayIntro" data-t="replayIntro" style="margin-bottom:9px">Tanıtımı Tekrar İzle</button>
-
-    <div class="group-title" data-t="gShare">Paylaş</div>
-    <button class="resume-btn" id="btnShareApp">📲 <i data-t="shareApp" style="font-style:normal">Uygulamayı Paylaş</i></button>
-    
-
-    
-    <div class="signature">
-      <div id="signatureText"><strong>YigAs Teknoloji</strong> tarafından 🧡 ile üretildi</div>
-      <span class="ver-tag" id="verText">Sürüm 1.7.0</span>
-    </div>
+    <section class="dv" data-v="faq">
+      <div class="how-box"><p data-t="faqText"></p></div>
+    </section>
   </div>
 </div>
 
@@ -571,10 +593,12 @@
   .snake-card button{display:flex;justify-content:space-between;width:100%;background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:14px;padding:9px 14px;margin-top:6px;font-weight:800;font-size:14px}
   .snake-card button.main{justify-content:center;background:var(--ink);color:var(--accent-ink)}
   .snake-card button small{color:var(--accent);font-weight:800}
-  .dpad{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,50px);gap:7px;flex:none}
+  .dpad{display:flex;align-items:stretch;justify-content:center;gap:26px;flex:none}
+  .dpad .arrows{display:grid;grid-template-columns:repeat(3,64px);grid-template-rows:repeat(2,50px);gap:7px}
+  .dpad #btnNos{width:84px;border-radius:50%;align-self:center;height:84px;padding:0}
   .dpad button{background:var(--panel);border:1.5px solid var(--line);border-radius:14px;font-size:20px;touch-action:none}
   .dpad button:active{background:var(--ink);color:var(--accent-ink)}
-  @media (max-height:660px){.dpad{grid-template-rows:repeat(2,42px)}}
+  @media (max-height:660px){.dpad .arrows{grid-template-rows:repeat(2,42px)}.dpad #btnNos{width:72px;height:72px}}
 </style>
 <div class="puz" id="puz" hidden>
   <div class="puz-head">
@@ -598,8 +622,11 @@
     <div class="snake-panel" id="snakePanel"></div>
   </div>
   <div class="dpad" id="dpad">
-    <span></span><button data-d="up" aria-label="Yukarı">▲</button><button id="btnNos" aria-label="NOS">🚀 NOS</button>
-    <button data-d="left" aria-label="Sol">◀</button><button data-d="down" aria-label="Aşağı">▼</button><button data-d="right" aria-label="Sağ">▶</button>
+    <button id="btnNos" aria-label="NOS">🚀 NOS</button>
+    <div class="arrows">
+      <span></span><button data-d="up" aria-label="Yukarı">▲</button><span></span>
+      <button data-d="left" aria-label="Sol">◀</button><button data-d="down" aria-label="Aşağı">▼</button><button data-d="right" aria-label="Sağ">▶</button>
+    </div>
   </div>
 </div>
 
@@ -784,6 +811,45 @@
   </div>
 </div>
 
+<style>
+  /* ---- 1.8.0: sadeleşmiş ana ekran + profil tarzı menü ---- */
+  #btnOpenDrawer{position:relative}
+  .mdot{position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:99px;background:#ff5c7a;border:1.5px solid rgba(255,255,255,.85)}
+  .theme-btn{flex:none;width:min(340px,100%);display:flex;align-items:center;justify-content:center;gap:8px;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;font-size:13.5px;font-weight:800;color:var(--ink);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .theme-btn i{font-style:normal;opacity:.7;font-size:18px;line-height:1}
+  .theme-btn:active{transform:scale(.97)}
+  #menu .stats-card{padding:6px 4px;border-radius:15px}
+  #menu .stats-card b{font-size:18px;line-height:1.15}
+  #menu .stats-card small{font-size:8.5px}
+  #themeModal .modal{width:min(380px,100%)}
+  #themeModal .themes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;overflow:visible}
+  #themeModal .theme{flex:none;padding:8px 5px 9px;font-size:11.5px}
+  #themeModal .theme span{height:52px}
+  #themeModal .theme span svg{width:46px;height:46px}
+  .dv{display:none}
+  #drawer[data-view="main"] .dv[data-v="main"],#drawer[data-view="stats"] .dv[data-v="stats"],#drawer[data-view="settings"] .dv[data-v="settings"],#drawer[data-view="faq"] .dv[data-v="faq"]{display:block}
+  #drawer:not([data-view="main"]) #btnResume,#drawer:not([data-view="main"]) #btnDrawerHome{display:none}
+  #drawer .modal-head{gap:10px}
+  #drawer .modal-head h3{flex:1;text-align:center}
+  .back-btn{font-size:22px;line-height:1}
+  .prof{margin-bottom:14px}
+  .prof .stat-hero{margin-bottom:8px}
+  .pr-stats{display:grid;grid-template-columns:repeat(3,1fr);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:9px 4px}
+  .pr-stats div{text-align:center}
+  .pr-stats div+div{border-left:1px solid rgba(255,255,255,.12)}
+  .pr-stats b{display:block;font-size:19px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+  .pr-stats small{display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--soft)}
+  .mlist{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;overflow:hidden;margin-bottom:14px}
+  .mrow{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;min-height:50px;font-size:14.5px;font-weight:700;color:var(--ink);background:none;border:0;border-radius:0}
+  .mrow+.mrow{border-top:1px solid rgba(255,255,255,.1)}
+  .mrow:active{background:rgba(255,255,255,.1)}
+  .mrow .mi{width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:17px;flex:none}
+  .mrow b{flex:1;font-weight:700;font-size:14.5px}
+  .mrow i{font-style:normal;opacity:.55;font-size:20px;line-height:1}
+  .mrow em{position:absolute;right:34px;top:50%;margin-top:-5px;width:10px;height:10px;border-radius:99px;background:#ff5c7a}
+  .mrow em[hidden]{display:none}
+  .dv[data-v="settings"] .menu-row{margin-bottom:6px}
+</style>
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
@@ -852,7 +918,7 @@ const T = {
     questDone:'GÖREV TAMAM! +1 çevirme',doneToday:'Bugünkü görev tamamlandı. Yarın yenisi gelecek.',reward:'Ödül: 1 çark çevirme',achNew:'Başarım: ',
     shareText:'Solis Stack\'te {s} puan yaptım, {f}. kata çıktım. Sen geçebilir misin? 🏗️',
     timeMode:'60 Saniye Modu',timeOver:'Süre doldu',timeMiss:'-3 SANİYE',fire:'ATEŞ MODU ×2',daily:'Giriş Serisi',day:'Gün',dailyGot:'Bugünün ödülü: ',dailyNote:'Her gün gir, ödül büyüsün. Bir gün kaçırırsan seri baştan başlar.',ok:'Harika!',spinWord:'Çevirme',
-    onb5:'Her gün çarkı çevir, görevi ve haftalık meydan okumayı tamamla, ödülleri topla. İstatistiğinde rütbeni ve son 7 günü gör, skor kartını paylaş. İstersen hazır olunca haber verelim; saatini sen seç!',chipFire:'Ateş Modu',
+    onb5:'Her gün çarkı çevir, görevi ve haftalık meydan okumayı tamamla, ödülleri topla. Menüdeki profil kartında rütbeni ve son 7 günü gör, skor kartını paylaş. İstersen hazır olunca haber verelim; saatini sen seç!',chipFire:'Ateş Modu',
     timeShort:'60 Saniye',snake:'Yılan Oyunu',puzzle:'Sayı Kulesi',puzHelp:'Kaydırarak sayıları birleştir. Aynı iki sayı toplanır. 2048’e ulaş!',puzOver:'Hamle kalmadı!',puzAgain:'Yeniden dene',easy:'Kolay',hard:'Zor',extreme:'Çok Zor',snakeHelp:'Kaydır veya oklara dokun. Yemden sonra çıkan sürprizleri kaçırma!',noteEasy:'Kolay: yavaş, duvarlardan geçersin.',noteHard:'Zor: hızlı, duvar öldürür.',noteExtreme:'Çok Zor: çok hızlı, ortada engeller var.',paused:'Duraklatıldı',resume:'Devam Et',snakeOver:'Oyun bitti',levels:'Zorluk seç',newGame:'Zorluk değiştir',
     onb6:'3 yem ye, 🚀 NOS dolsun: bas, hızlan ve 2 kat puan al. Sürprizleri de kaçırma!',
     games:'Oyunlar',rewards:'Ödüller',news:'Yenilikler',newsDone:'Bu sürümde yeni',newsNext:'Sırada ne var',rank:'Rütbe',rankUp:'Yeni rütbe: ',
@@ -874,7 +940,7 @@ const T = {
     replayIntro:'Tanıtımı Tekrar İzle',skip:'Geç',next:'İleri',startGame:'Oyuna Başla',shieldLocked:'🔒 Son Şans · 10. kat',
     onb1:'Işığa doğru kendi kuleni inşa et',onb2:'Blokları tam hizada bırak; üst üste 3 tam isabet bloğunu genişletir. Kule yükseldikçe ve seviye atladıkça hızlanır. 5 tam isabette alevler çıkar, 10’da maviye döner! ⏸ ile istediğin an duraklat.',
     onb3:'Her 7. katta gelen Altın Blok +3 puan verir. 10. kattan sonra Son Şans seni 1 kez kurtarır; yandığında canınla devam edebilirsin!',
-    onb4:'Galaksi, Çöl ve Şeker gibi yeni temaları aç, ses paketini seç, Sayı Kulesi ile zekanı dene. Her gün Günün Kulesi’nde yeni bir görev seni bekliyor! Menüdeki Nasıl Oynanır’da her oyunun kısa rehberi var.',resumeGame:'Devam Et',version:'Sürüm 1.7.1',speedUp:'Hızlanıyor!',blueFire:'MAVİ ALEV ×2!',shareStats:'İstatistik Kartını Paylaş',statsTitle:'İstatistik Kartın',posterStats:'İSTATİSTİKLERİM',posterBest:'EN İYİ SKORUM',statRank:'Rütbe',statWeek:'Son 7 gün',statGamesWord:'oyun',statToNext:'sonraki rütbeye',statsShareText:'Solis Stack’te istatistiklerim bunlar! Sen de dene, bakalım beni geçebilecek misin? 🏗️',fmtSquare:'Kare',fmtStory:'Hikaye',featTower:'Kule',featSnake:'Yılan',featWheel:'Çark',featDaily:'Günlük',packLabel:'Ses Paketi',pack_bell:'Çan',pack_piano:'Piyano',pack_retro:'Retro',notifTimeLabel:'Bildirim Saati',updTitle:'Yeni sürüm var! 🎉',updText:'Solis Stack’in yeni bir sürümü Google Play’de hazır. Güncelleyince en yeni özellikleri ve düzeltmeleri alırsın.',updBtn:'Google Play’de Güncelle',updLater:'Sonra'
+    onb4:'Ana ekrandaki tema düğmesinden Galaksi, Çöl ve Şeker gibi temaları seç, ses paketini ayarla, Sayı Kulesi ile zekanı dene. Her gün Günün Kulesi’nde yeni bir görev seni bekliyor! Menüdeki Nasıl Oynanır’da her oyunun kısa rehberi var.',resumeGame:'Devam Et',version:'Sürüm 1.8.0',speedUp:'Hızlanıyor!',blueFire:'MAVİ ALEV ×2!',shareStats:'İstatistik Kartını Paylaş',statsTitle:'İstatistik Kartın',posterStats:'İSTATİSTİKLERİM',posterBest:'EN İYİ SKORUM',statRank:'Rütbe',statWeek:'Son 7 gün',statGamesWord:'oyun',statToNext:'sonraki rütbeye',statsShareText:'Solis Stack’te istatistiklerim bunlar! Sen de dene, bakalım beni geçebilecek misin? 🏗️',fmtSquare:'Kare',fmtStory:'Hikaye',featTower:'Kule',featSnake:'Yılan',featWheel:'Çark',featDaily:'Günlük',packLabel:'Ses Paketi',pack_bell:'Çan',pack_piano:'Piyano',pack_retro:'Retro',notifTimeLabel:'Bildirim Saati',themeTitle:'Tema',fireStart:'Ateş Başlangıcı',xp:'Rütbe Puanı',boostFire:'Ateş Başlangıcı aktif!',updTitle:'Yeni sürüm var! 🎉',updText:'Solis Stack’in yeni bir sürümü Google Play’de hazır. Güncelleyince en yeni özellikleri ve düzeltmeleri alırsın.',updBtn:'Google Play’de Güncelle',updLater:'Sonra'
   },
   en:{
     dailyTower:"Tower of the Day",
@@ -933,7 +999,7 @@ const T = {
     questDone:'QUEST COMPLETE! +1 spin',doneToday:'Today\'s quest is complete. A new one arrives tomorrow.',reward:'Reward: 1 wheel spin',achNew:'Achievement: ',
     shareText:'I scored {s} and reached floor {f} in Solis Stack. Can you beat me? 🏗️',
     timeMode:'60 Second Mode',timeOver:'Time is up',timeMiss:'-3 SECONDS',fire:'FIRE MODE ×2',daily:'Login Streak',day:'Day',dailyGot:'Today\'s reward: ',dailyNote:'Come back every day for bigger rewards. Miss a day and the streak restarts.',ok:'Great!',spinWord:'Spin',
-    onb5:'Spin the wheel daily, finish the quest and the weekly challenge, and collect rewards. See your rank and last 7 days in Stats, and share your score card. We can remind you when it is ready; you pick the time!',chipFire:'Fire Mode',
+    onb5:'Spin the wheel daily, finish the quest and the weekly challenge, and collect rewards. See your rank and last 7 days on the profile card in the menu, and share your score card. We can remind you when it is ready; you pick the time!',chipFire:'Fire Mode',
     timeShort:'60 Seconds',snake:'Snake',puzzle:'Number Tower',puzHelp:'Swipe to merge numbers. Two equal numbers add up. Reach 2048!',puzOver:'No moves left!',puzAgain:'Try again',easy:'Easy',hard:'Hard',extreme:'Very Hard',snakeHelp:'Swipe or tap the arrows. Grab the surprises that pop up!',noteEasy:'Easy: slow, walls wrap around.',noteHard:'Hard: fast, walls are deadly.',noteExtreme:'Very Hard: very fast, with obstacles.',paused:'Paused',resume:'Resume',snakeOver:'Game over',levels:'Choose difficulty',newGame:'Change difficulty',
     onb6:'Eat 3 to fill 🚀 NOS: tap it to speed up and score double. Grab the surprises too!',
     games:'Games',rewards:'Rewards',news:'What\'s New',newsDone:'New in this version',newsNext:'Coming next',rank:'Rank',rankUp:'New rank: ',
@@ -955,7 +1021,7 @@ const T = {
     replayIntro:'Watch Intro Again',skip:'Skip',next:'Next',startGame:'Start Game',shieldLocked:'🔒 Last Chance · floor 10',
     onb1:'Build your own tower toward the light',onb2:'Drop blocks in line; 3 perfect drops widen your block. The tower speeds up as it rises and as you level up. 5 perfect drops light flames, 10 turn them blue! Pause any time with ⏸.',
     onb3:'The Gold Block on every 7th floor gives +3. After floor 10 Last Chance saves you once, and you can use a life to continue when you fall!',
-    onb4:'Unlock new themes like Galaxy, Desert and Candy, pick a sound pack, try Number Tower. Tower of the Day brings a new challenge every day! How to Play in the menu has a short guide for each game.',resumeGame:'Continue',version:'Version 1.7.1',speedUp:'Faster!',blueFire:'BLUE FLAME ×2!',shareStats:'Share Stats Card',statsTitle:'Your Stats Card',posterStats:'MY STATS',posterBest:'MY BEST SCORE',statRank:'Rank',statWeek:'Last 7 days',statGamesWord:'games',statToNext:'to next rank',statsShareText:'These are my Solis Stack stats! Try it and see if you can beat me 🏗️',fmtSquare:'Square',fmtStory:'Story',featTower:'Tower',featSnake:'Snake',featWheel:'Wheel',featDaily:'Daily',packLabel:'Sound Pack',pack_bell:'Bell',pack_piano:'Piano',pack_retro:'Retro',notifTimeLabel:'Reminder Time',updTitle:'A new version is out! 🎉',updText:'A new version of Solis Stack is ready on Google Play. Update to get the latest features and fixes.',updBtn:'Update on Google Play',updLater:'Later'
+    onb4:'Pick themes like Galaxy, Desert and Candy from the theme button on the home screen, set a sound pack, try Number Tower. Tower of the Day brings a new challenge every day! How to Play in the menu has a short guide for each game.',resumeGame:'Continue',version:'Version 1.8.0',speedUp:'Faster!',blueFire:'BLUE FLAME ×2!',shareStats:'Share Stats Card',statsTitle:'Your Stats Card',posterStats:'MY STATS',posterBest:'MY BEST SCORE',statRank:'Rank',statWeek:'Last 7 days',statGamesWord:'games',statToNext:'to next rank',statsShareText:'These are my Solis Stack stats! Try it and see if you can beat me 🏗️',fmtSquare:'Square',fmtStory:'Story',featTower:'Tower',featSnake:'Snake',featWheel:'Wheel',featDaily:'Daily',packLabel:'Sound Pack',pack_bell:'Bell',pack_piano:'Piano',pack_retro:'Retro',notifTimeLabel:'Reminder Time',themeTitle:'Theme',fireStart:'Fire Start',xp:'Rank Points',boostFire:'Fire Start active!',updTitle:'A new version is out! 🎉',updText:'A new version of Solis Stack is ready on Google Play. Update to get the latest features and fixes.',updBtn:'Update on Google Play',updLater:'Later'
   }
 };
 
@@ -1011,9 +1077,11 @@ function initAudio() {
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) return;
   try {
+    if (audio && audio.state === 'closed') { audio = null; musicBus = null; if (typeof musicTimer !== 'undefined' && musicTimer) { clearInterval(musicTimer); musicTimer = 0; } }
     if (!audio) {
       audio = new AC();
       master = audio.createGain(); master.gain.value = .5; master.connect(audio.destination);
+      audio.onstatechange = () => { if (audio && audio.state === 'running') syncMusic(); };
     }
     if (audio.state !== 'running') audio.resume().catch(() => {});
   } catch (e) {}
@@ -1032,6 +1100,7 @@ function voice(freq, type, dur, vol, t, slide) {
 }
 function tone(freq, {type = 'sine', dur = .25, vol = .25, delay = 0, slide = 0} = {}) {
   if (!audio || muted) return;
+  if (audio.state !== 'running') { audio.resume().catch(() => {}); if (audio.state === 'interrupted') return; }
   const t = audio.currentTime + delay;
   if (pack === 'retro') { voice(freq, 'square', dur * .7, vol * .42, t, slide); return; }
   if (pack === 'piano') {
@@ -1068,8 +1137,16 @@ function syncMusic() {
     clearInterval(musicTimer); musicTimer = 0; musicBus.disconnect(); musicBus = null;
   }
 }
-function wakeMusic() { if (document.hidden) return; initAudio(); audio?.resume().then(syncMusic).catch(() => {}); }
-document.addEventListener('pointerdown', wakeMusic);
+function wakeMusic() {
+  if (document.hidden) return;
+  initAudio();
+  if (audio && audio.state !== 'running') {
+    /* iOS bazen 'interrupted' bırakır: müzik zamanlayıcısını temizle, yeniden başlasın */
+    if (musicTimer) { clearInterval(musicTimer); musicTimer = 0; try { musicBus.disconnect(); } catch (e) {} musicBus = null; }
+  }
+  audio?.resume().then(syncMusic).catch(() => {});
+}
+['pointerdown', 'touchend', 'click', 'keydown'].forEach(ev => document.addEventListener(ev, wakeMusic, {passive:true}));
 document.addEventListener('visibilitychange', () => { if (document.hidden) { syncMusic(); audio?.suspend().catch(() => {}); } else if (audio) wakeMusic(); });
 const PENTA = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760];
 const sfx = {
@@ -1697,6 +1774,7 @@ function applyTheme() {
   r.setProperty('--panel', th.panel); r.setProperty('--accent', th.accent); r.setProperty('--accent-ink', th.ink);
   document.body.style.background = document.documentElement.style.background = th.sky[0];
   document.querySelectorAll('.theme').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === themeName));
+  if ($('themeNow')) $('themeNow').textContent = T[lang][themeName] || '';
 }
 function applySound() {
   $('waves').style.display = muted ? 'none' : '';
@@ -1732,9 +1810,21 @@ function openDrawer() {
   stopCountdown();
   if (state === 'play') paused = true;
   $('btnDrawerHome').hidden = state === 'menu';
+  $('rowThemes').hidden = state !== 'menu';
+  setDView('main');
   updateDrawerUI();
   $('drawer').hidden = false;
 }
+/* Menü görünümleri: ana liste → İstatistik / Ayarlar / SSS alt sayfaları */
+function setDView(v) {
+  const t = T[lang], titles = {main:t.drawerTitle, stats:t.gStats, settings:t.gSettings, faq:t.faqTitle};
+  $('drawer').dataset.view = v;
+  $('btnDrawerBack').hidden = v === 'main';
+  $('drawerTitle').textContent = titles[v] || t.drawerTitle;
+  const m = $('drawer').querySelector('.modal'); if (m) m.scrollTop = 0;
+}
+function openThemes() { $('drawer').hidden = true; $('themeModal').hidden = false; }
+function closeThemes() { $('themeModal').hidden = true; }
 function closeDrawer() {
   $('drawer').hidden = true;
   paused = false;
@@ -1750,12 +1840,21 @@ $('drawerSoundBtn').onclick = () => { muted = !muted; store.set('muted', muted ?
 $('drawerVibBtn').onclick = () => { vibOn = !vibOn; store.set('vib', vibOn ? '1' : '0'); updateDrawerUI(); if (vibOn) vibrate(25); };
 $('btnOpenDrawer').onclick = openDrawer;
 $('btnCloseDrawer').onclick = closeDrawer;
+$('btnDrawerBack').onclick = () => setDView('main');
+$('rowStats').onclick = () => setDView('stats');
+$('rowSettings').onclick = () => setDView('settings');
+$('rowFaq').onclick = () => setDView('faq');
+$('rowThemes').onclick = openThemes;
+$('btnThemes').onclick = openThemes;
+$('btnCloseThemes').onclick = closeThemes;
+$('themeModal').onclick = e => { if (e.target === $('themeModal')) closeThemes(); };
 $('btnResume').onclick = closeDrawer;
 $('drawer').onclick = e => { if (e.target === $('drawer')) closeDrawer(); };
 
 document.querySelectorAll('.theme').forEach(b => b.onclick = () => {
   if (!themeOpen(b.dataset.theme)) { initAudio(); tone(200, {dur:.15, vol:.2}); return; }
   themeName = b.dataset.theme; store.set('theme', themeName); applyTheme(); initAudio(); tone(660, {dur:.15, vol:.15});
+  setTimeout(closeThemes, 260);
 });
 $('btnStart').onclick = () => { newRecord = false; start('normal'); };
 $('btnTime').onclick = () => { closeHub(); newRecord = false; start('time'); };
@@ -1777,7 +1876,7 @@ $('drawerNotifTimeBtn').onclick = () => {
 $('btnMenu').onclick = toMenu;
 
 /* ---------- Kayıtlı ilerleme: can, çark, görev, başarımlar ---------- */
-const DEFAULT_META = {lives:0, wide:0, rain:0, perfects:0, floor:0, spins:0, bestTime:0, loginDay:'', loginStreak:0, xp:0, snakeSize:'mid', snakeWrap:false, snakeArena:'grass', snakeSpinDay:'', spinDay:'', quest:null, quests:0, ach:[], log:null, wk:null};
+const DEFAULT_META = {lives:0, wide:0, rain:0, fireStart:0, perfects:0, floor:0, spins:0, bestTime:0, loginDay:'', loginStreak:0, xp:0, snakeSize:'mid', snakeWrap:false, snakeArena:'grass', snakeSpinDay:'', spinDay:'', quest:null, quests:0, ach:[], log:null, wk:null};
 let meta = {...DEFAULT_META};
 try { Object.assign(meta, JSON.parse(store.get('meta', '{}'))); } catch (e) {}
 // Bozuk ya da elle değiştirilmiş kayıt oyunu çökertmesin: her alan beklenen türe zorlanır
@@ -1895,6 +1994,7 @@ function takeBoosts() {
   const used = [];
   if (meta.wide > 0) { meta.wide--; blocks[0].w = blocks[0].d = MAXSIZE; used.push(T[lang].boostWide); }
   if (meta.rain > 0) { meta.rain--; goldEvery = 4; used.push(T[lang].boostRain); }
+  if (meta.fireStart > 0) { meta.fireStart--; streak = FIRE_AT; used.push(T[lang].boostFire); }
   saveMeta();
   return used.join(' · ');
 }
@@ -1909,6 +2009,7 @@ function refreshMenu() {
   if (meta.lives) line.push('❤️ ' + T[lang].lives + ' ' + meta.lives);
   if (meta.wide) line.push('↔️ ' + T[lang].wide + ' ' + meta.wide);
   if (meta.rain) line.push('✨ ' + T[lang].rain + ' ' + meta.rain);
+  if (meta.fireStart) line.push('🔥 ' + T[lang].fireStart + ' ' + meta.fireStart);
   $('livesLine').textContent = line.join('  ·  ');
   const n = spinsLeft();
   $('spinBadge').hidden = !n; $('spinBadge').textContent = n;
@@ -1922,9 +2023,9 @@ function refreshMenu() {
   $('gamesSub').textContent = T[lang].gamesSub;
   $('rewardSub').textContent = waiting ? waiting + ' ' + T[lang].spinReady : T[lang].rewardSubIdle;
   document.querySelector('.theme[data-theme="xmas"]').hidden = !WINTER;
-  document.querySelector('#menu .themes').classList.toggle('six', WINTER);
   refreshGift();
   $('newsDot').hidden = !newsUnseen();
+  $('menuDot').hidden = !newsUnseen();
   document.querySelectorAll('.theme').forEach(b => {
     const id = b.dataset.theme, open = themeOpen(id);
     b.classList.toggle('locked', !open);
@@ -1997,12 +2098,12 @@ function renderSheet() {
 
 /* Şans çarkı: ücretsiz, günde 1 + görev ödülü */
 const PRIZES = [
-  {icon:'❤️', give:{lives:1}}, {icon:'↔️', give:{wide:1}}, {icon:'✨', give:{rain:1}}, {icon:'❤️❤️', give:{lives:2}},
-  {icon:'🔁', give:{spins:1}, again:true}, {icon:'↔️↔️', give:{wide:2}}, {icon:'✨✨', give:{rain:2}}, {icon:'❤️❤️❤️', give:{lives:3}, rare:true}
+  {icon:'❤️', give:{lives:1}}, {icon:'↔️', give:{wide:1}}, {icon:'✨', give:{rain:1}}, {icon:'🔥', give:{fireStart:1}},
+  {icon:'🔁', give:{spins:1}, again:true}, {icon:'⭐', give:{xp:20}}, {icon:'✨✨', give:{rain:2}}, {icon:'❤️❤️❤️', give:{lives:3}, rare:true}
 ];
 const spinsLeft = () => meta.spins + (meta.spinDay !== today() ? 1 : 0);
 const prizeName = p => p.again ? T[lang].spins : Object.entries(p.give).map(([k, n]) => `${n} × ${T[lang][k === 'lives' ? 'lives' : k]}`).join(', ');
-const PRIZE_ICON = {lives:'❤️', wide:'↔️', rain:'✨', spins:'🔁'};
+const PRIZE_ICON = {lives:'❤️', wide:'↔️', rain:'✨', fireStart:'🔥', xp:'⭐', spins:'🔁'};
 let wheelAngle = 0;
 function renderWheel() {
   const t = T[lang];
@@ -2058,7 +2159,7 @@ function spin() {
   while (r > weights[i]) r -= weights[i++];
   const p = PRIZES[i];
   // Ödül hemen kaydedilir; uygulama kapansa da kaybolmaz
-  for (const k in p.give) meta[k] = k === 'spins' ? meta[k] + p.give[k] : Math.min(9, meta[k] + p.give[k]);
+  for (const k in p.give) meta[k] = (k === 'spins' || k === 'xp') ? meta[k] + p.give[k] : Math.min(9, meta[k] + p.give[k]);
   saveMeta();
   $('prize').textContent = ''; updateSpinButton();
   const svg = $('wheelSvg');
@@ -2546,6 +2647,7 @@ function renderStats() {
   // Üstte rütbe kartı: rütbe, puan çubuğu
   const rn = rankNo(meta.xp), lo = 30 * (rn - 1) * (rn - 1), hi = 30 * rn * rn, pct = Math.min(100, Math.round((meta.xp - lo) / (hi - lo) * 100));
   $('statHero').innerHTML = `<div class="rk">${rn}</div><div class="txt"><b>${t.statRank} ${rn} · ${rankName(rn)}</b><small>${meta.xp - lo} / ${hi - lo} ${t.statToNext}</small><div class="xpbar"><i style="width:${pct}%"></i></div></div>`;
+  $('profCard').innerHTML = `<div class="stat-hero"><div class="rk">${rn}</div><div class="txt"><b>${t.statRank} ${rn} · ${rankName(rn)}</b><small>${meta.xp - lo} / ${hi - lo} ${t.statToNext}</small><div class="xpbar"><i style="width:${pct}%"></i></div></div></div><div class="pr-stats"><div><b>${best}</b><small>${t.best}</small></div><div><b>${meta.floor}</b><small>${t.bestFloor}</small></div><div><b>${gamesPlayed}</b><small>${t.gamesPlayed}</small></div></div>`;
   $('statTabs').innerHTML = Object.entries(tabs).map(([id, name]) => `<button data-tab="${id}" aria-pressed="${statTab === id}">${name}</button>`).join('');
   $('statGrid').innerHTML = rows[statTab].map(([ic, name, value, big]) => big
     ? `<div class="stat-box big"><small>${ic} ${name}</small><b>${value}</b></div>`
@@ -2631,12 +2733,12 @@ async function maybeReview() {
 
 /* Yenilikler: her sürümde yalnızca bu listeler yenilenir */
 const NEWS = {
-  tr:{ done:[['🔢','Yeni oyun: Sayı Kulesi, 2048 tarzı zeka oyunu'],['🏆','Haftalık Meydan Okuma: her hafta yeni hedef, ödül +3 çark ve +1 can'],['🎨','3 yeni tema: Galaksi, Çöl, Şeker'],['🏅','8 yeni başarım'],['📖','Yeni Nasıl Oynanır: her oyun için ayrı sekme'],['🛡️','Daha sağlam kayıt ve güvenli güncelleme'],['🍎','iPhone için uyum düzeltmeleri']],
-       next:[['🧘','Zen modu: acelesiz kule dizme'],['🍎','iPhone sürümü'],['🏬','Google Play’de yayın']] },
-  en:{ done:[['🔢','New game: Number Tower, a 2048-style puzzle'],['🏆','Weekly Challenge: a new goal every week, reward +3 spins and +1 life'],['🎨','3 new themes: Galaxy, Desert, Candy'],['🏅','8 new achievements'],['📖','New How to Play: a tab for every game'],['🛡️','More robust saves and safer updates'],['🍎','Compatibility fixes for iPhone']],
-       next:[['🧘','Zen mode: relaxed stacking'],['🍎','iPhone version'],['🏬','Release on Google Play']] }
+  tr:{ done:[['✨','Yepyeni, sade ana ekran'],['👤','Profil tarzı yeni menü: İstatistik, Tema ve Ayarlar tek yerde'],['🎡','Yenilenen Şans Çarkı: daha az can, yeni ödüller (🔥 Ateş Başlangıcı, ⭐ Rütbe Puanı)'],['🐍','Yılan: NOS tuşu ok tuşlarından ayrıldı, büyük ve rahat'],['🚀','Açılışta Solis Stack logo animasyonu'],['📱','Tüm iPhone ve Android ekran boyutlarına uyum']],
+       next:[['🧘','Zen modu: acelesiz kule dizme'],['🍎','App Store’da yayın'],['🏬','Google Play’de yayın']] },
+  en:{ done:[['✨','Brand-new, clean home screen'],['👤','Profile-style menu: Stats, Theme and Settings in one place'],['🎡','Reworked Lucky Wheel: fewer lives, new prizes (🔥 Fire Start, ⭐ Rank Points)'],['🐍','Snake: the NOS button is now separate from the arrows, big and easy'],['🚀','Solis Stack logo animation on launch'],['📱','Fits every iPhone and Android screen size']],
+       next:[['🧘','Zen mode: relaxed stacking'],['🍎','Release on the App Store'],['🏬','Release on Google Play']] }
 };
-const APP_NEWS = '1.7.1';
+const APP_NEWS = '1.8.0';
 const newsUnseen = () => store.get('newsSeen', '') !== APP_NEWS;
 function renderNews() {
   const t = T[lang];
@@ -2901,7 +3003,8 @@ function snakeHud() {
   nos.className = on ? 'on' : fuel === 3 ? 'ready' : '';
 }
 function snakeNos() {
-  if (!sn || sn.state !== 'play' || sn.fuel < 3 || sn.t < sn.nosUntil) return;
+  if (!sn || sn.state !== 'play' || sn.t < sn.nosUntil) return;
+  if (sn.fuel < 3) { snakeSay('🚀 ' + sn.fuel + '/3'); vibrate(10); return; }
   sn.fuel = 0; sn.nosUntil = sn.t + 4000;
   snakeSay('🚀 NOS ×2'); tone(220, {type:'sawtooth', dur:.5, vol:.14, slide:880}); vibrate(40); snakeHud();
 }
@@ -3048,7 +3151,8 @@ function handleBack() {
   else if (!$('snake').hidden) { if (sn && sn.state === 'play') snakePause(); else closeSnake(); }
   else if (!$('sheet').hidden) closeSheet();
   else if (!$('hub').hidden) closeHub();
-  else if (!$('drawer').hidden) closeDrawer();
+  else if (!$('themeModal').hidden) closeThemes();
+  else if (!$('drawer').hidden) { if ($('drawer').dataset.view !== 'main') setDView('main'); else closeDrawer(); }
   else if (state === 'play') openSheet('pause');
   else if (state === 'over') toMenu();
   else app?.exitApp();
@@ -3072,7 +3176,8 @@ window.addEventListener('keydown', e => {
   if (!$('snake').hidden) { snakeKey(e); return; }
   if (!$('hub').hidden) { if (e.code === 'Escape') closeHub(); return; }
   if (!$('sheet').hidden) { if (e.code === 'Escape') closeSheet(); return; }
-  if (e.code === 'Escape' && !$('drawer').hidden) { closeDrawer(); return; }
+  if (e.code === 'Escape' && !$('themeModal').hidden) { closeThemes(); return; }
+  if (e.code === 'Escape' && !$('drawer').hidden) { if ($('drawer').dataset.view !== 'main') setDView('main'); else closeDrawer(); return; }
   if (paused || !$('drawer').hidden) return;
   if (e.code !== 'Space' && e.code !== 'Enter') return;
   if (e.target.closest && e.target.closest('button, a')) return;
@@ -3089,7 +3194,7 @@ window.addEventListener('resize', resize);
 /* ---------- Otomatik güncelleme (yalnızca telefonda) ----------
    GitHub'daki guncelleme/version.json daha yeni bir sürüm gösterirse arka planda indirir;
    oyun bir sonraki açılışta (veya arka plana alınıp dönüldüğünde) yeni sürümle gelir. */
-const WEB_VERSION = 20;
+const WEB_VERSION = 21;
 const UPDATE_URL = 'https://raw.githubusercontent.com/mustafasahbaz/solis-stack/main/guncelleme/version.json';
 async function checkUpdate() {
   const updater = window.Capacitor?.Plugins?.CapacitorUpdater;
