@@ -1,9 +1,10 @@
 {
-  "version": 38,
-  "url": "https://raw.githubusercontent.com/mustafasahbaz/solis-stack/main/guncelleme/solis-38.zip",
-  "checksum": "d81a31e46fde441c509a6c46abd53b39cf6925089c0c36eb35e02d776abd9cc9",
+  "version": 51,
+  "url": "https://raw.githubusercontent.com/mustafasahbaz/solis-stack/main/guncelleme/solis-51.zip",
+  "checksum": "43d90a33317898236961804128e8fa6f8380545556f8a002ea6a97781ef248ba",
   "play": {
     "build": 15,
-    "name": "1.6.3"
+    "name": "1.6.3",
+    "url": "https://play.google.com/store/apps/details?id=com.yigastech.solisstack"
   }
 }
