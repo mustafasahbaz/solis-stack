@@ -1,7 +1,7 @@
 {
-  "version": 51,
-  "url": "https://raw.githubusercontent.com/mustafasahbaz/solis-stack/main/guncelleme/solis-51.zip",
-  "checksum": "43d90a33317898236961804128e8fa6f8380545556f8a002ea6a97781ef248ba",
+  "version": 52,
+  "url": "https://raw.githubusercontent.com/mustafasahbaz/solis-stack/main/guncelleme/solis-52.zip",
+  "checksum": "364954c27b7068c5bf0d32c90bd1c97fd13d2bc89956869da72cc0232aa16193",
   "play": {
     "build": 15,
     "name": "1.6.3",
