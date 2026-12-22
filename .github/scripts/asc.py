@@ -56,5 +56,15 @@ def cleanup():
             except Exception as e:
                 print(kind, "silinemedi:", e)
 
+def prune_dev():
+    """Gelistirme sertifikasi siniri dolunca arsivleme basarisiz olur: eski gelistirme sertifikalarini iptal et."""
+    for t in ("IOS_DEVELOPMENT", "DEVELOPMENT"):
+        r = requests.get(API + "/certificates", headers={"Authorization": "Bearer " + token()}, params={"filter[certificateType]": t, "limit": 200}, timeout=60)
+        if r.status_code >= 300:
+            print("liste hatasi", t, r.status_code); continue
+        for c in r.json().get("data", []):
+            d = requests.delete(API + "/certificates/" + c["id"], headers={"Authorization": "Bearer " + token()}, timeout=60)
+            print("gelistirme sertifikasi iptal:", t, d.status_code)
+
 if __name__ == "__main__":
-    {"setup": setup, "cleanup": cleanup}[sys.argv[1]]()
+    {"setup": setup, "cleanup": cleanup, "prune_dev": prune_dev}[sys.argv[1]]()

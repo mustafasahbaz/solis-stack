@@ -70,6 +70,14 @@ jobs:
               print(r.text[:600]); raise SystemExit(1)
           PY
 
+      - name: Eski gelistirme sertifikalarini temizle
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          pip3 install --quiet --break-system-packages pyjwt cryptography requests 2>/dev/null || pip3 install --quiet pyjwt cryptography requests
+          python3 .github/scripts/asc.py prune_dev
+
       - name: Arsivle
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
